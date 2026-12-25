@@ -3,7 +3,7 @@
     "title": "Şehir molası",
     "items": [
       "0-6",
-      "3-4",
+      "1-4",
       "8-7"
     ],
     "note": "Kısa üst, geniş paçanın hacmini dengeler. Haki ceket ekru ve maviyi bir araya getirir."
@@ -11,7 +11,7 @@
   {
     "title": "Taş ve şarap",
     "items": [
-      "4-8",
+      "0-8",
       "6-0",
       "8-9"
     ],

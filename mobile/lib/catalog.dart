@@ -13,6 +13,8 @@ const cuts = {
   'Cropped Boxy': 'Kısa geniş kalıp',
   'Oversize': 'Bol kalıp',
   'Relaxed': 'Rahat kesim',
+  'Regular': 'Standart kesim',
+  'Boxy': 'Geniş kare kalıp',
 };
 const fits = ['Tam Oturan', 'Rahat', 'Ekstra Bol'];
 const colors = {
@@ -106,11 +108,11 @@ class Catalog {
   static Future<Catalog> load({bool online = false}) async {
     Future<List<RowData>> read(String name) async {
       String body;
-      if (online) {
+      if (online && name == 'products') {
         final response = await http
             .get(
               Uri.parse(
-                'https://alperyl.github.io/mono-fashion-app/data/$name.json',
+                'https://raw.githubusercontent.com/Alperyl/mono-fashion-app/main/data/$name.json',
               ),
             )
             .timeout(const Duration(seconds: 6));
@@ -139,7 +141,7 @@ class Catalog {
       c.brand(p['brand']);
       if (p['id'] is! String ||
           p['price'] is! num ||
-          p['gsm'] is! num ||
+          (p['gsm'] != null && p['gsm'] is! num) ||
           p['in_stock'] is! bool ||
           (p['sizes'] as List).cast<String>().toList().isEmpty ||
           [
@@ -150,7 +152,10 @@ class Catalog {
             'cut_type',
             'added_at',
           ].any((k) => p[k] is! String) ||
-          (p['url'] != null && Uri.parse(p['url']).scheme != 'https'))
+          [
+            'product_url',
+            'image_url',
+          ].any((key) => p[key] != null && Uri.parse(p[key]).scheme != 'https'))
         throw const FormatException();
     }
     for (final o in c.outfits) {
@@ -161,6 +166,16 @@ class Catalog {
       for (final id in o['items']) {
         c.item(id);
       }
+    }
+    for (final p in c.products) {
+      if (p['product_url'] != null &&
+          !{
+            'flawwears.com',
+            'www.flawwears.com',
+            'manchcollection.com',
+            'www.manchcollection.com',
+          }.contains(Uri.parse(p['product_url']).host))
+        throw const FormatException();
     }
     c.products.sort((a, b) => b['added_at'].compareTo(a['added_at']));
     return c;

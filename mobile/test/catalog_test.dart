@@ -28,7 +28,7 @@ void main() {
     expect(c.brands, hasLength(9));
     expect(
       c.products.map((p) => p['cut_type']).toSet(),
-      containsAll(cuts.keys),
+      containsAll(cuts.keys.where((key) => !['Regular', 'Boxy'].contains(key))),
     );
     final dates = c.products.map((p) => p['added_at']).toList();
     expect(

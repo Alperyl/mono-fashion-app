@@ -354,7 +354,7 @@ class _HomeState extends State<Home> {
     ),
     gap,
     title('Yeni koleksiyonlar'),
-    const Text('Örnek ürünler • En yeniden eskiye'),
+    const Text('Mağaza ürünleri ve örnek seçki'),
     gap,
     ...grid(catalog.products),
   ];
@@ -405,11 +405,41 @@ class _HomeState extends State<Home> {
     ];
   }
 
-  Widget art(RowData p, double h) => SizedBox(
-    height: h,
-    width: double.infinity,
-    child: CustomPaint(painter: Garment(p)),
-  );
+  Widget art(RowData p, double h) {
+    final url = p['image_url'];
+    final fallback = ColoredBox(
+      color: const Color(0xffe8e6df),
+      child: CustomPaint(painter: Garment(p)),
+    );
+    return SizedBox(
+      height: h,
+      width: double.infinity,
+      child: ClipRRect(
+        borderRadius: round,
+        child: url == null
+            ? fallback
+            : Image.network(
+                url,
+                fit: h > 175 ? BoxFit.contain : BoxFit.cover,
+                cacheWidth: h > 175 ? 960 : 480,
+                headers: const {
+                  'User-Agent':
+                      'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36',
+                },
+                frameBuilder: (context, child, frame, sync) => AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 320),
+                  child: frame == null
+                      ? const Center(
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : child,
+                ),
+                errorBuilder: (context, error, stack) => fallback,
+              ),
+      ),
+    );
+  }
+
   String brandName(RowData p) => catalog.brand(p['brand'])['name'];
   String size(RowData p) =>
       suggest(p, catalog.brand(p['brand']), height, weight, fit);
@@ -456,7 +486,9 @@ class _HomeState extends State<Home> {
               ],
             ),
             Text(
-              dark ? '${p['gsm']} G/M²  •  ${p['id']}' : brandName(p),
+              p['product_url'] == null
+                  ? "${brandName(p)} • Örnek"
+                  : brandName(p),
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
             ),
             Text(p['title']),
@@ -527,7 +559,7 @@ class _HomeState extends State<Home> {
             ),
             gap,
             Text(
-              "${p['color']} • ${cuts[p['cut_type']] ?? p['category']}\n${p['fabric']} • ${p['gsm']} g/m²\nBedenler: ${p['sizes'].join(' · ')}",
+              "${p['color']} • ${cuts[p['cut_type']] ?? p['category']}\n${p['fabric']} • ${p['gsm'] == null ? 'Gramaj belirtilmemiş' : "${p['gsm']} g/m²"}\nBedenler: ${p['sizes'].join(' · ')}",
             ),
             gap,
             title('Önerilen beden: ${size(p)}', 18),
@@ -536,8 +568,10 @@ class _HomeState extends State<Home> {
               onPressed: () async {
                 try {
                   if (await launchUrl(
-                    Uri.parse(p['url'] ?? catalog.brand(p['brand'])['url']),
-                    mode: LaunchMode.inAppBrowserView,
+                    Uri.parse(
+                      p['product_url'] ?? catalog.brand(p['brand'])['url'],
+                    ),
+                    mode: LaunchMode.externalApplication,
                   ))
                     return;
                 } catch (_) {}
@@ -549,7 +583,7 @@ class _HomeState extends State<Home> {
                 }
               },
               child: Text(
-                p['url'] == null ? 'Mağazayı aç' : 'Ürünü mağazada aç',
+                p['product_url'] == null ? 'Mağazayı aç' : 'Mağazada Gör',
               ),
             ),
             OutlinedButton(
@@ -702,7 +736,12 @@ class _HomeState extends State<Home> {
           .toSet()
           .toList();
     final field = ['min', 'max'].contains(key) ? 'price' : key;
-    return catalog.products.map((p) => p[field]).toSet().toList()..sort();
+    return catalog.products
+        .map((p) => p[field])
+        .where((v) => v != null)
+        .toSet()
+        .toList()
+      ..sort();
   }
 
   Widget look(List<String> ids, {bool editable = false}) {

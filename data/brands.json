@@ -23,14 +23,14 @@
   {
     "id": 3,
     "name": "Flaw Wear",
-    "url": "https://www.flawwear.com/",
+    "url": "https://www.flawwears.com/",
     "theme": "zine",
     "size_offset": -2
   },
   {
     "id": 4,
     "name": "Manch Collection",
-    "url": "https://www.manchcollection.com/",
+    "url": "https://manchcollection.com/",
     "theme": "stone",
     "size_offset": 0
   },

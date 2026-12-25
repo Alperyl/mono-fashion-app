@@ -1,4 +1,4 @@
-"""Validate and bundle the MONO feed. Store adapters are intentionally offline."""
+"""Validate and bundle the MONO feed."""
 import argparse
 import json
 from pathlib import Path
@@ -6,16 +6,6 @@ from shutil import copyfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-STORES = ("Flaw Wear", "Manch Collection")
-
-
-def fetch_products(store: str) -> list[dict]:
-    """Implement each authorized feed adapter before enabling live updates."""
-    if store not in STORES:
-        raise ValueError(store)
-    raise NotImplementedError(f"{store} veri kaynağı henüz tanımlanmadı")
-
-
 def validate(brands, products, outfits):
     def require(condition, message):
         if not condition:
@@ -28,12 +18,12 @@ def validate(brands, products, outfits):
     require(set(names) == {p["brand"] for p in products}, "Marka eşleşmesi hatalı")
     cuts = {"Straight", "Bootcut", "Flared", "Balloon", "Baggy", "Super Baggy",
             "Cropped Boxy", "Oversize", "Relaxed"}
-    require(cuts == {p["cut_type"] for p in products if p["cut_type"]}, "Kesimleri kontrol et")
+    require(cuts <= {p["cut_type"] for p in products if p["cut_type"]} <= cuts | {"Regular", "Boxy"}, "Kesimleri kontrol et")
     require({"Üst Giyim", "Alt Giyim", "Dış Giyim", "Aksesuar"} <=
             {p["category"] for p in products if names[p["brand"]] == "Aksesuarix"},
             "Aksesuarix kategorileri eksik")
     for p in products:
-        require(p["sizes"] and p["price"] > 0 and p["gsm"] > 0 and
+        require(p["sizes"] and p["price"] > 0 and (p["gsm"] is None or p["gsm"] > 0) and
                 isinstance(p["in_stock"], bool), p["id"])
     require(outfits, "Kombin bulunamadı")
     index = {p["id"]: p for p in products}

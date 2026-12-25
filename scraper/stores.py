@@ -1,46 +1,178 @@
-"""Discover public storefront product pages and validate their structured data."""
+"""Refresh a bounded selection from the two public men's storefronts."""
+import hashlib
 import json
 import re
+import time
+from datetime import date
+from io import BytesIO
 from urllib.parse import urljoin, urlsplit
 
 import requests
 from bs4 import BeautifulSoup
+from PIL import Image
 
-STORES = {3: 'flawwears.com', 4: 'manchcollection.com'}
+from catalog import DATA, validate
+
+STORES = {3: 'www.flawwears.com', 4: 'manchcollection.com'}
 session = requests.Session()
 session.headers.update({'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36', 'Accept-Language': 'tr-TR,tr;q=0.9'})
 
 
-def page(url):
+def fetch(url):
+    time.sleep(.35)
     response = session.get(url, timeout=18)
-    print('::notice::', urlsplit(url).hostname, response.status_code, len(response.content))
     response.raise_for_status()
-    return BeautifulSoup(response.content, 'html.parser', from_encoding='utf-8')
+    return response
 
 
-def discover(host):
-    root = 'https://' + host + '/'
-    soup = page(root)
-    links = list(dict.fromkeys(urljoin(root, a['href']).split('?')[0] for a in soup.select('a[href]')))
-    links = [u for u in links if urlsplit(u).hostname in (host, 'www.' + host)]
-    paths = [urlsplit(u).path for u in links if re.search('pantolon|sweat|baggy|oversize|tisort', u, re.I)]
-    print('::notice::', host, soup.title.get_text(strip=True)[:70], len(links), paths[:10],
-          [s.get('id') for s in soup.select('script[id]')][:8])
-    return [urljoin(root, p) for p in paths]
+def classify(title):
+    text = title.lower().replace('ı', 'i').replace('̇', '')
+    if re.search('kadin|bayan|çocuk', text):
+        return None
+    if re.search('pantolon|jean|eşofman alti|jogger', text):
+        return 'Alt Giyim'
+    if re.search('sweat|hoodie|tişört|t-shirt|tisort|gömlek|kazak|triko', text):
+        return 'Üst Giyim'
+    return None
+
+
+def cut(title):
+    for word, label in [('super baggy', 'Super Baggy'), ('baggy', 'Baggy'),
+                        ('cropped boxy', 'Cropped Boxy'), ('boxy', 'Boxy'),
+                        ('oversize', 'Oversize'), ('regular', 'Regular'),
+                        ('relaxed', 'Relaxed'), ('straight', 'Straight')]:
+        if word in title.lower():
+            return label
+    return ''
+
+
+def product(brand, title, url, image, variants):
+    if not classify(title) or urlsplit(url).hostname != STORES[brand]:
+        return None
+    if not url.startswith('https://') or not image.startswith('https://'):
+        return None
+    variants = [(str(s).strip(), float(p), stock) for s, p, stock in variants
+                if s and s != 'Default Title' and p and isinstance(stock, bool)]
+    if not variants:
+        return None
+    available = [v for v in variants if v[2]]
+    selected = available or variants
+    with Image.open(BytesIO(fetch(image).content)) as photo:
+        if max(photo.size) < 600 or photo.format not in ('JPEG', 'PNG', 'WEBP'):
+            return None
+        photo.verify()
+    colors = 'Lacivert Siyah Ekru Antrasit Haki Mavi Beyaz Krem Kahverengi Bej Bordo Gri Yeşil Taş'.split()
+    color = next((c for c in colors if c.lower() in title.lower()), 'Belirtilmemiş')
+    return dict(id=f"{brand}-"+hashlib.sha256(url.encode()).hexdigest()[:16],
+                title=title, brand=brand, category=classify(title), cut_type=cut(title),
+                color=color, fabric='Belirtilmemiş', gsm=None, image_url=image,
+                product_url=url, price=min(v[1] for v in selected),
+                sizes=list(dict.fromkeys(v[0] for v in selected)), in_stock=bool(available),
+                added_at=date.today().isoformat())
+
+
+def manch():
+    root = 'https://manchcollection.com/'
+    rows = fetch(root+'collections/erkek-giyim/products.json?limit=250').json()['products']
+    if not rows:
+        rows = fetch(root+'products.json?limit=250').json()['products']
+    for row in rows:
+        if classify(row['title']) and row['images']:
+            yield row
+
+
+def shopify(row):
+    url = 'https://manchcollection.com/products/'+row['handle']
+    response = fetch(url)
+    if urlsplit(response.url).path != urlsplit(url).path:
+        return None
+    index = next((o['position'] for o in row['options']
+                  if o['name'].lower() in ('beden', 'size')), 1)
+    variants = [(v[f'option{index}'], v['price'], v['available']) for v in row['variants']]
+    return product(4, row['title'], url, row['images'][0]['src'], variants)
+
+
+def flaw():
+    root = 'https://www.flawwears.com/'
+    seen = set()
+    groups = []
+    for path in ('erkek-pantolon', 'erkek/ust-giyim/sweatshirt', 'erkek-tisort'):
+        soup = BeautifulSoup(fetch(root+path).content, 'html.parser', from_encoding='utf-8')
+        group = []
+        for a in soup.select('.productItem a[href], a.detailLink[href], .productName a[href]'):
+            url = urljoin(root, a['href']).split('?')[0].split('#')[0]
+            if urlsplit(url).hostname == STORES[3] and url not in seen:
+                group.append(url)
+                seen.add(url)
+        groups.append(group)
+    for i in range(18):
+        for group in groups:
+            if len(group) > i:
+                yield group[i]
+
+
+def ticimax(url):
+    soup = BeautifulSoup(fetch(url).content, 'html.parser', from_encoding='utf-8')
+    for script in soup.select('script[type="application/ld+json"]'):
+        group = json.loads(script.get_text(), strict=False)
+        if not isinstance(group, dict) or not group.get('hasVariant'):
+            continue
+        variants = []
+        for v in group['hasVariant']:
+            offer = v['offers']
+            if isinstance(offer, list):
+                offer = offer[0]
+            stock = offer.get('availability', '').split('/')[-1]
+            if stock in ('InStock', 'OutOfStock', 'SoldOut') and offer.get('priceCurrency') == 'TRY':
+                variants.append((v.get('size'), offer['price'], stock == 'InStock'))
+        if not variants:
+            print('::warning::Variant fields', list(group['hasVariant'][0]), list(offer), stock)
+        return product(3, group['name'], group['url'], group['image'][0], variants)
+
+
+def collect(source, adapter):
+    rows = {}
+    for i, candidate in enumerate(source()):
+        if i >= 40:
+            break
+        try:
+            p = adapter(candidate)
+            if p:
+                rows[p['id']] = p
+        except (requests.RequestException, ValueError, KeyError, IndexError, TypeError, OSError) as exc:
+            if i < 4:
+                print('::warning::', source.__name__, type(exc).__name__, str(exc)[:120])
+        if len(rows) >= 12:
+            break
+    return list(rows.values())
+
+
+def main():
+    path = DATA / 'products.json'
+    old = json.loads(path.read_text())
+    dates = {p['id']: p['added_at'] for p in old}
+    rows = []
+    for brand, source, adapter in [(3, flaw, ticimax), (4, manch, shopify)]:
+        try:
+            items = collect(source, adapter)
+        except (requests.RequestException, ValueError, KeyError) as exc:
+            print('::warning::', str(exc)[:140])
+            items = []
+        print('::notice::', source.__name__, len(items), 'verified')
+        previous = [p for p in old if p['brand'] == brand]
+        if len(items) < 3:
+            print('::warning::', source.__name__, 'retaining prior records')
+            items = previous
+        for p in items:
+            p['added_at'] = dates.get(p['id'], p['added_at'])
+        rows.extend(items)
+    rows.extend(p for p in old if p['brand'] not in STORES)
+    validate(json.loads((DATA/'brands.json').read_text()), rows,
+             json.loads((DATA/'outfits.json').read_text()))
+    if not any(p.get('product_url') for p in rows):
+        raise RuntimeError('Doğrulanmış ürün yok')
+    path.write_text(json.dumps(rows, ensure_ascii=False, indent=2)+'\n')
 
 
 if __name__ == '__main__':
-    for host in STORES.values():
-        try:
-            links = discover(host)
-            if links:
-                soup = page(max(links, key=len))
-                print('::notice::', host, [s.get_text(strip=True)[:800] for s in soup.select('script[type="application/ld+json"]')][:5],
-                      [s.get('class') for s in soup.select('[class*=size], [class*=variant], [class*=beden]')][:10])
-        except requests.RequestException as error:
-            print('::warning::', str(error)[:140])
-    for route in ['products.json?limit=2','sitemap.xml']:
-        r = session.get('https://manchcollection.com/'+route,timeout=18)
-        print('::notice::',route,r.status_code,r.text[:380].replace('\n',' '))
-    s=page('https://manchcollection.com/')
-    print('::notice::', [a['href'] for a in s.select('a[href]') if a.find('img')][:16], [urlsplit(t['src']).path[:70] for t in s.select('script[src]')][:12])
+    main()
