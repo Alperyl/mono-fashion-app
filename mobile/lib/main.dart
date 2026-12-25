@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:ui';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'catalog.dart';
@@ -760,9 +759,7 @@ class _HomeState extends State<Home> {
         if (pieces.length != ids.length)
           const Text('Bazı parçalar artık katalogda yok.'),
         if (pieces.isNotEmpty)
-          Text(
-            "Toplam ${pieces.fold<num>(0, (sum, p) => sum + p['price'] as num)} ₺",
-          ),
+          Text("Toplam ${pieces.fold<num>(0, (sum, p) => sum + p['price'])} ₺"),
       ],
     );
   }
