@@ -28,7 +28,17 @@ jobs:
         run: python3 ../scraper/catalog.py --bundle
       - run: flutter pub get
       - run: flutter analyze
-      - run: flutter test
+      - name: Flutter testleri
+        shell: bash
+        run: |
+          if ! flutter test --reporter expanded > "$RUNNER_TEMP/tests.log" 2>&1; then
+            cat "$RUNNER_TEMP/tests.log"
+            grep -A 9 -E 'EXCEPTION CAUGHT|following .* was thrown|Expected:|Error:|timed out' "$RUNNER_TEMP/tests.log" | head -40 | while IFS= read -r line; do
+              echo "::error::${line:0:240}"
+            done
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/tests.log"
       - run: flutter build apk --debug
       - uses: actions/upload-artifact@v6
         with:
