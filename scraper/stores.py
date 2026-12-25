@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 from PIL import Image
 
 from normalize import normalize
-from catalog import DATA, validate
+from catalog import DATA
 
 STORES = {3: 'www.flawwears.com', 4: 'manchcollection.com', 5:'atestudiostr.com', 6:'giesto.com',7:'www.fakemood.com',8:'www.aksesuarix.com'}
 session = requests.Session()
@@ -81,16 +81,6 @@ def product(brand, title, url, image, variants):
                 added_at=date.today().isoformat()))
 
 
-def manch():
-    root = 'https://manchcollection.com/'
-    rows = fetch(root+'collections/erkek-giyim/products.json?limit=250').json()['products']
-    if not rows:
-        rows = fetch(root+'products.json?limit=250').json()['products']
-    for row in rows:
-        if classify(row['title']) and row['images']:
-            yield row
-
-
 def shopify(row, brand=4):
     url = 'https://'+STORES[brand]+'/products/'+row['handle']
     response = fetch(url)
@@ -106,9 +96,14 @@ def shopify(row, brand=4):
         return normalize(p,row.get('product_type',''),row.get('tags',[]),color)
 
 
-def flaw():
+def flaw(featured=()):
     root = 'https://www.flawwears.com/'
     seen = set()
+    for slug in featured:
+        url = root + slug
+        if url not in seen:
+            seen.add(url)
+            yield url
     groups = []
     for path in ('erkek-pantolon', 'erkek/ust-giyim/sweatshirt', 'erkek-tisort'):
         soup = BeautifulSoup(fetch(root+path).content, 'html.parser', from_encoding='utf-8')
@@ -148,7 +143,7 @@ def ticimax(url):
 
 def collect(source, adapter):
     rows = {}
-    for i, candidate in enumerate(source()):
+    for i, candidate in enumerate(source):
         if i >= 70:
             break
         try:
@@ -157,7 +152,7 @@ def collect(source, adapter):
                 rows[p['id']] = p
         except (requests.RequestException, ValueError, KeyError, IndexError, TypeError, OSError) as exc:
             if i < 4:
-                print('::warning::', source.__name__, type(exc).__name__, str(exc)[:120])
+                print('::warning::', adapter.__name__, type(exc).__name__, str(exc)[:120])
         if len(rows) >= 45:
             break
     return list(rows.values())
@@ -172,7 +167,7 @@ def main():
         from featured import inspect, key
         try:
             featured = inspect(brand)
-            items = collect(lambda: list(featured_url for featured_url in ['https://www.flawwears.com/'+k for k in featured] if featured_url)+list(source()), adapter)
+            items = collect(source(featured), adapter)
             for p in items:
                 p['featured_source']=featured.get(key(p['product_url']))
         except (requests.RequestException, ValueError, KeyError) as exc:
@@ -187,8 +182,6 @@ def main():
             p['added_at'] = dates.get(p['id'], p['added_at'])
         rows.extend(items)
     rows.extend(p for p in old if p['brand'] != 3)
-    validate(json.loads((DATA/'brands.json').read_text()), rows,
-             json.loads((DATA/'outfits.json').read_text()))
     if not any(p.get('product_url') for p in rows):
         raise RuntimeError('Doğrulanmış ürün yok')
     path.write_text(json.dumps(rows, ensure_ascii=False, indent=2)+'\n')

@@ -2,9 +2,10 @@
 import re
 
 TYPES = {
+    'Takım': 'takim|tracksuit',
     'Eşofman': 'esofman|jogger|sweatpant',
     'Sweatshirt': 'sweat(?!pant)|hoodie|kapusonlu ust',
-    'Tişört': 'tisort|t-shirt|t shirt|tshirt|tee |polo yaka',
+    'Tişört': r'tisort|t-shirt|t shirt|tshirt|tee\b|long[ -]sleeve',
     'Ceket / Mont': 'ceket|mont|kaban|parka|jacket|trenckot',
     'Pantolon': 'pantolon|kot$|jean|denim|trouser|pants',
     'Kazak / Triko': 'kazak|triko|hirka|suveter|knit',
@@ -29,6 +30,8 @@ def fold(value):
 def match(table, *values):
     for value in values:
         text = fold(value)
+        if table is TYPES and re.search(r'\b(takim|tracksuit)\b', text):
+            return 'Takım'
         hits = [(m.start(), key) for key, pattern in table.items()
                 if (m := re.search(r'\b(?:'+pattern+r')'+(r'\b' if table is COLORS else ''), text))]
         if hits:
@@ -40,7 +43,8 @@ def normalize(p, collection='', tags='', variant=''):
     title = p['title']
     p['category'] = match(TYPES, title, collection, p.get('category',''))
     p['department'] = {
-        'Eşofman':'Alt Giyim','Pantolon':'Alt Giyim','Şort':'Alt Giyim',
+        'Takım': 'takim|tracksuit',
+    'Eşofman':'Alt Giyim','Pantolon':'Alt Giyim','Şort':'Alt Giyim',
         'Aksesuar':'Aksesuar','Ceket / Mont':'Dış Giyim',
     }.get(p['category'],'Üst Giyim')
     p['color'] = match(COLORS, title, variant, p.get('color',''), tags)

@@ -35,14 +35,30 @@ void main() {
       dates,
       orderedEquals(dates.toList()..sort((a, b) => b.compareTo(a))),
     );
+    expect(c.featured, isNotEmpty);
+    expect(
+      c.featured.every(
+        (p) =>
+            p['featured_source'] != null &&
+            p['image_url'] != null &&
+            p['in_stock'],
+      ),
+      isTrue,
+    );
+    expect(c.outfits.length, greaterThanOrEqualTo(8));
     for (final o in c.outfits) {
-      for (final id in o['items']) {
-        final p = c.item(id);
-        final q = c.similar(p).first;
-        expect(q['brand'], isNot(p['brand']));
-        expect(q['in_stock'], isTrue);
-        for (final key in ['category', 'cut_type', 'color']) {
-          expect(q[key], p[key]);
+      for (int i = 0; i < 2; i++) {
+        final ids = o['options'][i] as List;
+        expect(ids.first, o['items'][i]);
+        expect(ids.length, greaterThan(1));
+        final cover = c.item(ids.first);
+        for (final id in ids) {
+          final q = c.item(id);
+          expect(q['in_stock'], isTrue);
+          expect(q['image_url'], startsWith('https://'));
+          for (final k in ['category', 'fit', 'neckline', 'detail']) {
+            expect(q[k], cover[k]);
+          }
         }
       }
     }

@@ -35,15 +35,14 @@ def validate(brands, products, outfits):
         require(p["sizes"] and p["price"] > 0 and (p["gsm"] is None or p["gsm"] > 0) and
                 isinstance(p["in_stock"], bool), p["id"])
     require(outfits, "Kombin bulunamadı")
-    index = {p["id"]: p for p in products}
+    from styling import groups
+    buckets = groups(products)
+    expected = {rows[0]["id"]: [p["id"] for p in rows] for rows in buckets.values()}
+    require(any(p.get("featured_source") and p["in_stock"] for p in products), "Vitrin boş")
     for outfit in outfits:
-        require(outfit["items"] and set(outfit["items"]) <= ids, outfit["title"])
-        for key in outfit["items"]:
-            item = index[key]
-            require(item["in_stock"], f"{key} stokta değil")
-            require(any(other["brand"] != item["brand"] and other["in_stock"] and
-                        all(other[k] == item[k] for k in ("color", "category", "cut_type"))
-                        for other in products), f"{key} için muadil yok")
+        require(len(outfit["items"]) == len(outfit["options"]) == 2, outfit["title"])
+        for key, choices in zip(outfit["items"], outfit["options"]):
+            require(expected.get(key) == choices, outfit["title"])
     print(f"{len(names)} marka, {len(products)} ürün, {len(outfits)} kombin doğrulandı.")
 
 

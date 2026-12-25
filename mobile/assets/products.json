@@ -3,7 +3,7 @@
     "id": "3-68fb84c8b803680f",
     "title": "Curved White-Black Raglan Long Sleeve Tee",
     "brand": 3,
-    "category": "Diğer",
+    "category": "Tişört",
     "cut_type": "",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -21,7 +21,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-20b15c5ffc261dfd",
@@ -47,7 +50,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-8479a929212fe753",
@@ -76,13 +82,16 @@
     "department": "Alt Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Wide",
+    "detail": "Denim"
   },
   {
     "id": "3-86794de522e58100",
     "title": "Curved Printed White Boxy Fit Long-Sleeve",
     "brand": 3,
-    "category": "Diğer",
+    "category": "Tişört",
     "cut_type": "Boxy",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -100,7 +109,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "3-d67e4689a29cf043",
@@ -124,13 +136,16 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-61390d32e195caec",
     "title": "FW Stars Curved Ecru Long Sleeve",
     "brand": 3,
-    "category": "Diğer",
+    "category": "Tişört",
     "cut_type": "",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -149,7 +164,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-ffd2674eb57c9d19",
@@ -173,7 +191,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": ""
   },
   {
     "id": "3-a790de870320d1b6",
@@ -196,7 +217,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "3-8b232d4324f5ec32",
@@ -220,7 +244,10 @@
     "department": "Dış Giyim",
     "color": "Kırmızı",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-be7c4fd0c5a21624",
@@ -244,7 +271,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "3-81124280cf8334d6",
@@ -268,7 +298,10 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-388a40e2ea10066a",
@@ -293,13 +326,16 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-730ebe85c955797e",
     "title": "Curved Printed Black Boxy Fit Long-Sleeve",
     "brand": 3,
-    "category": "Diğer",
+    "category": "Tişört",
     "cut_type": "Boxy",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -317,7 +353,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "3-5823dd5bdc1c26fc",
@@ -342,7 +381,10 @@
     "department": "Alt Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-cdbafd2cb5c3ddbc",
@@ -366,7 +408,10 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-30db2257f7fa2c47",
@@ -390,7 +435,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-5b1c85f3fad6d1f5",
@@ -416,7 +464,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "3-9bcf2051dfa899d1",
@@ -441,7 +492,10 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Denim"
   },
   {
     "id": "3-1af693599e3a9f56",
@@ -465,7 +519,10 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": ""
   },
   {
     "id": "3-aa2af368174f3247",
@@ -493,13 +550,16 @@
     "department": "Alt Giyim",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Wide",
+    "detail": "Denim"
   },
   {
     "id": "3-fd0530d502dbd89f",
     "title": "Contrast Print Navy Blue-White Boxy Fit Raglan Long Sleeve",
     "brand": 3,
-    "category": "Diğer",
+    "category": "Tişört",
     "cut_type": "Boxy",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -517,7 +577,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "3-48c3bcf7b1186188",
@@ -541,13 +604,16 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Denim"
   },
   {
     "id": "3-9200b54a794613ab",
     "title": "Contrast Print White-Black Boxy Fit Raglan Long Sleeve",
     "brand": 3,
-    "category": "Diğer",
+    "category": "Tişört",
     "cut_type": "Boxy",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -565,7 +631,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "3-ed1aec0923d86fcb",
@@ -589,7 +658,10 @@
     "department": "Üst Giyim",
     "color": "Bordo",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-c89b255556f2977b",
@@ -614,7 +686,10 @@
     "department": "Alt Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-dc396a0a27fe45b1",
@@ -637,7 +712,10 @@
     "department": "Dış Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-6d307a38c466a8e9",
@@ -662,7 +740,10 @@
     "department": "Alt Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": ""
   },
   {
     "id": "3-1955651d2a10c38d",
@@ -688,7 +769,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "Kapüşonlu",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "3-5ba13e396f6d33b7",
@@ -712,7 +796,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-399e752d066d7508",
@@ -735,7 +822,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-e8d5ca1345500cc0",
@@ -760,7 +850,10 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": ""
   },
   {
     "id": "3-a82efa95bdf7e941",
@@ -784,7 +877,10 @@
     "department": "Üst Giyim",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-635d8a3ba3835a69",
@@ -809,7 +905,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "Yarım fermuarlı",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-b33fd01727b2e07c",
@@ -832,7 +931,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "3-25c4d35171b4e99f",
@@ -855,7 +957,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-26ce060185fe2ea8",
@@ -878,7 +983,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-1ac05a3423787d5b",
@@ -907,7 +1015,10 @@
     "department": "Alt Giyim",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Denim"
   },
   {
     "id": "3-5adfc3b84e4ecde3",
@@ -930,7 +1041,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "3-4f648b309df3abe3",
@@ -954,7 +1068,10 @@
     "department": "Dış Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-860f13637e59a00b",
@@ -978,13 +1095,16 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-644e7a4cda865d95",
     "title": "FW Gray Tracksuit",
     "brand": 3,
-    "category": "Diğer",
+    "category": "Takım",
     "cut_type": "",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -998,10 +1118,13 @@
     ],
     "in_stock": true,
     "added_at": "2026-12-25",
-    "department": "Üst Giyim",
+    "department": "takim|tracksuit",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-5d72e9c4e4f929f5",
@@ -1025,7 +1148,10 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-0201a0a6c252195f",
@@ -1049,7 +1175,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "3-f1dea2e043521f5b",
@@ -1073,7 +1202,10 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "3-db0e1cbac9ac9026",
@@ -1097,7 +1229,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://www.flawwears.com/new-drop"
+    "featured_source": "https://www.flawwears.com/new-drop",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-b92e3a0c861afd5c",
@@ -1123,7 +1258,10 @@
     "department": "Üst Giyim",
     "color": "Bordo",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": "Ekose"
   },
   {
     "id": "7-99675333a6c11e14",
@@ -1146,7 +1284,10 @@
     "department": "Üst Giyim",
     "color": "Sarı",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-48ba549d6f25baba",
@@ -1172,7 +1313,10 @@
     "department": "Üst Giyim",
     "color": "Kahverengi",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-0dc137f90c6c30a7",
@@ -1197,7 +1341,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-9271b614f9e8b1c0",
@@ -1222,7 +1369,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-ae535ef75b442f6f",
@@ -1247,7 +1397,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-22f10ea403259505",
@@ -1273,7 +1426,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-fa254ffb93dc7bcd",
@@ -1299,7 +1455,10 @@
     "department": "Alt Giyim",
     "color": "Haki",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "Balloon",
+    "detail": ""
   },
   {
     "id": "7-b2ca092063c918b1",
@@ -1324,7 +1483,10 @@
     "department": "Üst Giyim",
     "color": "Mavi",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-d145ed8a86cdea03",
@@ -1349,7 +1511,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-f0271b947daa7225",
@@ -1375,7 +1540,10 @@
     "department": "Üst Giyim",
     "color": "Yeşil",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-48aefa9035734d71",
@@ -1399,7 +1567,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-e4de5316aebc3344",
@@ -1425,7 +1596,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-51937dd1f1cdd68d",
@@ -1451,7 +1625,10 @@
     "department": "Üst Giyim",
     "color": "Kahverengi",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-4f5d1e9f839ca3fb",
@@ -1474,7 +1651,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-3ff9fac434de9715",
@@ -1500,7 +1680,10 @@
     "department": "Alt Giyim",
     "color": "Haki",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-54f6f6b9993817b2",
@@ -1525,7 +1708,10 @@
     "department": "Dış Giyim",
     "color": "Haki",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-66b17505ee3b04d0",
@@ -1550,7 +1736,10 @@
     "department": "Alt Giyim",
     "color": "Haki",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": "Denim"
   },
   {
     "id": "7-8b9e615314424677",
@@ -1575,7 +1764,10 @@
     "department": "Dış Giyim",
     "color": "Haki",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": "Denim"
   },
   {
     "id": "7-e40bec5a4dc55762",
@@ -1600,7 +1792,10 @@
     "department": "Üst Giyim",
     "color": "Haki",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-d208b8caa46213f0",
@@ -1625,7 +1820,10 @@
     "department": "Üst Giyim",
     "color": "Haki",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-8cd1e45186ce4c91",
@@ -1651,7 +1849,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-e6cfc6cd56fefa5b",
@@ -1677,7 +1878,10 @@
     "department": "Üst Giyim",
     "color": "Kahverengi",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Yarım fermuarlı",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-62ab8d403f8a10ef",
@@ -1702,7 +1906,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": "Çizgili"
   },
   {
     "id": "7-6409bb3dfb13441a",
@@ -1725,7 +1932,10 @@
     "department": "Üst Giyim",
     "color": "Bordo",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-9ec9f23598d47699",
@@ -1750,7 +1960,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-9f0666fdec0b09d6",
@@ -1775,7 +1988,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-5c63263efa7134ef",
@@ -1800,7 +2016,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-e06ccb0a17715314",
@@ -1823,7 +2042,10 @@
     "department": "Üst Giyim",
     "color": "Haki",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-16b7e72057e63087",
@@ -1845,7 +2067,10 @@
     "department": "Dış Giyim",
     "color": "Diğer",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-ef6fdc5ba8875071",
@@ -1867,7 +2092,10 @@
     "department": "Dış Giyim",
     "color": "Gri",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-a78920db3d0f954a",
@@ -1889,7 +2117,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-854a3b6d2bb71930",
@@ -1911,7 +2142,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-fc42daa3c0881b34",
@@ -1933,7 +2167,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-27ca42b6d078a32e",
@@ -1957,7 +2194,10 @@
     "department": "Dış Giyim",
     "color": "Mavi",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": "Denim"
   },
   {
     "id": "7-6454770877d380e7",
@@ -1982,7 +2222,10 @@
     "department": "Üst Giyim",
     "color": "Mavi",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": "Denim"
   },
   {
     "id": "7-895ceffe6b615456",
@@ -2006,7 +2249,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-6e50fff21844f434",
@@ -2029,7 +2275,10 @@
     "department": "Üst Giyim",
     "color": "Mavi",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-686a0058a38f5e6d",
@@ -2053,7 +2302,10 @@
     "department": "Üst Giyim",
     "color": "Kırmızı",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-213468e39e7ee6d1",
@@ -2077,7 +2329,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-0c341e0f9fec5e2c",
@@ -2101,7 +2356,10 @@
     "department": "Üst Giyim",
     "color": "Yeşil",
     "gender": "Unisex",
-    "featured_source": "https://www.fakemood.com/"
+    "featured_source": "https://www.fakemood.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-d0e2e05308a2a77a",
@@ -2125,7 +2383,10 @@
     "department": "Üst Giyim",
     "color": "Pembe",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-d29e289ba1820ed0",
@@ -2151,7 +2412,10 @@
     "department": "Alt Giyim",
     "color": "Kahverengi",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-dd3231815f74a314",
@@ -2177,7 +2441,10 @@
     "department": "Üst Giyim",
     "color": "Kahverengi",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-426ba172e2e904aa",
@@ -2200,7 +2467,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-06b3459e1f70f6a0",
@@ -2223,7 +2493,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-a227aaace99414c0",
@@ -2246,7 +2519,10 @@
     "department": "Üst Giyim",
     "color": "Yeşil",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-8250443772a95a06",
@@ -2269,7 +2545,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-e9c6773e8223f0eb",
@@ -2295,7 +2574,10 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-4fcb33e798e410d7",
@@ -2317,7 +2599,10 @@
     "department": "Alt Giyim",
     "color": "Yeşil",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-23ea89bae70ccc4d",
@@ -2342,7 +2627,10 @@
     "department": "Alt Giyim",
     "color": "Beyaz",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-db4b6d2798cc0bab",
@@ -2367,7 +2655,10 @@
     "department": "Üst Giyim",
     "color": "Haki",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-51d35654c56855d7",
@@ -2393,7 +2684,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-59400c985cc63e11",
@@ -2418,7 +2712,10 @@
     "department": "Alt Giyim",
     "color": "Pembe",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Relaxed",
+    "detail": ""
   },
   {
     "id": "7-f2a5813bfdb48744",
@@ -2439,7 +2736,10 @@
     "department": "Üst Giyim",
     "color": "Pembe",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-1f0697bf2452c999",
@@ -2464,7 +2764,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-1ddbfe4efd8809cd",
@@ -2489,7 +2792,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-939cfa3d21c5cc89",
@@ -2514,7 +2820,10 @@
     "department": "Üst Giyim",
     "color": "Mavi",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-1ccf5fbb6b0e3f25",
@@ -2539,7 +2848,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-3db5728ce72ac408",
@@ -2564,7 +2876,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-c6554dbebc21d525",
@@ -2589,7 +2904,10 @@
     "department": "Üst Giyim",
     "color": "Mavi",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-e9f53caf81cb5c1d",
@@ -2614,7 +2932,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-1d2d749526907125",
@@ -2639,7 +2960,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-0330c54eb21f4b12",
@@ -2664,7 +2988,10 @@
     "department": "Üst Giyim",
     "color": "Mavi",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-77db0b39f12994ed",
@@ -2689,7 +3016,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-2dc374f8befe05d9",
@@ -2713,7 +3043,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": "https://giesto.com/"
+    "featured_source": "https://giesto.com/",
+    "neckline": "",
+    "fit": "Regular",
+    "detail": ""
   },
   {
     "id": "6-3a9ccff3825803a7",
@@ -2734,7 +3067,10 @@
     "department": "Dış Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Dik yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-46ecb3d34d66bf66",
@@ -2755,7 +3091,10 @@
     "department": "Dış Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-bd756928bfefe171",
@@ -2776,7 +3115,10 @@
     "department": "Dış Giyim",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-65f59506136aa87c",
@@ -2797,7 +3139,10 @@
     "department": "Dış Giyim",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-7c664e9564d7561a",
@@ -2818,7 +3163,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-60f43c3d762896f3",
@@ -2839,7 +3187,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Dik yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-a48ac85761e90af7",
@@ -2860,7 +3211,10 @@
     "department": "Üst Giyim",
     "color": "Sarı",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-5ec437dc228d242d",
@@ -2881,7 +3235,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": "Keten"
   },
   {
     "id": "6-1b860255f13cc8e0",
@@ -2902,13 +3259,16 @@
     "department": "Dış Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": "Kaşe"
   },
   {
     "id": "6-584058a35781fa8a",
     "title": "Polo Yaka Kontrast Renk Detaylı Nakışlı Antrasit Triko Kazak",
     "brand": 6,
-    "category": "Tişört",
+    "category": "Kazak / Triko",
     "cut_type": "",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -2923,7 +3283,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Polo yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-7cbddb9dc039fc99",
@@ -2944,7 +3307,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": ""
   },
   {
     "id": "6-6d11b1e7d9a5ca9f",
@@ -2965,7 +3331,10 @@
     "department": "Üst Giyim",
     "color": "Yeşil",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": ""
   },
   {
     "id": "6-7f16c473a39e7f54",
@@ -2989,7 +3358,10 @@
     "department": "Üst Giyim",
     "color": "Bordo",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": ""
   },
   {
     "id": "6-92c59da5b2b2f856",
@@ -3010,7 +3382,10 @@
     "department": "Üst Giyim",
     "color": "Bordo",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": "Ekose"
   },
   {
     "id": "6-a02a14e27dcb6641",
@@ -3031,7 +3406,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-d06ac42f37d2a27b",
@@ -3052,7 +3430,10 @@
     "department": "Aksesuar",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": "Denim"
   },
   {
     "id": "6-c9ebcd1a13fb5fd3",
@@ -3073,13 +3454,16 @@
     "department": "Dış Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-22ace09f79ca8699",
     "title": "Çift Renkli Nakışlı Polo Yaka Lacivert Triko Kazak",
     "brand": 6,
-    "category": "Tişört",
+    "category": "Kazak / Triko",
     "cut_type": "",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -3094,7 +3478,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Polo yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-8f13e60c995e3464",
@@ -3115,7 +3502,10 @@
     "department": "Dış Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": "Kaşe"
   },
   {
     "id": "6-4f76971370f3acfd",
@@ -3136,7 +3526,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Bisiklet yaka",
+    "fit": "Cropped",
+    "detail": ""
   },
   {
     "id": "6-ad26b7823356395d",
@@ -3157,7 +3550,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Bisiklet yaka",
+    "fit": "Cropped",
+    "detail": ""
   },
   {
     "id": "6-50ea955f35662065",
@@ -3178,7 +3574,10 @@
     "department": "Dış Giyim",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Regular",
+    "detail": "Kaşe"
   },
   {
     "id": "6-7e0a4407cd5f0533",
@@ -3200,7 +3599,10 @@
     "department": "Üst Giyim",
     "color": "Kırmızı",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Bisiklet yaka",
+    "fit": "Cropped",
+    "detail": ""
   },
   {
     "id": "6-817688316a1be622",
@@ -3222,13 +3624,16 @@
     "department": "Dış Giyim",
     "color": "Kırmızı",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": "Deri"
   },
   {
     "id": "6-c41bd7cdc00532bc",
     "title": "Polo Yaka Kontrast Renk Detaylı Nakışlı Gri Triko Kazak",
     "brand": 6,
-    "category": "Tişört",
+    "category": "Kazak / Triko",
     "cut_type": "",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -3244,7 +3649,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Polo yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-df34b3262f274420",
@@ -3265,7 +3673,10 @@
     "department": "Dış Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": "Kaşe"
   },
   {
     "id": "6-743e7437a085216c",
@@ -3288,7 +3699,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Yarım fermuarlı",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-954262e7c92b423f",
@@ -3309,7 +3723,10 @@
     "department": "Dış Giyim",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-43c01633d2f2914b",
@@ -3330,7 +3747,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-e53fe32d8515e797",
@@ -3351,7 +3771,10 @@
     "department": "Dış Giyim",
     "color": "Bordo",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-2a9b658832725bc9",
@@ -3372,7 +3795,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "6-e7fe8d8519726d9c",
@@ -3393,7 +3819,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-80a4f0d1638bc008",
@@ -3415,7 +3844,10 @@
     "department": "Dış Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": "Kaşe"
   },
   {
     "id": "6-8c90b09dba6b4bc1",
@@ -3436,7 +3868,10 @@
     "department": "Aksesuar",
     "color": "Bej",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-205d37ee788e5cad",
@@ -3460,7 +3895,10 @@
     "department": "Alt Giyim",
     "color": "Bej",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": "Pileli"
   },
   {
     "id": "6-b29794d709ac3f9a",
@@ -3481,7 +3919,10 @@
     "department": "Üst Giyim",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Bisiklet yaka",
+    "fit": "",
+    "detail": "Örgü"
   },
   {
     "id": "6-40642cf4793b182d",
@@ -3502,7 +3943,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Regular",
+    "detail": ""
   },
   {
     "id": "6-14fb987cc2bf1a46",
@@ -3523,7 +3967,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Bisiklet yaka",
+    "fit": "",
+    "detail": "Örgü"
   },
   {
     "id": "6-fdf484707f0d9494",
@@ -3544,7 +3991,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-1abe0ad68a779875",
@@ -3565,7 +4015,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-b367c5c9ef6ffa5c",
@@ -3587,7 +4040,10 @@
     "department": "Üst Giyim",
     "color": "Bordo",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-5a784147a3aaecfc",
@@ -3611,7 +4067,10 @@
     "department": "Dış Giyim",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-81d9da607c9c5818",
@@ -3632,7 +4091,10 @@
     "department": "Dış Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-285e2002918396c4",
@@ -3656,7 +4118,10 @@
     "department": "Dış Giyim",
     "color": "Bej",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Dik yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-3f4c3ef56ccf25b7",
@@ -3679,7 +4144,10 @@
     "department": "Dış Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Dik yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-64e6fe21924b3c52",
@@ -3703,7 +4171,10 @@
     "department": "Dış Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Dik yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-e75def0f8a3c309b",
@@ -3726,7 +4197,10 @@
     "department": "Dış Giyim",
     "color": "Kırmızı",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Dik yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-db888923957ad3fb",
@@ -3748,7 +4222,10 @@
     "department": "Dış Giyim",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-034cd5ca65829c87",
@@ -3769,7 +4246,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-288ae4d3e4c3db15",
@@ -3791,7 +4271,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Bootcut",
+    "detail": "Denim"
   },
   {
     "id": "6-1ce1413b0b81bf10",
@@ -3812,7 +4295,10 @@
     "department": "Aksesuar",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-4728b531fbaf38bc",
@@ -3834,7 +4320,10 @@
     "department": "Üst Giyim",
     "color": "Sarı",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Bisiklet yaka",
+    "fit": "Cropped",
+    "detail": ""
   },
   {
     "id": "6-380bd45d76d190c6",
@@ -3855,7 +4344,10 @@
     "department": "Aksesuar",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-32abac899b7ea85a",
@@ -3876,7 +4368,10 @@
     "department": "Aksesuar",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-319f77fec7f6f4a9",
@@ -3897,7 +4392,10 @@
     "department": "Alt Giyim",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": "Denim"
   },
   {
     "id": "6-073343a503c53067",
@@ -3918,7 +4416,10 @@
     "department": "Dış Giyim",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-9d650719e90ab0e9",
@@ -3939,7 +4440,10 @@
     "department": "Alt Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": "Pileli"
   },
   {
     "id": "6-9ee65842fff1d837",
@@ -3963,7 +4467,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-3f099c76e67fc3d2",
@@ -3987,7 +4494,10 @@
     "department": "Alt Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-e27d5839869214d9",
@@ -4011,7 +4521,10 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-4947d0326749b4ee",
@@ -4036,7 +4549,10 @@
     "department": "Alt Giyim",
     "color": "Mavi",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Slim",
+    "detail": "Denim"
   },
   {
     "id": "6-4ab49e0c0323c0f5",
@@ -4060,7 +4576,10 @@
     "department": "Alt Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Slim",
+    "detail": "Denim"
   },
   {
     "id": "6-37b32f63aac8afd1",
@@ -4084,7 +4603,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Slim",
+    "detail": "Denim"
   },
   {
     "id": "6-cb05c5c59ee47eee",
@@ -4108,7 +4630,10 @@
     "department": "Alt Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Slim",
+    "detail": "Denim"
   },
   {
     "id": "5-348ac9ba7ae06745",
@@ -4132,7 +4657,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": "https://atestudiostr.com/"
+    "featured_source": "https://atestudiostr.com/",
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "5-0f785a8ac640e8d5",
@@ -4156,7 +4684,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": "https://atestudiostr.com/"
+    "featured_source": "https://atestudiostr.com/",
+    "neckline": "",
+    "fit": "Relaxed",
+    "detail": "Pileli"
   },
   {
     "id": "5-7dad30e20a1a72b8",
@@ -4180,7 +4711,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": "https://atestudiostr.com/"
+    "featured_source": "https://atestudiostr.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-b67dab5456b2dff9",
@@ -4204,7 +4738,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": "https://atestudiostr.com/"
+    "featured_source": "https://atestudiostr.com/",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-387d5f2053a84891",
@@ -4228,7 +4765,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": "https://atestudiostr.com/"
+    "featured_source": "https://atestudiostr.com/",
+    "neckline": "",
+    "fit": "Relaxed",
+    "detail": "Pileli"
   },
   {
     "id": "5-833f3009f682130f",
@@ -4252,7 +4792,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": "https://atestudiostr.com/"
+    "featured_source": "https://atestudiostr.com/",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "5-a22685287245060a",
@@ -4277,7 +4820,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": "https://atestudiostr.com/"
+    "featured_source": "https://atestudiostr.com/",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "5-5dd2604d48105e9b",
@@ -4301,7 +4847,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": "https://atestudiostr.com/"
+    "featured_source": "https://atestudiostr.com/",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Pileli"
   },
   {
     "id": "5-6b71b432e7a65157",
@@ -4325,7 +4874,10 @@
     "department": "Dış Giyim",
     "color": "Bordo",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Regular",
+    "detail": "Kaşe"
   },
   {
     "id": "5-d4ef8c441a9f71fe",
@@ -4349,7 +4901,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Kapüşonlu",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "5-dc43c636d0129ad2",
@@ -4373,7 +4928,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Bisiklet yaka",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "5-b52c730844141414",
@@ -4397,7 +4955,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Kapüşonlu",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "5-bad37cdf1982776e",
@@ -4421,7 +4982,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "5-72891a7d250dbe1c",
@@ -4445,7 +5009,10 @@
     "department": "Alt Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": ""
   },
   {
     "id": "5-b3abe71d3448eff3",
@@ -4468,7 +5035,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "5-9fbebfad023effa2",
@@ -4489,7 +5059,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "5-63e3c55dedeb2053",
@@ -4513,7 +5086,10 @@
     "department": "Üst Giyim",
     "color": "Yeşil",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": "Keten"
   },
   {
     "id": "5-e9e6d0bc348cfdb2",
@@ -4535,7 +5111,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": "Denim"
   },
   {
     "id": "5-0a6e357ba7da1d9d",
@@ -4559,7 +5138,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-2ec6e963c46970d3",
@@ -4583,7 +5165,10 @@
     "department": "Üst Giyim",
     "color": "Kırmızı",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-a0bbf7635537bb3f",
@@ -4607,7 +5192,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-2201180a5bb85070",
@@ -4631,7 +5219,10 @@
     "department": "Üst Giyim",
     "color": "Kırmızı",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-5cd967583907b328",
@@ -4655,7 +5246,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "5-dcec04dca770ad49",
@@ -4679,7 +5273,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Bisiklet yaka",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "5-38eccefea94ce564",
@@ -4703,7 +5300,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Dik yaka",
+    "fit": "",
+    "detail": "Deri"
   },
   {
     "id": "5-8129e7a31e05f7e1",
@@ -4724,7 +5324,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Dik yaka",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "5-58787ad6e443b602",
@@ -4748,7 +5351,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-cb846a9b8c4410e1",
@@ -4772,7 +5378,10 @@
     "department": "Üst Giyim",
     "color": "Kahverengi",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "5-62d0e9b278e012f8",
@@ -4796,7 +5405,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "5-0ddbe0f01028cfed",
@@ -4819,13 +5431,16 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Boxy",
+    "detail": ""
   },
   {
     "id": "5-2ff236cade05ccd5",
     "title": "Kırçıllı Polo Yaka Relaxed Fit Triko Kazak",
     "brand": 5,
-    "category": "Tişört",
+    "category": "Kazak / Triko",
     "cut_type": "Relaxed",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -4843,7 +5458,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Polo yaka",
+    "fit": "Relaxed",
+    "detail": ""
   },
   {
     "id": "5-6720d5b4f2c8642c",
@@ -4867,7 +5485,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Yarım fermuarlı",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "5-282d4d76fc099382",
@@ -4891,7 +5512,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-c658558a9d01f1a9",
@@ -4915,7 +5539,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "5-12c84ba406e28a8d",
@@ -4938,7 +5565,10 @@
     "department": "Alt Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Bootcut",
+    "detail": "Denim"
   },
   {
     "id": "5-d5502f909497f2bd",
@@ -4964,7 +5594,10 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Super Baggy",
+    "detail": "Denim"
   },
   {
     "id": "5-71607bee7e0a8460",
@@ -4988,7 +5621,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "5-d7217519ddda892f",
@@ -5010,7 +5646,10 @@
     "department": "Aksesuar",
     "color": "Diğer",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-8583a6542c640a62",
@@ -5032,7 +5671,10 @@
     "department": "Aksesuar",
     "color": "Diğer",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-760a63049f869b4c",
@@ -5053,7 +5695,10 @@
     "department": "Aksesuar",
     "color": "Diğer",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-5660460ede38674a",
@@ -5077,7 +5722,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Straight",
+    "detail": "Denim"
   },
   {
     "id": "5-55936c8f959c8bf7",
@@ -5101,7 +5749,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "5-47c97031b82076f2",
@@ -5125,7 +5776,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": "Örgü"
   },
   {
     "id": "5-c50ec09584656be7",
@@ -5149,7 +5803,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-fc0f23c36ae6f723",
@@ -5173,7 +5830,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Relaxed",
+    "detail": ""
   },
   {
     "id": "5-d71c56027fd12781",
@@ -5197,7 +5857,10 @@
     "department": "Alt Giyim",
     "color": "Beyaz",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Çizgili"
   },
   {
     "id": "5-cf573edfbe5b9d35",
@@ -5223,7 +5886,10 @@
     "department": "Aksesuar",
     "color": "Beyaz",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-97b106e76c33d46b",
@@ -5247,7 +5913,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "5-16a79ef8524b7a8a",
@@ -5272,7 +5941,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Relaxed",
+    "detail": "Denim"
   },
   {
     "id": "5-a41ed7a1612e7b75",
@@ -5296,7 +5968,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "5-3051d9a6ade37fcf",
@@ -5321,7 +5996,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Denim"
   },
   {
     "id": "5-d11378043a03707b",
@@ -5345,7 +6023,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Unisex",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": "Deri"
   },
   {
     "id": "4-e683782db47de29c",
@@ -5369,7 +6050,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "4-a1f94f0b090f487d",
@@ -5393,7 +6077,10 @@
     "department": "Üst Giyim",
     "color": "Bej",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "4-ce6ce3323635ee04",
@@ -5417,7 +6104,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "4-2a7ba9f0a0a375a3",
@@ -5441,7 +6131,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "4-1e5774bc887c94f3",
@@ -5465,7 +6158,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "4-22390ea9cf11f6dc",
@@ -5488,7 +6184,10 @@
     "department": "Dış Giyim",
     "color": "Haki",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": "Şişme"
   },
   {
     "id": "4-47e87b466f7eeb0c",
@@ -5512,7 +6211,10 @@
     "department": "Dış Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": "Şişme"
   },
   {
     "id": "4-5b6a7e8e18319e8b",
@@ -5536,7 +6238,10 @@
     "department": "Dış Giyim",
     "color": "Bordo",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": "Şişme"
   },
   {
     "id": "4-bbe7fee4df2879fc",
@@ -5559,7 +6264,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": "Şişme"
   },
   {
     "id": "4-49bc89ee173164fc",
@@ -5583,7 +6291,10 @@
     "department": "Dış Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "",
+    "detail": "Deri"
   },
   {
     "id": "4-8881db38bb96ea57",
@@ -5607,7 +6318,10 @@
     "department": "Dış Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-229b03d6d1f3c561",
@@ -5631,7 +6345,10 @@
     "department": "Dış Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-4b5e00686c2b9ba4",
@@ -5654,7 +6371,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-62b4dafbf12b135c",
@@ -5678,7 +6398,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-15243e220a6d318f",
@@ -5702,7 +6425,10 @@
     "department": "Üst Giyim",
     "color": "Bej",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-605bf3f5ebb41423",
@@ -5726,7 +6452,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-18913a877df0b9e0",
@@ -5749,7 +6478,10 @@
     "department": "Dış Giyim",
     "color": "Bej",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "",
+    "detail": "Deri"
   },
   {
     "id": "4-253b83b8c606fac8",
@@ -5772,7 +6504,10 @@
     "department": "Dış Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": "Denim"
   },
   {
     "id": "4-386066e39981291a",
@@ -5794,7 +6529,10 @@
     "department": "Dış Giyim",
     "color": "Mavi",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": "Denim"
   },
   {
     "id": "4-e20d562be42433e2",
@@ -5817,7 +6555,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": "Denim"
   },
   {
     "id": "4-cdb6c3fcb3e55c0f",
@@ -5840,7 +6581,10 @@
     "department": "Alt Giyim",
     "color": "Mavi",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Regular",
+    "detail": "Denim"
   },
   {
     "id": "4-166d83a45d25876f",
@@ -5864,7 +6608,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": ""
   },
   {
     "id": "4-7908e0cf9a7eb34f",
@@ -5888,7 +6635,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": ""
   },
   {
     "id": "4-44d9ce8991c1c812",
@@ -5912,7 +6662,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": ""
   },
   {
     "id": "4-8523296fe45efdcf",
@@ -5936,7 +6689,10 @@
     "department": "Üst Giyim",
     "color": "Haki",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": ""
   },
   {
     "id": "4-5107c0d08eaad202",
@@ -5960,7 +6716,10 @@
     "department": "Üst Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Cropped",
+    "detail": ""
   },
   {
     "id": "4-ac94ad136bef145d",
@@ -5983,7 +6742,10 @@
     "department": "Üst Giyim",
     "color": "Yeşil",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "V yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-af66cca42c587f8b",
@@ -6007,7 +6769,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "4-43b00aea85fd404a",
@@ -6031,7 +6796,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "4-eb1476f772c95b00",
@@ -6055,7 +6823,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "4-9d1614f57b775aa4",
@@ -6079,7 +6850,10 @@
     "department": "Üst Giyim",
     "color": "Yeşil",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-31de7351f35f8ab7",
@@ -6103,7 +6877,10 @@
     "department": "Üst Giyim",
     "color": "Kırmızı",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-3e2faadc06ce4544",
@@ -6127,7 +6904,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-f6dd7bf8fb5301f6",
@@ -6151,7 +6931,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-4f40bbd478b2c13e",
@@ -6175,7 +6958,10 @@
     "department": "Alt Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Regular",
+    "detail": ""
   },
   {
     "id": "4-e83164b8119957a4",
@@ -6196,7 +6982,10 @@
     "department": "Alt Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Regular",
+    "detail": ""
   },
   {
     "id": "4-b4373f257c16b11c",
@@ -6220,7 +7009,10 @@
     "department": "Alt Giyim",
     "color": "Bej",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Regular",
+    "detail": ""
   },
   {
     "id": "4-b54da310b2455528",
@@ -6244,7 +7036,10 @@
     "department": "Alt Giyim",
     "color": "Bordo",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Regular",
+    "detail": ""
   },
   {
     "id": "4-1fe5b829e5817fd3",
@@ -6267,7 +7062,10 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Regular",
+    "detail": ""
   },
   {
     "id": "4-a841b0b05a53c325",
@@ -6290,7 +7088,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-70c86b1dd16e817c",
@@ -6314,7 +7115,10 @@
     "department": "Üst Giyim",
     "color": "Haki",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-b2e5624e945c12d8",
@@ -6338,7 +7142,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-afb932bd1cc58441",
@@ -6362,7 +7169,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-758cc0a5db5eb180",
@@ -6386,7 +7196,10 @@
     "department": "Üst Giyim",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-81019033cee14be4",
@@ -6410,7 +7223,10 @@
     "department": "Üst Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-0f3df48c0a24fa7a",
@@ -6434,7 +7250,10 @@
     "department": "Üst Giyim",
     "color": "Bej",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-0a6a64bfb1885a75",
@@ -6458,13 +7277,16 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "Kapüşonlu",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-026821e961d774cb",
     "title": "MT4467 - ÇıtÇıtlı Fitilli Sweatshirt Pantolon Takım Siyah",
     "brand": 4,
-    "category": "Sweatshirt",
+    "category": "Takım",
     "cut_type": "",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -6478,16 +7300,19 @@
     ],
     "in_stock": true,
     "added_at": "2026-12-25",
-    "department": "Üst Giyim",
+    "department": "takim|tracksuit",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-ecee8dfcecad78ce",
     "title": "MT4467 - ÇıtÇıtlı Fitilli Sweatshirt Pantolon Takım Kahve",
     "brand": 4,
-    "category": "Sweatshirt",
+    "category": "Takım",
     "cut_type": "",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -6502,16 +7327,19 @@
     ],
     "in_stock": true,
     "added_at": "2026-12-25",
-    "department": "Üst Giyim",
+    "department": "takim|tracksuit",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-64f16ece537c5d10",
     "title": "MT4467 - ÇıtÇıtlı Fitilli Sweatshirt Pantolon Takım Antrasit",
     "brand": 4,
-    "category": "Sweatshirt",
+    "category": "Takım",
     "cut_type": "",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -6526,10 +7354,13 @@
     ],
     "in_stock": true,
     "added_at": "2026-12-25",
-    "department": "Üst Giyim",
+    "department": "takim|tracksuit",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-e59ebcb832d13d17",
@@ -6551,7 +7382,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-8976c32d7739a481",
@@ -6573,7 +7407,10 @@
     "department": "Üst Giyim",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "V yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-9e20aec84279963c",
@@ -6596,7 +7433,10 @@
     "department": "Üst Giyim",
     "color": "Beyaz",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "V yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-a11d9854d3283067",
@@ -6618,7 +7458,10 @@
     "department": "Üst Giyim",
     "color": "Bordo",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "V yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-23e273338b21017f",
@@ -6640,7 +7483,10 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "4-8669bcf0ccb6707b",
@@ -6661,7 +7507,10 @@
     "department": "Dış Giyim",
     "color": "Diğer",
     "gender": "Erkek",
-    "featured_source": "https://manchcollection.com/collections/yeni-gelenler"
+    "featured_source": "https://manchcollection.com/collections/yeni-gelenler",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "4-be3272b13b50fbef",
@@ -6682,7 +7531,10 @@
     "department": "Dış Giyim",
     "color": "Bej",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "4-b3cc5cfca3395998",
@@ -6703,13 +7555,16 @@
     "department": "Dış Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": "Kaşe"
   },
   {
     "id": "4-56066464af7c5bf2",
     "title": "MS4330 - Polo Yaka Uzun Kollu Basic Triko Kahve",
     "brand": 4,
-    "category": "Tişört",
+    "category": "Kazak / Triko",
     "cut_type": "",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -6724,7 +7579,10 @@
     "department": "Üst Giyim",
     "color": "Kahverengi",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Polo yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-0d635b3970868c4a",
@@ -6748,7 +7606,10 @@
     "department": "Aksesuar",
     "color": "Lacivert",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": ""
   },
   {
     "id": "4-a8708075ebbe63b6",
@@ -6769,7 +7630,10 @@
     "department": "Üst Giyim",
     "color": "Haki",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-f7646cb82e453148",
@@ -6790,13 +7654,16 @@
     "department": "Alt Giyim",
     "color": "Siyah",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Regular",
+    "detail": "Denim"
   },
   {
     "id": "4-a294682814a4acb4",
     "title": "MS4453 - Çift Renk Polo Yaka Nakışlı Kazak Kırmızı-Gri",
     "brand": 4,
-    "category": "Tişört",
+    "category": "Kazak / Triko",
     "cut_type": "",
     "fabric": "Belirtilmemiş",
     "gsm": null,
@@ -6811,7 +7678,10 @@
     "department": "Üst Giyim",
     "color": "Kırmızı",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "Polo yaka",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "4-d8bd5644b9627799",
@@ -6832,7 +7702,10 @@
     "department": "Alt Giyim",
     "color": "Sarı",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "Regular",
+    "detail": "Denim"
   },
   {
     "id": "4-fb22ac5b9d85f989",
@@ -6856,7 +7729,10 @@
     "department": "Üst Giyim",
     "color": "Gri",
     "gender": "Erkek",
-    "featured_source": null
+    "featured_source": null,
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "8-7a450ea276a8e11b",
@@ -6881,7 +7757,10 @@
     "department": "Alt Giyim",
     "gender": "Erkek",
     "price_usd": 52.5,
-    "rate_date": "2026-12-24"
+    "rate_date": "2026-12-24",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "8-585c99bd07a25a6f",
@@ -6907,7 +7786,10 @@
     "department": "Alt Giyim",
     "gender": "Erkek",
     "price_usd": 59.5,
-    "rate_date": "2026-12-24"
+    "rate_date": "2026-12-24",
+    "neckline": "",
+    "fit": "Balloon",
+    "detail": "Denim"
   },
   {
     "id": "8-03e02d404b05fea6",
@@ -6935,7 +7817,10 @@
     "department": "Alt Giyim",
     "gender": "Erkek",
     "price_usd": 61.83,
-    "rate_date": "2026-12-24"
+    "rate_date": "2026-12-24",
+    "neckline": "",
+    "fit": "Super Baggy",
+    "detail": "Kargo"
   },
   {
     "id": "8-854158694db6d786",
@@ -6963,7 +7848,10 @@
     "department": "Alt Giyim",
     "gender": "Erkek",
     "price_usd": 58.33,
-    "rate_date": "2026-12-24"
+    "rate_date": "2026-12-24",
+    "neckline": "",
+    "fit": "",
+    "detail": "Kargo"
   },
   {
     "id": "0-0",
@@ -6987,7 +7875,10 @@
     "added_at": "2026-05-31",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Straight",
+    "detail": "Pileli"
   },
   {
     "id": "0-1",
@@ -7011,7 +7902,10 @@
     "added_at": "2026-05-14",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Bootcut",
+    "detail": "Denim"
   },
   {
     "id": "0-2",
@@ -7035,7 +7929,10 @@
     "added_at": "2026-04-27",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Flared",
+    "detail": ""
   },
   {
     "id": "0-3",
@@ -7059,7 +7956,10 @@
     "added_at": "2026-04-10",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Balloon",
+    "detail": "Kargo"
   },
   {
     "id": "0-4",
@@ -7083,7 +7983,10 @@
     "added_at": "2026-03-24",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Denim"
   },
   {
     "id": "0-5",
@@ -7107,7 +8010,10 @@
     "added_at": "2026-03-07",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Super Baggy",
+    "detail": "Denim"
   },
   {
     "id": "0-6",
@@ -7131,7 +8037,10 @@
     "added_at": "2026-05-19",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Cropped Boxy",
+    "detail": ""
   },
   {
     "id": "0-7",
@@ -7155,7 +8064,10 @@
     "added_at": "2026-05-02",
     "url": null,
     "department": "Dış Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": "Keten"
   },
   {
     "id": "0-8",
@@ -7179,7 +8091,10 @@
     "added_at": "2026-04-15",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "Yarım fermuarlı",
+    "fit": "Relaxed",
+    "detail": ""
   },
   {
     "id": "0-9",
@@ -7198,7 +8113,10 @@
     "added_at": "2026-03-29",
     "url": null,
     "department": "Aksesuar",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "1-0",
@@ -7220,7 +8138,10 @@
     "added_at": "2026-03-12",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Straight",
+    "detail": "Pileli"
   },
   {
     "id": "1-1",
@@ -7242,7 +8163,10 @@
     "added_at": "2026-05-24",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Bootcut",
+    "detail": "Denim"
   },
   {
     "id": "1-2",
@@ -7264,7 +8188,10 @@
     "added_at": "2026-05-07",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Flared",
+    "detail": ""
   },
   {
     "id": "1-3",
@@ -7286,7 +8213,10 @@
     "added_at": "2026-04-20",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Balloon",
+    "detail": "Kargo"
   },
   {
     "id": "1-4",
@@ -7308,7 +8238,10 @@
     "added_at": "2026-04-03",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Denim"
   },
   {
     "id": "1-5",
@@ -7330,7 +8263,10 @@
     "added_at": "2026-03-17",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Super Baggy",
+    "detail": "Denim"
   },
   {
     "id": "1-6",
@@ -7352,7 +8288,10 @@
     "added_at": "2026-05-29",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Cropped Boxy",
+    "detail": ""
   },
   {
     "id": "1-7",
@@ -7374,7 +8313,10 @@
     "added_at": "2026-05-12",
     "url": null,
     "department": "Dış Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "1-8",
@@ -7396,7 +8338,10 @@
     "added_at": "2026-04-25",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "Yarım fermuarlı",
+    "fit": "Relaxed",
+    "detail": ""
   },
   {
     "id": "1-9",
@@ -7415,7 +8360,10 @@
     "added_at": "2026-04-08",
     "url": null,
     "department": "Aksesuar",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "2-0",
@@ -7437,7 +8385,10 @@
     "added_at": "2026-03-22",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Straight",
+    "detail": "Pileli"
   },
   {
     "id": "2-1",
@@ -7459,7 +8410,10 @@
     "added_at": "2026-03-05",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Bootcut",
+    "detail": "Denim"
   },
   {
     "id": "2-2",
@@ -7481,7 +8435,10 @@
     "added_at": "2026-05-17",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Flared",
+    "detail": ""
   },
   {
     "id": "2-3",
@@ -7503,7 +8460,10 @@
     "added_at": "2026-04-30",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Balloon",
+    "detail": "Kargo"
   },
   {
     "id": "2-4",
@@ -7525,7 +8485,10 @@
     "added_at": "2026-04-13",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Denim"
   },
   {
     "id": "2-5",
@@ -7547,7 +8510,10 @@
     "added_at": "2026-03-27",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Super Baggy",
+    "detail": "Denim"
   },
   {
     "id": "2-6",
@@ -7569,7 +8535,10 @@
     "added_at": "2026-03-10",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Cropped Boxy",
+    "detail": "Çizgili"
   },
   {
     "id": "2-7",
@@ -7591,7 +8560,10 @@
     "added_at": "2026-05-22",
     "url": null,
     "department": "Dış Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "2-8",
@@ -7613,7 +8585,10 @@
     "added_at": "2026-05-05",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "Yarım fermuarlı",
+    "fit": "Relaxed",
+    "detail": ""
   },
   {
     "id": "2-9",
@@ -7632,7 +8607,10 @@
     "added_at": "2026-04-18",
     "url": null,
     "department": "Aksesuar",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "5-0",
@@ -7653,7 +8631,10 @@
     "added_at": "2026-04-21",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Straight",
+    "detail": "Pileli"
   },
   {
     "id": "5-1",
@@ -7674,7 +8655,10 @@
     "added_at": "2026-04-04",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Bootcut",
+    "detail": "Denim"
   },
   {
     "id": "5-2",
@@ -7695,7 +8679,10 @@
     "added_at": "2026-03-18",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Flared",
+    "detail": ""
   },
   {
     "id": "5-3",
@@ -7716,7 +8703,10 @@
     "added_at": "2026-05-30",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Balloon",
+    "detail": "Kargo"
   },
   {
     "id": "5-4",
@@ -7737,7 +8727,10 @@
     "added_at": "2026-05-13",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Denim"
   },
   {
     "id": "5-5",
@@ -7758,7 +8751,10 @@
     "added_at": "2026-04-26",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Super Baggy",
+    "detail": "Denim"
   },
   {
     "id": "5-6",
@@ -7779,7 +8775,10 @@
     "added_at": "2026-04-09",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Cropped Boxy",
+    "detail": ""
   },
   {
     "id": "5-7",
@@ -7800,7 +8799,10 @@
     "added_at": "2026-03-23",
     "url": null,
     "department": "Dış Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "Kapüşonlu",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "5-8",
@@ -7821,7 +8823,10 @@
     "added_at": "2026-03-06",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "Yarım fermuarlı",
+    "fit": "Relaxed",
+    "detail": ""
   },
   {
     "id": "5-9",
@@ -7840,7 +8845,10 @@
     "added_at": "2026-05-18",
     "url": null,
     "department": "Aksesuar",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "6-0",
@@ -7864,7 +8872,10 @@
     "added_at": "2026-05-01",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Straight",
+    "detail": "Pileli"
   },
   {
     "id": "6-1",
@@ -7888,7 +8899,10 @@
     "added_at": "2026-04-14",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Bootcut",
+    "detail": "Denim"
   },
   {
     "id": "6-2",
@@ -7912,7 +8926,10 @@
     "added_at": "2026-03-28",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Flared",
+    "detail": ""
   },
   {
     "id": "6-3",
@@ -7936,7 +8953,10 @@
     "added_at": "2026-03-11",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Balloon",
+    "detail": "Kargo"
   },
   {
     "id": "6-4",
@@ -7960,7 +8980,10 @@
     "added_at": "2026-05-23",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Denim"
   },
   {
     "id": "6-5",
@@ -7984,7 +9007,10 @@
     "added_at": "2026-05-06",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Super Baggy",
+    "detail": "Denim"
   },
   {
     "id": "6-6",
@@ -8008,7 +9034,10 @@
     "added_at": "2026-04-19",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Cropped Boxy",
+    "detail": ""
   },
   {
     "id": "6-7",
@@ -8032,7 +9061,10 @@
     "added_at": "2026-04-02",
     "url": null,
     "department": "Dış Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "6-8",
@@ -8056,7 +9088,10 @@
     "added_at": "2026-03-16",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "Yarım fermuarlı",
+    "fit": "Relaxed",
+    "detail": ""
   },
   {
     "id": "6-9",
@@ -8075,7 +9110,10 @@
     "added_at": "2026-05-28",
     "url": null,
     "department": "Aksesuar",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "7-0",
@@ -8097,7 +9135,10 @@
     "added_at": "2026-05-11",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Straight",
+    "detail": "Pileli"
   },
   {
     "id": "7-1",
@@ -8119,7 +9160,10 @@
     "added_at": "2026-04-24",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Bootcut",
+    "detail": "Denim"
   },
   {
     "id": "7-2",
@@ -8141,7 +9185,10 @@
     "added_at": "2026-04-07",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Flared",
+    "detail": ""
   },
   {
     "id": "7-3",
@@ -8163,7 +9210,10 @@
     "added_at": "2026-03-21",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Balloon",
+    "detail": "Kargo"
   },
   {
     "id": "7-4",
@@ -8185,7 +9235,10 @@
     "added_at": "2026-03-04",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Denim"
   },
   {
     "id": "7-5",
@@ -8207,7 +9260,10 @@
     "added_at": "2026-05-16",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Super Baggy",
+    "detail": "Denim"
   },
   {
     "id": "7-6",
@@ -8229,7 +9285,10 @@
     "added_at": "2026-04-29",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Cropped Boxy",
+    "detail": ""
   },
   {
     "id": "7-7",
@@ -8251,7 +9310,10 @@
     "added_at": "2026-04-12",
     "url": null,
     "department": "Dış Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "Dik yaka",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "7-8",
@@ -8273,7 +9335,10 @@
     "added_at": "2026-03-26",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "Yarım fermuarlı",
+    "fit": "Relaxed",
+    "detail": ""
   },
   {
     "id": "7-9",
@@ -8292,7 +9357,10 @@
     "added_at": "2026-03-09",
     "url": null,
     "department": "Aksesuar",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   },
   {
     "id": "8-0",
@@ -8314,7 +9382,10 @@
     "added_at": "2026-05-21",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Straight",
+    "detail": "Pileli"
   },
   {
     "id": "8-1",
@@ -8336,7 +9407,10 @@
     "added_at": "2026-05-04",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Bootcut",
+    "detail": "Denim"
   },
   {
     "id": "8-2",
@@ -8358,7 +9432,10 @@
     "added_at": "2026-04-17",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Flared",
+    "detail": ""
   },
   {
     "id": "8-3",
@@ -8380,7 +9457,10 @@
     "added_at": "2026-03-31",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Balloon",
+    "detail": "Kargo"
   },
   {
     "id": "8-4",
@@ -8402,7 +9482,10 @@
     "added_at": "2026-03-14",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Baggy",
+    "detail": "Denim"
   },
   {
     "id": "8-5",
@@ -8424,7 +9507,10 @@
     "added_at": "2026-05-26",
     "url": null,
     "department": "Alt Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Super Baggy",
+    "detail": "Denim"
   },
   {
     "id": "8-6",
@@ -8446,7 +9532,10 @@
     "added_at": "2026-05-09",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Cropped Boxy",
+    "detail": ""
   },
   {
     "id": "8-7",
@@ -8468,7 +9557,10 @@
     "added_at": "2026-04-22",
     "url": null,
     "department": "Dış Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "Oversize",
+    "detail": ""
   },
   {
     "id": "8-8",
@@ -8490,7 +9582,10 @@
     "added_at": "2026-04-05",
     "url": null,
     "department": "Üst Giyim",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "Yarım fermuarlı",
+    "fit": "Relaxed",
+    "detail": ""
   },
   {
     "id": "8-9",
@@ -8509,6 +9604,9 @@
     "added_at": "2026-03-19",
     "url": null,
     "department": "Aksesuar",
-    "gender": "Unisex"
+    "gender": "Unisex",
+    "neckline": "",
+    "fit": "",
+    "detail": ""
   }
 ]

@@ -105,6 +105,27 @@ String compareProduct(RowData old, RowData current) {
 class Catalog {
   final List<RowData> brands, products, outfits;
   Catalog(this.brands, this.products, this.outfits);
+  List<RowData> get featured {
+    final groups = <int, List<RowData>>{};
+    for (final p in products) {
+      if (p['in_stock'] != true ||
+          p['product_url'] == null ||
+          p['image_url'] == null ||
+          p['featured_source'] == null)
+        continue;
+      final source = Uri.tryParse(p['featured_source']);
+      if (source?.scheme != 'https' ||
+          source?.host != Uri.parse(brand(p['brand'])['url']).host)
+        continue;
+      (groups[p['brand']] ??= []).add(p);
+    }
+    return [
+      for (int i = 0; groups.values.any((g) => g.length > i); i++)
+        for (final g in groups.values)
+          if (g.length > i) g[i],
+    ];
+  }
+
   RowData brand(dynamic id) => brands.firstWhere((b) => b['id'] == id);
   RowData item(String id) => products.firstWhere((p) => p['id'] == id);
   List<RowData> similar(RowData p) => products
@@ -118,7 +139,7 @@ class Catalog {
   static Future<Catalog> load({bool online = false}) async {
     Future<List<RowData>> read(String name) async {
       String body;
-      if (online && name == 'products') {
+      if (online && name != 'brands') {
         final response = await http
             .get(
               Uri.parse(
@@ -175,8 +196,19 @@ class Catalog {
           o['note'] is! String ||
           (o['items'] as List).isEmpty)
         throw const FormatException();
-      for (final id in o['items']) {
-        c.item(id);
+      if (o['items'].length != 2 || (o['options'] as List).length != 2)
+        throw const FormatException();
+      for (int i = 0; i < 2; i++) {
+        final ids = List<String>.from(o['options'][i]);
+        if (ids.length < 2 || ids.first != o['items'][i])
+          throw const FormatException();
+        for (final id in ids) {
+          final product = c.item(id);
+          if (product['product_url'] == null ||
+              product['image_url'] == null ||
+              product['in_stock'] != true)
+            throw const FormatException();
+        }
       }
     }
     for (final p in c.products) {

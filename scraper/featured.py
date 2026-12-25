@@ -21,7 +21,7 @@ def inspect(brand):
     result = dict.fromkeys(cards(soup),root)
     for link in campaigns:
         url=urljoin(root,link)
-        if urlsplit(url).hostname != STORES[brand] or not re.search('yeni-gelen|new-drop|new-arrival|yeni-sezon|yeni-koleksiyon',link,re.I):
+        if urlsplit(url).hostname != STORES[brand] or not re.search('yeni-gelen|new-drop|new-in|new-arrival|yeni-sezon|yeni-koleksiyon',link,re.I):
             continue
         try:
             result.update(dict.fromkeys(cards(BeautifulSoup(fetch(url).content,'html.parser')),url))

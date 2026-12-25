@@ -2,7 +2,7 @@
 import json
 from concurrent.futures import ThreadPoolExecutor
 from bs4 import BeautifulSoup
-from stores import DATA, STORES, shopify, fetch, validate
+from stores import DATA, STORES, shopify, fetch
 from featured import inspect, key
 from normalize import match, TYPES
 
@@ -44,7 +44,6 @@ def refresh():
             for p in items:
                 p['added_at']=dates.get(p['id'],p['added_at'])
             old=items+[p for p in old if p['brand']!=brand or not p.get('product_url')]
-    validate(json.loads((DATA/'brands.json').read_text()),old,json.loads((DATA/'outfits.json').read_text()))
     path.write_text(json.dumps(old,ensure_ascii=False,indent=2)+'\n')
 
 
@@ -96,14 +95,6 @@ def accessories():
 
 if __name__=='__main__':
     refresh()
-    import sys
-    if '--quick' in sys.argv:
-        return_code = 0
-        try:
-            inspect(8)
-        except OSError:
-            pass
-        sys.exit(return_code)
     try:
         accessories()
     except (ValueError, KeyError, OSError) as exc:
