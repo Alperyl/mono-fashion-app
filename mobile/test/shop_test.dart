@@ -1,0 +1,123 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mono_fashion/catalog.dart';
+import 'package:mono_fashion/main.dart';
+import 'package:mono_fashion/categories.dart';
+import 'package:mono_fashion/shop.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Catalog catalog;
+  setUpAll(() async {
+    catalog = await Catalog.load();
+  });
+  test('Altı filtre grubunun 64 birleşimi ve iki fiyat yönü', () {
+    final p = catalog.featured.firstWhere((r) => fitOf(r).isNotEmpty);
+    final amount = (p['price'] as num).toDouble();
+    final fields = ['gender', 'brand', 'color', 'sizes', 'cut_type', 'price'];
+    final values = [
+      p['gender'],
+      p['brand'],
+      p['color'],
+      p['sizes'].first,
+      fitOf(p),
+      RangeValues(amount, amount),
+    ];
+    for (int mask = 0; mask < 64; mask++) {
+      final selected = <String, Set<dynamic>>{
+        for (int i = 0; i < 6; i++)
+          if ((mask & (1 << i)) != 0) fields[i]: {values[i]},
+      };
+      final rows = filtered(catalog.products, selected, 1);
+      expect(rows, contains(p));
+      for (final q in rows) {
+        if (mask & 1 != 0) expect(q['gender'], p['gender']);
+        if (mask & 2 != 0) expect(q['brand'], p['brand']);
+        if (mask & 4 != 0) expect(q['color'], p['color']);
+        if (mask & 8 != 0) expect(q['sizes'], contains(values[3]));
+        if (mask & 16 != 0) expect(fitOf(q), values[4]);
+        if (mask & 32 != 0) expect(q['price'], amount);
+      }
+      final prices = rows.map((r) => r['price']).toList();
+      expect(prices, orderedEquals(prices.toList()..sort()));
+      expect(
+        filtered(catalog.products, selected, 2).map((r) => r['price']),
+        orderedEquals(prices.reversed),
+      );
+    }
+    expect(priceText({'price': 1234.5}), '1.234,50 ₺');
+  });
+  Future<void> open(WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: shopTheme,
+        home: Home(initialCatalog: catalog),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('Keşfet, arama, ürün detayı ve kalıcı favoriler', (t) async {
+    await open(t);
+    await t.enterText(find.byType(TextField), 'baggy');
+    await t.pumpAndSettle();
+    expect(t.widget<ProductGrid>(find.byType(ProductGrid)).rows, isNotEmpty);
+    await t.enterText(find.byType(TextField), '');
+    await t.pumpAndSettle();
+    final p = catalog.featured.first;
+    await t.tap(find.byKey(ValueKey(p['id'])));
+    await t.pumpAndSettle();
+    expect(find.text('Mağazada Gör'), findsOneWidget);
+    await t.tap(find.byTooltip('Favorilere ekle'));
+    await t.pumpAndSettle();
+    expect(
+      (await SharedPreferences.getInstance()).getStringList('favorites'),
+      contains(p['id']),
+    );
+    await t.tap(find.byTooltip('Geri'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Favoriler'));
+    await t.pumpAndSettle();
+    expect(find.text(p['title']), findsOneWidget);
+    await t.tap(find.byTooltip('Favorilerden çıkar'));
+    await t.pumpAndSettle();
+    await t.tap(find.text("Keşfet'e Git"));
+    await t.pumpAndSettle();
+    expect(find.byType(TextField), findsOneWidget);
+  });
+  testWidgets('Kategori, aktif etiket ve sıralama', (t) async {
+    await open(t);
+    for (final name in [
+      'Kategoriler',
+      'Erkek',
+      'Tüm Ürünler',
+      'Sırala',
+      'Artan Fiyat',
+    ]) {
+      await t.tap(find.text(name));
+      await t.pumpAndSettle();
+    }
+    final rows = t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
+    expect(rows.every((p) => p['gender'] == 'Erkek'), isTrue);
+    expect(rows.first['price'], lessThanOrEqualTo(rows.last['price']));
+    await t.tap(find.byIcon(Icons.close));
+    await t.pumpAndSettle();
+    expect(
+      t.widget<ProductGrid>(find.byType(ProductGrid)).rows.length,
+      catalog.products.length,
+    );
+    await t.tap(find.text('Filtreler'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Erkek'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Uygula (${rows.length} ürün göster)'));
+    await t.pumpAndSettle();
+    expect(find.byType(InputChip), findsOneWidget);
+  });
+}

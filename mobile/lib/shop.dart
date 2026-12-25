@@ -1,0 +1,216 @@
+import 'package:material_ui/material_ui.dart';
+import 'catalog.dart';
+
+const ink = Color(0xff111111),
+    muted = Color(0xff6e6e73),
+    mist = Color(0xfff5f5f7),
+    line = Color(0xffe8e8ed);
+final round = BorderRadius.circular(10);
+const gap = SizedBox(height: 14);
+const gutter = EdgeInsets.symmetric(horizontal: 16);
+ThemeData get shopTheme => ThemeData(
+  scaffoldBackgroundColor: Colors.white,
+  colorScheme: const ColorScheme.light(
+    primary: ink,
+    onPrimary: Colors.white,
+    surface: Colors.white,
+    onSurface: ink,
+    onSurfaceVariant: muted,
+    outlineVariant: line,
+    secondary: ink,
+    secondaryContainer: ink,
+    onSecondaryContainer: Colors.white,
+  ),
+  dividerColor: line,
+  dividerTheme: const DividerThemeData(color: line, thickness: 1, space: 1),
+  bottomSheetTheme: const BottomSheetThemeData(
+    backgroundColor: Colors.white,
+    surfaceTintColor: Colors.transparent,
+  ),
+  filledButtonTheme: FilledButtonThemeData(
+    style: FilledButton.styleFrom(
+      backgroundColor: ink,
+      foregroundColor: Colors.white,
+      minimumSize: const Size(64, 48),
+      shape: RoundedRectangleBorder(borderRadius: round),
+    ),
+  ),
+  outlinedButtonTheme: OutlinedButtonThemeData(
+    style: OutlinedButton.styleFrom(
+      side: const BorderSide(color: line),
+      shape: RoundedRectangleBorder(borderRadius: round),
+    ),
+  ),
+);
+String priceText(RowData p) {
+  final parts = (p['price'] as num).toStringAsFixed(2).split('.');
+  final whole = parts.first.replaceAllMapped(
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
+    (_) => '.',
+  );
+  return "${p['price_usd'] == null ? '' : '≈ '}$whole,${parts.last} ₺";
+}
+
+String fitOf(RowData p) => p['fit'] ?? p['cut_type'] ?? '';
+Widget brandLabel(String name) => Text(
+  name.replaceAll('i', 'İ').toUpperCase(),
+  maxLines: 1,
+  overflow: TextOverflow.ellipsis,
+  style: const TextStyle(
+    fontSize: 11,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 1.1,
+    color: muted,
+  ),
+);
+Widget portrait(RowData p, {bool large = false}) {
+  final url = p['image_url'];
+  const fallback = Center(
+    child: Icon(Icons.image_not_supported_outlined, size: 28, color: muted),
+  );
+  return AspectRatio(
+    aspectRatio: 3 / 4,
+    child: ClipRRect(
+      borderRadius: round,
+      child: ColoredBox(
+        color: mist,
+        child: url == null
+            ? fallback
+            : Image.network(
+                url,
+                fit: BoxFit.cover,
+                cacheWidth: large ? 1080 : 540,
+                headers: const {
+                  'User-Agent':
+                      'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36',
+                },
+                frameBuilder: (_, child, frame, sync) => AnimatedOpacity(
+                  opacity: frame == null ? 0 : 1,
+                  duration: const Duration(milliseconds: 240),
+                  child: child,
+                ),
+                errorBuilder: (_, error, stack) => fallback,
+              ),
+      ),
+    ),
+  );
+}
+
+Widget heart(bool liked, VoidCallback toggle) => IconButton(
+  tooltip: liked ? 'Favorilerden çıkar' : 'Favorilere ekle',
+  style: IconButton.styleFrom(
+    backgroundColor: const Color(0xe6ffffff),
+    foregroundColor: ink,
+  ),
+  icon: Icon(liked ? Icons.favorite : Icons.favorite_border, size: 20),
+  onPressed: toggle,
+);
+
+class ProductGrid extends StatelessWidget {
+  final List<RowData> rows;
+  final Catalog catalog;
+  final Set<String> favorites;
+  final ValueChanged<RowData> onOpen, onFavorite;
+  const ProductGrid({
+    super.key,
+    required this.rows,
+    required this.catalog,
+    required this.favorites,
+    required this.onOpen,
+    required this.onFavorite,
+  });
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final width = (constraints.maxWidth - 44) / 2;
+      final scale = MediaQuery.textScalerOf(context);
+      return GridView.builder(
+        key: key,
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 30),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 16,
+          mainAxisExtent:
+              width * 4 / 3 +
+              24 +
+              scale.scale(11) * 1.5 +
+              scale.scale(14) * 2.6 +
+              scale.scale(15) * 1.5,
+        ),
+        itemCount: rows.length,
+        itemBuilder: (context, i) {
+          final p = rows[i];
+          final fit = fitOf(p);
+          return GestureDetector(
+            key: ValueKey(p['id']),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => onOpen(p),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Stack(
+                  children: [
+                    portrait(p),
+                    Positioned(
+                      top: 5,
+                      right: 5,
+                      child: heart(
+                        favorites.contains(p['id']),
+                        () => onFavorite(p),
+                      ),
+                    ),
+                    if (fit.isNotEmpty || !p['in_stock'])
+                      Positioned(
+                        bottom: 8,
+                        left: 8,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xefffffff),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            p['in_stock'] ? fit : 'Tükendi',
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 9),
+                brandLabel(
+                  "${catalog.brand(p['brand'])['name']}${p['product_url'] == null ? ' · Örnek' : ''}",
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  p['title'],
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 14, height: 1.25),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  priceText(p),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      );
+    },
+  );
+}
