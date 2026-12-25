@@ -529,28 +529,35 @@ class _HomeState extends State<Home> {
                   );
                   if (mounted && next != null) setState(() => active = next);
                 },
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.tune, size: 19),
-                    const SizedBox(width: 6),
-                    const Text('Filtreler'),
-                    if (chips.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(left: 6),
-                        child: CircleAvatar(
-                          backgroundColor: ink,
-                          radius: 10,
-                          child: Text(
-                            '${chips.length}',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 11,
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.tune, size: 19),
+                      const SizedBox(width: 6),
+                      const Text('Filtreler'),
+                      if (chips.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 6),
+                          child: CircleAvatar(
+                            backgroundColor: ink,
+                            radius: 10,
+                            child: Text(
+                              '${chips.length}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -558,8 +565,16 @@ class _HomeState extends State<Home> {
             Expanded(
               child: TextButton.icon(
                 onPressed: sortMenu,
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                ),
                 icon: const Icon(Icons.swap_vert, size: 19),
-                label: Text(['Sırala', 'Artan Fiyat', 'Azalan Fiyat'][sorting]),
+                label: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    ['Sırala', 'Artan Fiyat', 'Azalan Fiyat'][sorting],
+                  ),
+                ),
               ),
             ),
           ],
