@@ -91,9 +91,7 @@ def accessories():
 
 
 if __name__=='__main__':
-    import sys
-    if '--accessories-only' not in sys.argv:
-        refresh()
+    refresh()
     try:
         accessories()
     except (ValueError, KeyError, OSError) as exc:

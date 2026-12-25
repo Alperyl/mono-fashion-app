@@ -11,7 +11,7 @@ import requests
 from bs4 import BeautifulSoup
 from PIL import Image
 
-from normalize import normalize, match, TYPES
+from normalize import normalize
 from catalog import DATA, validate
 
 STORES = {3: 'www.flawwears.com', 4: 'manchcollection.com', 5:'atestudiostr.com', 6:'giesto.com',7:'www.fakemood.com',8:'www.aksesuarix.com'}
@@ -73,11 +73,9 @@ def product(brand, title, url, image, variants):
         if max(photo.size) < 600 or photo.format not in ('JPEG', 'PNG', 'WEBP'):
             return None
         photo.verify()
-    colors = 'Lacivert Siyah Ekru Antrasit Haki Mavi Beyaz Krem Kahverengi Bej Bordo Gri Yeşil Taş'.split()
-    color = next((c for c in colors if c.lower() in title.lower()), 'Belirtilmemiş')
     return normalize(dict(id=f"{brand}-"+hashlib.sha256(url.encode()).hexdigest()[:16],
                 title=title, brand=brand, category=classify(title), cut_type=cut(title),
-                color=color, fabric='Belirtilmemiş', gsm=None, image_url=image,
+                fabric='Belirtilmemiş', gsm=None, image_url=image,
                 product_url=url, price=min(v[1] for v in selected),
                 sizes=ordered_sizes(v[0] for v in selected), in_stock=bool(available),
                 added_at=date.today().isoformat()))

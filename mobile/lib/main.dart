@@ -556,6 +556,13 @@ class _HomeState extends State<Home> {
     );
   }
 
+  String displayPrice(RowData p) {
+    final amount = (p['price'] as num).toStringAsFixed(2).replaceAll('.', ',');
+    return p['price_usd'] == null
+        ? '$amount ₺'
+        : "${p['price_usd']} USD • ≈ $amount ₺";
+  }
+
   String brandName(RowData p) => catalog.brand(p['brand'])['name'];
   String size(RowData p) =>
       suggest(p, catalog.brand(p['brand']), height, weight, fit);
@@ -610,7 +617,7 @@ class _HomeState extends State<Home> {
             Text(p['title']),
             if (changes.containsKey(p['id'])) Text(changes[p['id']]!),
             Text(
-              "${p['price']} ₺${p['in_stock'] ? '' : ' • Tükendi'}",
+              "${displayPrice(p)}${p['in_stock'] ? '' : ' • Tükendi'}",
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
           ],
@@ -671,7 +678,7 @@ class _HomeState extends State<Home> {
             art(p, 180),
             title(p['title']),
             Text(
-              "${brandName(p)} • ${p['price']} ₺ • ${p['in_stock'] ? 'Stokta' : 'Tükendi'}",
+              "${brandName(p)} • ${displayPrice(p)} • ${p['in_stock'] ? 'Stokta' : 'Tükendi'}",
             ),
             gap,
             Text(
@@ -722,7 +729,7 @@ class _HomeState extends State<Home> {
               ListTile(
                 title: Text(brandName(q)),
                 subtitle: Text(q['title']),
-                trailing: Text("${q['price']} ₺"),
+                trailing: Text(displayPrice(q)),
                 onTap: () {
                   Navigator.pop(ctx);
                   detail(q);
@@ -884,7 +891,7 @@ class _HomeState extends State<Home> {
             contentPadding: EdgeInsets.zero,
             leading: SizedBox(width: 45, child: art(p, 55)),
             title: Text(p['title']),
-            subtitle: Text("${brandName(p)} • ${p['price']} ₺"),
+            subtitle: Text("${brandName(p)} • ${displayPrice(p)}"),
             onTap: () => detail(p),
             trailing: IconButton(
               tooltip: editable ? 'Çıkar' : 'Başka markayla değiştir',
@@ -914,7 +921,9 @@ class _HomeState extends State<Home> {
         if (pieces.length != ids.length)
           const Text('Bazı parçalar artık katalogda yok.'),
         if (pieces.isNotEmpty)
-          Text("Toplam ${pieces.fold<num>(0, (sum, p) => sum + p['price'])} ₺"),
+          Text(
+            "${pieces.any((p) => p['price_usd'] != null) ? 'Yaklaşık toplam' : 'Toplam'} ${pieces.fold<num>(0, (sum, p) => sum + p['price']).toStringAsFixed(2).replaceAll('.', ',')} ₺",
+          ),
       ],
     );
   }

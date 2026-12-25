@@ -58,11 +58,18 @@ Future<Selection?> showFilters(
   final draft = <String, Set<dynamic>>{
     for (final key in groups.keys) key: {...?active[key]},
   };
+  const scale = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL', '4XL', '5XL'];
+  int rank(dynamic value) {
+    final index = scale.indexOf(value);
+    return index < 0 ? 100 + (int.tryParse(value) ?? 999) : index;
+  }
+
   final options = <String, List<dynamic>>{
     'gender': ['Erkek', 'Kadın', 'Unisex'],
     'brand': catalog.brands.map((b) => b['id']).toList(),
     'color': rows.map((p) => p['color']).toSet().toList(),
-    'sizes': rows.expand((p) => p['sizes'] as List).toSet().toList(),
+    'sizes': rows.expand((p) => p['sizes'] as List).toSet().toList()
+      ..sort((a, b) => rank(a).compareTo(rank(b))),
     'cut_type': rows
         .map((p) => p['cut_type'])
         .where((v) => v != '')
