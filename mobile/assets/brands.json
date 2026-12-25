@@ -1,0 +1,65 @@
+[
+  {
+    "id": 0,
+    "name": "Zara",
+    "url": "https://www.zara.com/tr/",
+    "theme": "editorial",
+    "size_offset": 0
+  },
+  {
+    "id": 1,
+    "name": "Bershka",
+    "url": "https://www.bershka.com/tr/",
+    "theme": "poster",
+    "size_offset": 2
+  },
+  {
+    "id": 2,
+    "name": "Pull&Bear",
+    "url": "https://www.pullandbear.com/tr/",
+    "theme": "poster",
+    "size_offset": 1
+  },
+  {
+    "id": 3,
+    "name": "Flaw Wear",
+    "url": "https://www.flawwear.com/",
+    "theme": "zine",
+    "size_offset": -2
+  },
+  {
+    "id": 4,
+    "name": "Manch Collection",
+    "url": "https://www.manchcollection.com/",
+    "theme": "stone",
+    "size_offset": 0
+  },
+  {
+    "id": 5,
+    "name": "Atestudios",
+    "url": "https://www.atestudios.com/",
+    "theme": "zine",
+    "size_offset": -1
+  },
+  {
+    "id": 6,
+    "name": "Giesto",
+    "url": "https://www.giesto.com/",
+    "theme": "stone",
+    "size_offset": 1
+  },
+  {
+    "id": 7,
+    "name": "Fakemood",
+    "url": "https://www.fakemood.com/",
+    "theme": "zine",
+    "size_offset": -2
+  },
+  {
+    "id": 8,
+    "name": "Aksesuarix",
+    "url": "https://www.aksesuarix.com/",
+    "theme": "lab",
+    "size_offset": 0
+  }
+]

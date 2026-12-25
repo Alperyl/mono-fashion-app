@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Şehir molası",
+    "items": [
+      "0-6",
+      "3-4",
+      "8-7"
+    ],
+    "note": "Kısa üst, geniş paçanın hacmini dengeler. Haki ceket ekru ve maviyi bir araya getirir."
+  },
+  {
+    "title": "Taş ve şarap",
+    "items": [
+      "4-8",
+      "6-0",
+      "8-9"
+    ],
+    "note": "Bordo, antrasit parçalar arasında odak oluşturur. Düz paça, rahat kazağa net bir çizgi katar."
+  },
+  {
+    "title": "Gece hattı",
+    "items": [
+      "5-6",
+      "7-5",
+      "2-9"
+    ],
+    "note": "Ekru üst ve siyah kot güçlü bir kontrast kurar. Bere, silüeti yukarıda tamamlar."
+  }
+]

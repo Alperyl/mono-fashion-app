@@ -1,0 +1,65 @@
+"""Validate and bundle the MONO feed. Store adapters are intentionally offline."""
+import argparse
+import json
+from pathlib import Path
+from shutil import copyfile
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+STORES = ("Flaw Wear", "Manch Collection")
+
+
+def fetch_products(store: str) -> list[dict]:
+    """Implement each authorized feed adapter before enabling live updates."""
+    if store not in STORES:
+        raise ValueError(store)
+    raise NotImplementedError(f"{store} veri kaynağı henüz tanımlanmadı")
+
+
+def validate(brands, products, outfits):
+    def require(condition, message):
+        if not condition:
+            raise ValueError(message)
+
+    names = {b["id"]: b["name"] for b in brands}
+    require(len(names) == len(brands) == 9, "Markalar eksik veya yinelenmiş")
+    ids = {p["id"] for p in products}
+    require(len(ids) == len(products), "Ürün kodları benzersiz olmalı")
+    require(set(names) == {p["brand"] for p in products}, "Marka eşleşmesi hatalı")
+    cuts = {"Straight", "Bootcut", "Flared", "Balloon", "Baggy", "Super Baggy",
+            "Cropped Boxy", "Oversize", "Relaxed"}
+    require(cuts == {p["cut_type"] for p in products if p["cut_type"]}, "Kesimleri kontrol et")
+    require({"Üst Giyim", "Alt Giyim", "Dış Giyim", "Aksesuar"} <=
+            {p["category"] for p in products if names[p["brand"]] == "Aksesuarix"},
+            "Aksesuarix kategorileri eksik")
+    for p in products:
+        require(p["sizes"] and p["price"] > 0 and p["gsm"] > 0 and
+                isinstance(p["in_stock"], bool), p["id"])
+    require(outfits, "Kombin bulunamadı")
+    index = {p["id"]: p for p in products}
+    for outfit in outfits:
+        require(outfit["items"] and set(outfit["items"]) <= ids, outfit["title"])
+        for key in outfit["items"]:
+            item = index[key]
+            require(item["in_stock"], f"{key} stokta değil")
+            require(any(other["brand"] != item["brand"] and other["in_stock"] and
+                        all(other[k] == item[k] for k in ("color", "category", "cut_type"))
+                        for other in products), f"{key} için muadil yok")
+    print(f"{len(names)} marka, {len(products)} ürün, {len(outfits)} kombin doğrulandı.")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--bundle", action="store_true")
+    args = parser.parse_args()
+    files = [DATA / f"{key}.json" for key in ("brands", "products", "outfits")]
+    validate(*(json.loads(path.read_text(encoding="utf8")) for path in files))
+    if args.bundle:
+        destination = ROOT / "mobile/assets"
+        destination.mkdir(exist_ok=True)
+        for path in files:
+            copyfile(path, destination / path.name)
+
+
+if __name__ == "__main__":
+    main()

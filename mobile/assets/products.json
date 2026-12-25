@@ -1,0 +1,1820 @@
+[
+  {
+    "id": "0-0",
+    "brand": 0,
+    "category": "Alt Giyim",
+    "cut_type": "Straight",
+    "title": "Pileli Kumaş Pantolon",
+    "color": "Antrasit",
+    "fabric": "Modal-viskon",
+    "gsm": 245,
+    "price": 1590,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-31",
+    "url": null
+  },
+  {
+    "id": "0-1",
+    "brand": 0,
+    "category": "Alt Giyim",
+    "cut_type": "Bootcut",
+    "title": "Çizme Paça Kot",
+    "color": "Lacivert",
+    "fabric": "%98 pamuk",
+    "gsm": 380,
+    "price": 1390,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-14",
+    "url": null
+  },
+  {
+    "id": "0-2",
+    "brand": 0,
+    "category": "Alt Giyim",
+    "cut_type": "Flared",
+    "title": "İspanyol Paça Pantolon",
+    "color": "Siyah",
+    "fabric": "Viskon karışımı",
+    "gsm": 290,
+    "price": 1250,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-27",
+    "url": null
+  },
+  {
+    "id": "0-3",
+    "brand": 0,
+    "category": "Alt Giyim",
+    "cut_type": "Balloon",
+    "title": "Balon Paça Kargo Pantolon",
+    "color": "Haki",
+    "fabric": "%100 pamuk",
+    "gsm": 320,
+    "price": 1890,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-10",
+    "url": null
+  },
+  {
+    "id": "0-4",
+    "brand": 0,
+    "category": "Alt Giyim",
+    "cut_type": "Baggy",
+    "title": "Açık Mavi Geniş Paça Kot",
+    "color": "Mavi",
+    "fabric": "%100 pamuk",
+    "gsm": 420,
+    "price": 1490,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-24",
+    "url": null
+  },
+  {
+    "id": "0-5",
+    "brand": 0,
+    "category": "Alt Giyim",
+    "cut_type": "Super Baggy",
+    "title": "Çok Bol Kot",
+    "color": "Siyah",
+    "fabric": "%100 pamuk",
+    "gsm": 460,
+    "price": 1690,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-07",
+    "url": null
+  },
+  {
+    "id": "0-6",
+    "brand": 0,
+    "category": "Üst Giyim",
+    "cut_type": "Cropped Boxy",
+    "title": "Dikişli Kısa Geniş Tişört",
+    "color": "Ekru",
+    "fabric": "%100 pamuk",
+    "gsm": 240,
+    "price": 590,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-19",
+    "url": null
+  },
+  {
+    "id": "0-7",
+    "brand": 0,
+    "category": "Dış Giyim",
+    "cut_type": "Oversize",
+    "title": "Keten Karışımlı Bol Ceket",
+    "color": "Haki",
+    "fabric": "Pamuk-keten",
+    "gsm": 410,
+    "price": 2690,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-02",
+    "url": null
+  },
+  {
+    "id": "0-8",
+    "brand": 0,
+    "category": "Üst Giyim",
+    "cut_type": "Relaxed",
+    "title": "Yarım Fermuarlı Kazak",
+    "color": "Bordo",
+    "fabric": "Yün karışımı",
+    "gsm": 350,
+    "price": 1290,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-15",
+    "url": null
+  },
+  {
+    "id": "0-9",
+    "brand": 0,
+    "category": "Aksesuar",
+    "cut_type": "",
+    "title": "Fitilli Bere",
+    "color": "Antrasit",
+    "fabric": "Yün karışımı",
+    "gsm": 220,
+    "price": 390,
+    "sizes": [
+      "Tek beden"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-29",
+    "url": null
+  },
+  {
+    "id": "1-0",
+    "brand": 1,
+    "category": "Alt Giyim",
+    "cut_type": "Straight",
+    "title": "Pileli Kumaş Pantolon",
+    "color": "Antrasit",
+    "fabric": "Modal-viskon",
+    "gsm": 250,
+    "price": 1630,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-12",
+    "url": null
+  },
+  {
+    "id": "1-1",
+    "brand": 1,
+    "category": "Alt Giyim",
+    "cut_type": "Bootcut",
+    "title": "Çizme Paça Kot",
+    "color": "Mavi",
+    "fabric": "%98 pamuk",
+    "gsm": 385,
+    "price": 1430,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-24",
+    "url": null
+  },
+  {
+    "id": "1-2",
+    "brand": 1,
+    "category": "Alt Giyim",
+    "cut_type": "Flared",
+    "title": "İspanyol Paça Pantolon",
+    "color": "Lacivert",
+    "fabric": "Viskon karışımı",
+    "gsm": 295,
+    "price": 1290,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-07",
+    "url": null
+  },
+  {
+    "id": "1-3",
+    "brand": 1,
+    "category": "Alt Giyim",
+    "cut_type": "Balloon",
+    "title": "Balon Paça Kargo Pantolon",
+    "color": "Antrasit",
+    "fabric": "%100 pamuk",
+    "gsm": 325,
+    "price": 1930,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-20",
+    "url": null
+  },
+  {
+    "id": "1-4",
+    "brand": 1,
+    "category": "Alt Giyim",
+    "cut_type": "Baggy",
+    "title": "Taşlanmış Geniş Paça Kot",
+    "color": "Mavi",
+    "fabric": "%100 pamuk",
+    "gsm": 425,
+    "price": 1530,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-03",
+    "url": null
+  },
+  {
+    "id": "1-5",
+    "brand": 1,
+    "category": "Alt Giyim",
+    "cut_type": "Super Baggy",
+    "title": "Çok Bol Kot",
+    "color": "Haki",
+    "fabric": "%100 pamuk",
+    "gsm": 465,
+    "price": 1730,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-17",
+    "url": null
+  },
+  {
+    "id": "1-6",
+    "brand": 1,
+    "category": "Üst Giyim",
+    "cut_type": "Cropped Boxy",
+    "title": "Baskılı Kısa Geniş Tişört",
+    "color": "Ekru",
+    "fabric": "%100 pamuk",
+    "gsm": 245,
+    "price": 630,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-29",
+    "url": null
+  },
+  {
+    "id": "1-7",
+    "brand": 1,
+    "category": "Dış Giyim",
+    "cut_type": "Oversize",
+    "title": "Kısa Bol Ceket",
+    "color": "Haki",
+    "fabric": "Pamuklu kanvas",
+    "gsm": 415,
+    "price": 2730,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-12",
+    "url": null
+  },
+  {
+    "id": "1-8",
+    "brand": 1,
+    "category": "Üst Giyim",
+    "cut_type": "Relaxed",
+    "title": "Yarım Fermuarlı Kazak",
+    "color": "Bordo",
+    "fabric": "Yün karışımı",
+    "gsm": 355,
+    "price": 1330,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-25",
+    "url": null
+  },
+  {
+    "id": "1-9",
+    "brand": 1,
+    "category": "Aksesuar",
+    "cut_type": "",
+    "title": "Fitilli Bere",
+    "color": "Antrasit",
+    "fabric": "Yün karışımı",
+    "gsm": 225,
+    "price": 430,
+    "sizes": [
+      "Tek beden"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-08",
+    "url": null
+  },
+  {
+    "id": "2-0",
+    "brand": 2,
+    "category": "Alt Giyim",
+    "cut_type": "Straight",
+    "title": "Pileli Kumaş Pantolon",
+    "color": "Antrasit",
+    "fabric": "Modal-viskon",
+    "gsm": 255,
+    "price": 1670,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-22",
+    "url": null
+  },
+  {
+    "id": "2-1",
+    "brand": 2,
+    "category": "Alt Giyim",
+    "cut_type": "Bootcut",
+    "title": "Çizme Paça Kot",
+    "color": "Lacivert",
+    "fabric": "%98 pamuk",
+    "gsm": 390,
+    "price": 1470,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-05",
+    "url": null
+  },
+  {
+    "id": "2-2",
+    "brand": 2,
+    "category": "Alt Giyim",
+    "cut_type": "Flared",
+    "title": "İspanyol Paça Pantolon",
+    "color": "Siyah",
+    "fabric": "Viskon karışımı",
+    "gsm": 300,
+    "price": 1330,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-17",
+    "url": null
+  },
+  {
+    "id": "2-3",
+    "brand": 2,
+    "category": "Alt Giyim",
+    "cut_type": "Balloon",
+    "title": "Balon Paça Kargo Pantolon",
+    "color": "Haki",
+    "fabric": "%100 pamuk",
+    "gsm": 330,
+    "price": 1970,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-30",
+    "url": null
+  },
+  {
+    "id": "2-4",
+    "brand": 2,
+    "category": "Alt Giyim",
+    "cut_type": "Baggy",
+    "title": "Dikiş Detaylı Geniş Paça Kot",
+    "color": "Mavi",
+    "fabric": "%100 pamuk",
+    "gsm": 430,
+    "price": 1570,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-13",
+    "url": null
+  },
+  {
+    "id": "2-5",
+    "brand": 2,
+    "category": "Alt Giyim",
+    "cut_type": "Super Baggy",
+    "title": "Çok Bol Kot",
+    "color": "Siyah",
+    "fabric": "%100 pamuk",
+    "gsm": 470,
+    "price": 1770,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-27",
+    "url": null
+  },
+  {
+    "id": "2-6",
+    "brand": 2,
+    "category": "Üst Giyim",
+    "cut_type": "Cropped Boxy",
+    "title": "Çizgili Kısa Geniş Tişört",
+    "color": "Ekru",
+    "fabric": "%100 pamuk",
+    "gsm": 250,
+    "price": 670,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-10",
+    "url": null
+  },
+  {
+    "id": "2-7",
+    "brand": 2,
+    "category": "Dış Giyim",
+    "cut_type": "Oversize",
+    "title": "Çift Cepli Bol Ceket",
+    "color": "Haki",
+    "fabric": "Pamuklu kanvas",
+    "gsm": 420,
+    "price": 2770,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-22",
+    "url": null
+  },
+  {
+    "id": "2-8",
+    "brand": 2,
+    "category": "Üst Giyim",
+    "cut_type": "Relaxed",
+    "title": "Yarım Fermuarlı Kazak",
+    "color": "Bordo",
+    "fabric": "Yün karışımı",
+    "gsm": 360,
+    "price": 1370,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-05",
+    "url": null
+  },
+  {
+    "id": "2-9",
+    "brand": 2,
+    "category": "Aksesuar",
+    "cut_type": "",
+    "title": "Fitilli Bere",
+    "color": "Antrasit",
+    "fabric": "Yün karışımı",
+    "gsm": 230,
+    "price": 470,
+    "sizes": [
+      "Tek beden"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-18",
+    "url": null
+  },
+  {
+    "id": "3-0",
+    "brand": 3,
+    "category": "Alt Giyim",
+    "cut_type": "Straight",
+    "title": "Pileli Kumaş Pantolon",
+    "color": "Antrasit",
+    "fabric": "Modal-viskon",
+    "gsm": 260,
+    "price": 1710,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-01",
+    "url": null
+  },
+  {
+    "id": "3-1",
+    "brand": 3,
+    "category": "Alt Giyim",
+    "cut_type": "Bootcut",
+    "title": "Çizme Paça Kot",
+    "color": "Lacivert",
+    "fabric": "%98 pamuk",
+    "gsm": 395,
+    "price": 1510,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-15",
+    "url": null
+  },
+  {
+    "id": "3-2",
+    "brand": 3,
+    "category": "Alt Giyim",
+    "cut_type": "Flared",
+    "title": "İspanyol Paça Pantolon",
+    "color": "Siyah",
+    "fabric": "Viskon karışımı",
+    "gsm": 305,
+    "price": 1370,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-27",
+    "url": null
+  },
+  {
+    "id": "3-3",
+    "brand": 3,
+    "category": "Alt Giyim",
+    "cut_type": "Balloon",
+    "title": "Balon Paça Kargo Pantolon",
+    "color": "Haki",
+    "fabric": "%100 pamuk",
+    "gsm": 335,
+    "price": 2010,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-10",
+    "url": null
+  },
+  {
+    "id": "3-4",
+    "brand": 3,
+    "category": "Alt Giyim",
+    "cut_type": "Baggy",
+    "title": "Soluk Mavi Geniş Paça Kot",
+    "color": "Mavi",
+    "fabric": "%100 pamuk",
+    "gsm": 435,
+    "price": 1610,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-23",
+    "url": null
+  },
+  {
+    "id": "3-5",
+    "brand": 3,
+    "category": "Alt Giyim",
+    "cut_type": "Super Baggy",
+    "title": "Çok Bol Kot",
+    "color": "Siyah",
+    "fabric": "%100 pamuk",
+    "gsm": 475,
+    "price": 1810,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-06",
+    "url": null
+  },
+  {
+    "id": "3-6",
+    "brand": 3,
+    "category": "Üst Giyim",
+    "cut_type": "Cropped Boxy",
+    "title": "Yıkamalı Kısa Geniş Tişört",
+    "color": "Ekru",
+    "fabric": "%100 pamuk",
+    "gsm": 255,
+    "price": 710,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-20",
+    "url": null
+  },
+  {
+    "id": "3-7",
+    "brand": 3,
+    "category": "Dış Giyim",
+    "cut_type": "Oversize",
+    "title": "Fermuarlı Bol Ceket",
+    "color": "Haki",
+    "fabric": "Pamuklu kanvas",
+    "gsm": 425,
+    "price": 2810,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-03",
+    "url": null
+  },
+  {
+    "id": "3-8",
+    "brand": 3,
+    "category": "Üst Giyim",
+    "cut_type": "Relaxed",
+    "title": "Yarım Fermuarlı Kazak",
+    "color": "Bordo",
+    "fabric": "Yün karışımı",
+    "gsm": 365,
+    "price": 1410,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-15",
+    "url": null
+  },
+  {
+    "id": "3-9",
+    "brand": 3,
+    "category": "Aksesuar",
+    "cut_type": "",
+    "title": "Fitilli Bere",
+    "color": "Antrasit",
+    "fabric": "Yün karışımı",
+    "gsm": 235,
+    "price": 510,
+    "sizes": [
+      "Tek beden"
+    ],
+    "in_stock": false,
+    "added_at": "2026-04-28",
+    "url": null
+  },
+  {
+    "id": "4-0",
+    "brand": 4,
+    "category": "Alt Giyim",
+    "cut_type": "Straight",
+    "title": "Pileli Kumaş Pantolon",
+    "color": "Antrasit",
+    "fabric": "Modal-viskon",
+    "gsm": 265,
+    "price": 1750,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-11",
+    "url": null
+  },
+  {
+    "id": "4-1",
+    "brand": 4,
+    "category": "Alt Giyim",
+    "cut_type": "Bootcut",
+    "title": "Çizme Paça Kot",
+    "color": "Mavi",
+    "fabric": "%98 pamuk",
+    "gsm": 400,
+    "price": 1550,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-25",
+    "url": null
+  },
+  {
+    "id": "4-2",
+    "brand": 4,
+    "category": "Alt Giyim",
+    "cut_type": "Flared",
+    "title": "İspanyol Paça Pantolon",
+    "color": "Lacivert",
+    "fabric": "Viskon karışımı",
+    "gsm": 310,
+    "price": 1410,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-08",
+    "url": null
+  },
+  {
+    "id": "4-3",
+    "brand": 4,
+    "category": "Alt Giyim",
+    "cut_type": "Balloon",
+    "title": "Balon Paça Kargo Pantolon",
+    "color": "Antrasit",
+    "fabric": "%100 pamuk",
+    "gsm": 340,
+    "price": 2050,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-20",
+    "url": null
+  },
+  {
+    "id": "4-4",
+    "brand": 4,
+    "category": "Alt Giyim",
+    "cut_type": "Baggy",
+    "title": "Klasik Geniş Paça Kot",
+    "color": "Mavi",
+    "fabric": "%100 pamuk",
+    "gsm": 440,
+    "price": 1650,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-03",
+    "url": null
+  },
+  {
+    "id": "4-5",
+    "brand": 4,
+    "category": "Alt Giyim",
+    "cut_type": "Super Baggy",
+    "title": "Çok Bol Kot",
+    "color": "Haki",
+    "fabric": "%100 pamuk",
+    "gsm": 480,
+    "price": 1850,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-16",
+    "url": null
+  },
+  {
+    "id": "4-6",
+    "brand": 4,
+    "category": "Üst Giyim",
+    "cut_type": "Cropped Boxy",
+    "title": "Düz Kısa Geniş Tişört",
+    "color": "Ekru",
+    "fabric": "%100 pamuk",
+    "gsm": 260,
+    "price": 750,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-30",
+    "url": null
+  },
+  {
+    "id": "4-7",
+    "brand": 4,
+    "category": "Dış Giyim",
+    "cut_type": "Oversize",
+    "title": "Gömlek Yaka Bol Ceket",
+    "color": "Haki",
+    "fabric": "Pamuklu kanvas",
+    "gsm": 430,
+    "price": 2850,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-13",
+    "url": null
+  },
+  {
+    "id": "4-8",
+    "brand": 4,
+    "category": "Üst Giyim",
+    "cut_type": "Relaxed",
+    "title": "Yarım Fermuarlı Kazak",
+    "color": "Bordo",
+    "fabric": "Yün karışımı",
+    "gsm": 370,
+    "price": 1450,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-25",
+    "url": null
+  },
+  {
+    "id": "4-9",
+    "brand": 4,
+    "category": "Aksesuar",
+    "cut_type": "",
+    "title": "Fitilli Bere",
+    "color": "Antrasit",
+    "fabric": "Yün karışımı",
+    "gsm": 240,
+    "price": 550,
+    "sizes": [
+      "Tek beden"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-08",
+    "url": null
+  },
+  {
+    "id": "5-0",
+    "brand": 5,
+    "category": "Alt Giyim",
+    "cut_type": "Straight",
+    "title": "Pileli Kumaş Pantolon",
+    "color": "Antrasit",
+    "fabric": "Modal-viskon",
+    "gsm": 270,
+    "price": 1790,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-21",
+    "url": null
+  },
+  {
+    "id": "5-1",
+    "brand": 5,
+    "category": "Alt Giyim",
+    "cut_type": "Bootcut",
+    "title": "Çizme Paça Kot",
+    "color": "Lacivert",
+    "fabric": "%98 pamuk",
+    "gsm": 405,
+    "price": 1590,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-04",
+    "url": null
+  },
+  {
+    "id": "5-2",
+    "brand": 5,
+    "category": "Alt Giyim",
+    "cut_type": "Flared",
+    "title": "İspanyol Paça Pantolon",
+    "color": "Siyah",
+    "fabric": "Viskon karışımı",
+    "gsm": 315,
+    "price": 1450,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-18",
+    "url": null
+  },
+  {
+    "id": "5-3",
+    "brand": 5,
+    "category": "Alt Giyim",
+    "cut_type": "Balloon",
+    "title": "Balon Paça Kargo Pantolon",
+    "color": "Haki",
+    "fabric": "%100 pamuk",
+    "gsm": 345,
+    "price": 2090,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-30",
+    "url": null
+  },
+  {
+    "id": "5-4",
+    "brand": 5,
+    "category": "Alt Giyim",
+    "cut_type": "Baggy",
+    "title": "Çift Dizli Geniş Paça Kot",
+    "color": "Mavi",
+    "fabric": "%100 pamuk",
+    "gsm": 445,
+    "price": 1690,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-13",
+    "url": null
+  },
+  {
+    "id": "5-5",
+    "brand": 5,
+    "category": "Alt Giyim",
+    "cut_type": "Super Baggy",
+    "title": "Çok Bol Kot",
+    "color": "Siyah",
+    "fabric": "%100 pamuk",
+    "gsm": 485,
+    "price": 1890,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-26",
+    "url": null
+  },
+  {
+    "id": "5-6",
+    "brand": 5,
+    "category": "Üst Giyim",
+    "cut_type": "Cropped Boxy",
+    "title": "Kabartmalı Kısa Geniş Tişört",
+    "color": "Ekru",
+    "fabric": "%100 pamuk",
+    "gsm": 265,
+    "price": 790,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-09",
+    "url": null
+  },
+  {
+    "id": "5-7",
+    "brand": 5,
+    "category": "Dış Giyim",
+    "cut_type": "Oversize",
+    "title": "Kapüşonlu Bol Ceket",
+    "color": "Haki",
+    "fabric": "Pamuklu kanvas",
+    "gsm": 435,
+    "price": 2890,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": false,
+    "added_at": "2026-03-23",
+    "url": null
+  },
+  {
+    "id": "5-8",
+    "brand": 5,
+    "category": "Üst Giyim",
+    "cut_type": "Relaxed",
+    "title": "Yarım Fermuarlı Kazak",
+    "color": "Bordo",
+    "fabric": "Yün karışımı",
+    "gsm": 375,
+    "price": 1490,
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-06",
+    "url": null
+  },
+  {
+    "id": "5-9",
+    "brand": 5,
+    "category": "Aksesuar",
+    "cut_type": "",
+    "title": "Fitilli Bere",
+    "color": "Antrasit",
+    "fabric": "Yün karışımı",
+    "gsm": 245,
+    "price": 590,
+    "sizes": [
+      "Tek beden"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-18",
+    "url": null
+  },
+  {
+    "id": "6-0",
+    "brand": 6,
+    "category": "Alt Giyim",
+    "cut_type": "Straight",
+    "title": "Pileli Kumaş Pantolon",
+    "color": "Antrasit",
+    "fabric": "Modal-viskon",
+    "gsm": 275,
+    "price": 1830,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-01",
+    "url": null
+  },
+  {
+    "id": "6-1",
+    "brand": 6,
+    "category": "Alt Giyim",
+    "cut_type": "Bootcut",
+    "title": "Çizme Paça Kot",
+    "color": "Lacivert",
+    "fabric": "%98 pamuk",
+    "gsm": 410,
+    "price": 1630,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-14",
+    "url": null
+  },
+  {
+    "id": "6-2",
+    "brand": 6,
+    "category": "Alt Giyim",
+    "cut_type": "Flared",
+    "title": "İspanyol Paça Pantolon",
+    "color": "Siyah",
+    "fabric": "Viskon karışımı",
+    "gsm": 320,
+    "price": 1490,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-28",
+    "url": null
+  },
+  {
+    "id": "6-3",
+    "brand": 6,
+    "category": "Alt Giyim",
+    "cut_type": "Balloon",
+    "title": "Balon Paça Kargo Pantolon",
+    "color": "Haki",
+    "fabric": "%100 pamuk",
+    "gsm": 350,
+    "price": 2130,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-11",
+    "url": null
+  },
+  {
+    "id": "6-4",
+    "brand": 6,
+    "category": "Alt Giyim",
+    "cut_type": "Baggy",
+    "title": "Ham Geniş Paça Kot",
+    "color": "Mavi",
+    "fabric": "%100 pamuk",
+    "gsm": 450,
+    "price": 1730,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-23",
+    "url": null
+  },
+  {
+    "id": "6-5",
+    "brand": 6,
+    "category": "Alt Giyim",
+    "cut_type": "Super Baggy",
+    "title": "Çok Bol Kot",
+    "color": "Siyah",
+    "fabric": "%100 pamuk",
+    "gsm": 490,
+    "price": 1930,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-06",
+    "url": null
+  },
+  {
+    "id": "6-6",
+    "brand": 6,
+    "category": "Üst Giyim",
+    "cut_type": "Cropped Boxy",
+    "title": "Cepli Kısa Geniş Tişört",
+    "color": "Ekru",
+    "fabric": "%100 pamuk",
+    "gsm": 270,
+    "price": 830,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": false,
+    "added_at": "2026-04-19",
+    "url": null
+  },
+  {
+    "id": "6-7",
+    "brand": 6,
+    "category": "Dış Giyim",
+    "cut_type": "Oversize",
+    "title": "Astarlı Bol Ceket",
+    "color": "Haki",
+    "fabric": "Pamuklu kanvas",
+    "gsm": 440,
+    "price": 2930,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-02",
+    "url": null
+  },
+  {
+    "id": "6-8",
+    "brand": 6,
+    "category": "Üst Giyim",
+    "cut_type": "Relaxed",
+    "title": "Yarım Fermuarlı Kazak",
+    "color": "Bordo",
+    "fabric": "Yün karışımı",
+    "gsm": 380,
+    "price": 1530,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-16",
+    "url": null
+  },
+  {
+    "id": "6-9",
+    "brand": 6,
+    "category": "Aksesuar",
+    "cut_type": "",
+    "title": "Fitilli Bere",
+    "color": "Antrasit",
+    "fabric": "Yün karışımı",
+    "gsm": 250,
+    "price": 630,
+    "sizes": [
+      "Tek beden"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-28",
+    "url": null
+  },
+  {
+    "id": "7-0",
+    "brand": 7,
+    "category": "Alt Giyim",
+    "cut_type": "Straight",
+    "title": "Pileli Kumaş Pantolon",
+    "color": "Antrasit",
+    "fabric": "Modal-viskon",
+    "gsm": 280,
+    "price": 1870,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-11",
+    "url": null
+  },
+  {
+    "id": "7-1",
+    "brand": 7,
+    "category": "Alt Giyim",
+    "cut_type": "Bootcut",
+    "title": "Çizme Paça Kot",
+    "color": "Mavi",
+    "fabric": "%98 pamuk",
+    "gsm": 415,
+    "price": 1670,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-24",
+    "url": null
+  },
+  {
+    "id": "7-2",
+    "brand": 7,
+    "category": "Alt Giyim",
+    "cut_type": "Flared",
+    "title": "İspanyol Paça Pantolon",
+    "color": "Lacivert",
+    "fabric": "Viskon karışımı",
+    "gsm": 325,
+    "price": 1530,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-07",
+    "url": null
+  },
+  {
+    "id": "7-3",
+    "brand": 7,
+    "category": "Alt Giyim",
+    "cut_type": "Balloon",
+    "title": "Balon Paça Kargo Pantolon",
+    "color": "Antrasit",
+    "fabric": "%100 pamuk",
+    "gsm": 355,
+    "price": 2170,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-21",
+    "url": null
+  },
+  {
+    "id": "7-4",
+    "brand": 7,
+    "category": "Alt Giyim",
+    "cut_type": "Baggy",
+    "title": "Yıpratılmış Geniş Paça Kot",
+    "color": "Mavi",
+    "fabric": "%100 pamuk",
+    "gsm": 455,
+    "price": 1770,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-04",
+    "url": null
+  },
+  {
+    "id": "7-5",
+    "brand": 7,
+    "category": "Alt Giyim",
+    "cut_type": "Super Baggy",
+    "title": "Çok Bol Kot",
+    "color": "Haki",
+    "fabric": "%100 pamuk",
+    "gsm": 495,
+    "price": 1970,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-16",
+    "url": null
+  },
+  {
+    "id": "7-6",
+    "brand": 7,
+    "category": "Üst Giyim",
+    "cut_type": "Cropped Boxy",
+    "title": "Nakışlı Kısa Geniş Tişört",
+    "color": "Ekru",
+    "fabric": "%100 pamuk",
+    "gsm": 275,
+    "price": 870,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-29",
+    "url": null
+  },
+  {
+    "id": "7-7",
+    "brand": 7,
+    "category": "Dış Giyim",
+    "cut_type": "Oversize",
+    "title": "Dik Yaka Bol Ceket",
+    "color": "Haki",
+    "fabric": "Pamuklu kanvas",
+    "gsm": 445,
+    "price": 2970,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-12",
+    "url": null
+  },
+  {
+    "id": "7-8",
+    "brand": 7,
+    "category": "Üst Giyim",
+    "cut_type": "Relaxed",
+    "title": "Yarım Fermuarlı Kazak",
+    "color": "Bordo",
+    "fabric": "Yün karışımı",
+    "gsm": 385,
+    "price": 1570,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-26",
+    "url": null
+  },
+  {
+    "id": "7-9",
+    "brand": 7,
+    "category": "Aksesuar",
+    "cut_type": "",
+    "title": "Fitilli Bere",
+    "color": "Antrasit",
+    "fabric": "Yün karışımı",
+    "gsm": 255,
+    "price": 670,
+    "sizes": [
+      "Tek beden"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-09",
+    "url": null
+  },
+  {
+    "id": "8-0",
+    "brand": 8,
+    "category": "Alt Giyim",
+    "cut_type": "Straight",
+    "title": "Pileli Kumaş Pantolon",
+    "color": "Antrasit",
+    "fabric": "Modal-viskon",
+    "gsm": 285,
+    "price": 1910,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-21",
+    "url": null
+  },
+  {
+    "id": "8-1",
+    "brand": 8,
+    "category": "Alt Giyim",
+    "cut_type": "Bootcut",
+    "title": "Çizme Paça Kot",
+    "color": "Lacivert",
+    "fabric": "%98 pamuk",
+    "gsm": 420,
+    "price": 1710,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-04",
+    "url": null
+  },
+  {
+    "id": "8-2",
+    "brand": 8,
+    "category": "Alt Giyim",
+    "cut_type": "Flared",
+    "title": "İspanyol Paça Pantolon",
+    "color": "Siyah",
+    "fabric": "Viskon karışımı",
+    "gsm": 330,
+    "price": 1570,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-17",
+    "url": null
+  },
+  {
+    "id": "8-3",
+    "brand": 8,
+    "category": "Alt Giyim",
+    "cut_type": "Balloon",
+    "title": "Balon Paça Kargo Pantolon",
+    "color": "Haki",
+    "fabric": "%100 pamuk",
+    "gsm": 360,
+    "price": 2210,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-31",
+    "url": null
+  },
+  {
+    "id": "8-4",
+    "brand": 8,
+    "category": "Alt Giyim",
+    "cut_type": "Baggy",
+    "title": "Cepli Geniş Paça Kot",
+    "color": "Mavi",
+    "fabric": "%100 pamuk",
+    "gsm": 460,
+    "price": 1810,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": false,
+    "added_at": "2026-03-14",
+    "url": null
+  },
+  {
+    "id": "8-5",
+    "brand": 8,
+    "category": "Alt Giyim",
+    "cut_type": "Super Baggy",
+    "title": "Çok Bol Kot",
+    "color": "Siyah",
+    "fabric": "%100 pamuk",
+    "gsm": 500,
+    "price": 2010,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-26",
+    "url": null
+  },
+  {
+    "id": "8-6",
+    "brand": 8,
+    "category": "Üst Giyim",
+    "cut_type": "Cropped Boxy",
+    "title": "Grafik Desenli Kısa Geniş Tişört",
+    "color": "Ekru",
+    "fabric": "%100 pamuk",
+    "gsm": 280,
+    "price": 910,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-05-09",
+    "url": null
+  },
+  {
+    "id": "8-7",
+    "brand": 8,
+    "category": "Dış Giyim",
+    "cut_type": "Oversize",
+    "title": "Çıtçıtlı Bol Ceket",
+    "color": "Haki",
+    "fabric": "Pamuklu kanvas",
+    "gsm": 450,
+    "price": 3010,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-22",
+    "url": null
+  },
+  {
+    "id": "8-8",
+    "brand": 8,
+    "category": "Üst Giyim",
+    "cut_type": "Relaxed",
+    "title": "Yarım Fermuarlı Kazak",
+    "color": "Bordo",
+    "fabric": "Yün karışımı",
+    "gsm": 390,
+    "price": 1610,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "in_stock": true,
+    "added_at": "2026-04-05",
+    "url": null
+  },
+  {
+    "id": "8-9",
+    "brand": 8,
+    "category": "Aksesuar",
+    "cut_type": "",
+    "title": "Fitilli Bere",
+    "color": "Antrasit",
+    "fabric": "Yün karışımı",
+    "gsm": 260,
+    "price": 710,
+    "sizes": [
+      "Tek beden"
+    ],
+    "in_stock": true,
+    "added_at": "2026-03-19",
+    "url": null
+  }
+]
