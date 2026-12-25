@@ -1,4 +1,5 @@
 """Validate and bundle the MONO feed."""
+
 import argparse
 import json
 from normalize import COLORS, TYPES
@@ -19,31 +20,64 @@ def validate(brands, products, outfits):
     ids = {p["id"] for p in products}
     require(len(ids) == len(products), "Ürün kodları benzersiz olmalı")
     require(set(names) == {p["brand"] for p in products}, "Marka eşleşmesi hatalı")
-    cuts = {"Straight", "Bootcut", "Flared", "Balloon", "Baggy", "Super Baggy",
-            "Cropped Boxy", "Oversize", "Relaxed"}
-    require(cuts <= {p["cut_type"] for p in products if p["cut_type"]} <= cuts | {"Regular", "Boxy"}, "Kesimleri kontrol et")
-    require({"Üst Giyim", "Alt Giyim", "Dış Giyim", "Aksesuar"} <=
-            {p["department"] for p in products if names[p["brand"]] == "Aksesuarix"},
-            "Aksesuarix kategorileri eksik")
+    cuts = {
+        "Straight",
+        "Bootcut",
+        "Flared",
+        "Balloon",
+        "Baggy",
+        "Super Baggy",
+        "Cropped Boxy",
+        "Oversize",
+        "Relaxed",
+    }
+    require(
+        cuts
+        <= {p["cut_type"] for p in products if p["cut_type"]}
+        <= cuts | {"Regular", "Boxy"},
+        "Kesimleri kontrol et",
+    )
+    require(
+        {"Üst Giyim", "Alt Giyim", "Dış Giyim", "Aksesuar"}
+        <= {p["department"] for p in products if names[p["brand"]] == "Aksesuarix"},
+        "Aksesuarix kategorileri eksik",
+    )
     for p in products:
-        require(p["category"] in {*TYPES, "Diğer"} and p["color"] in {*COLORS, "Diğer"}
-                and p["gender"] in ("Erkek","Kadın","Unisex"), p["id"])
+        require(
+            p["category"] in {*TYPES, "Diğer"}
+            and p["color"] in {*COLORS, "Diğer"}
+            and p["gender"] in ("Erkek", "Kadın", "Unisex"),
+            p["id"],
+        )
         if p["brand"] in (3, 4):
             domain = {3: "www.flawwears.com", 4: "manchcollection.com"}[p["brand"]]
-            require(p["product_url"].startswith(f"https://{domain}/") and
-                    p["image_url"].startswith("https://"), p["id"])
-        require(p["sizes"] and p["price"] > 0 and (p["gsm"] is None or p["gsm"] > 0) and
-                isinstance(p["in_stock"], bool), p["id"])
+            require(
+                p["product_url"].startswith(f"https://{domain}/")
+                and p["image_url"].startswith("https://"),
+                p["id"],
+            )
+        require(
+            p["sizes"]
+            and p["price"] > 0
+            and (p["gsm"] is None or p["gsm"] > 0)
+            and isinstance(p["in_stock"], bool),
+            p["id"],
+        )
     require(outfits, "Kombin bulunamadı")
     from styling import groups
+
     buckets = groups(products)
     expected = {rows[0]["id"]: [p["id"] for p in rows] for rows in buckets.values()}
-    require(any(p.get("featured_source") and p["in_stock"] for p in products), "Vitrin boş")
+    require(
+        any(p.get("featured_source") and p["in_stock"] for p in products), "Vitrin boş"
+    )
     for outfit in outfits:
         require(len(outfit["items"]) == len(outfit["options"]) == 2, outfit["title"])
         for key, choices in zip(outfit["items"], outfit["options"]):
             require(expected.get(key) == choices, outfit["title"])
-    print(f"{len(names)} marka, {len(products)} ürün, {len(outfits)} kombin doğrulandı.")
+    print(
+        f"{len(names)} marka, {len(products)} ürün, {len(outfits)} kombin doğrulandı."
+    )
 
 
 def main():

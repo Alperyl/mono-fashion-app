@@ -37,7 +37,8 @@ const gap = SizedBox(height: 14);
 final round = BorderRadius.circular(28);
 
 class Home extends StatefulWidget {
-  const Home({super.key});
+  final Catalog? initialCatalog;
+  const Home({super.key, this.initialCatalog});
   @override
   State<Home> createState() => _HomeState();
 }
@@ -73,7 +74,7 @@ class _HomeState extends State<Home> {
 
   Future<void> init() async {
     prefs = await SharedPreferences.getInstance();
-    catalog = await Catalog.load();
+    catalog = widget.initialCatalog ?? await Catalog.load();
     favorites.addAll(prefs.getStringList('favorites') ?? []);
     studio.addAll(prefs.getStringList('studio') ?? []);
     for (final entry in prefs.getStringList('looks') ?? []) {
@@ -84,6 +85,7 @@ class _HomeState extends State<Home> {
     fit = prefs.getInt('fit') ?? fit;
     if (!mounted) return;
     setState(() => ready = true);
+    if (widget.initialCatalog != null) return;
     try {
       final fresh = await Catalog.load(online: true);
       if (!mounted) return;
@@ -1160,6 +1162,7 @@ class _HomeState extends State<Home> {
       final selected = part == i;
       return Expanded(
         child: GestureDetector(
+          key: ValueKey('outfit-$index-$i'),
           onTap: () => setState(() {
             if (selected) {
               expandedParts.remove(index);
@@ -1259,7 +1262,7 @@ class _HomeState extends State<Home> {
                       onPressed: () => detail(p),
                       label: Text('Ürünü incele • ${displayPrice(p)}'),
                     ),
-                    rail(238, [
+                    rail(264, [
                       for (final q in alternatives)
                         SizedBox(
                           width: 135,

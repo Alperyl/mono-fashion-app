@@ -3,14 +3,29 @@
     "title": "Şehir molası",
     "note": "Yumuşak üstü pantolonun belirgin paça çizgisiyle dengele.",
     "items": [
-      "5-d4ef8c441a9f71fe",
+      "3-388a40e2ea10066a",
       "5-3051d9a6ade37fcf"
     ],
     "options": [
       [
-        "5-d4ef8c441a9f71fe",
-        "3-1955651d2a10c38d",
-        "5-b52c730844141414"
+        "3-388a40e2ea10066a",
+        "3-a82efa95bdf7e941",
+        "7-8cd1e45186ce4c91",
+        "7-5c63263efa7134ef",
+        "7-9f0666fdec0b09d6",
+        "7-9ec9f23598d47699",
+        "7-99675333a6c11e14",
+        "7-d0e2e05308a2a77a",
+        "7-e06ccb0a17715314",
+        "7-6409bb3dfb13441a",
+        "7-22f10ea403259505",
+        "7-48aefa9035734d71",
+        "7-48ba549d6f25baba",
+        "7-f0271b947daa7225",
+        "7-4f5d1e9f839ca3fb",
+        "7-51937dd1f1cdd68d",
+        "7-e4de5316aebc3344",
+        "7-db4b6d2798cc0bab"
       ],
       [
         "5-3051d9a6ade37fcf",
@@ -24,14 +39,125 @@
     "title": "Sakin pazar",
     "note": "Benzer dokularla rahat bir takım kur. Ayakkabıda sade bir ton seç.",
     "items": [
-      "5-d4ef8c441a9f71fe",
+      "7-e6cfc6cd56fefa5b",
+      "4-b54da310b2455528"
+    ],
+    "options": [
+      [
+        "7-e6cfc6cd56fefa5b",
+        "3-635d8a3ba3835a69"
+      ],
+      [
+        "4-b54da310b2455528",
+        "4-4f40bbd478b2c13e",
+        "4-b4373f257c16b11c",
+        "4-e83164b8119957a4",
+        "4-1fe5b829e5817fd3"
+      ]
+    ]
+  },
+  {
+    "title": "Galeri günü",
+    "note": "Gömleğin önünü hafifçe içeri alarak bel çizgisini belirginleştir.",
+    "items": [
+      "4-43b00aea85fd404a",
+      "6-4ab49e0c0323c0f5"
+    ],
+    "options": [
+      [
+        "4-43b00aea85fd404a",
+        "4-eb1476f772c95b00",
+        "4-af66cca42c587f8b",
+        "4-1e5774bc887c94f3",
+        "4-a1f94f0b090f487d",
+        "4-e683782db47de29c",
+        "4-ce6ce3323635ee04",
+        "4-2a7ba9f0a0a375a3",
+        "6-2a9b658832725bc9"
+      ],
+      [
+        "6-4ab49e0c0323c0f5",
+        "6-cb05c5c59ee47eee",
+        "6-4947d0326749b4ee",
+        "6-37b32f63aac8afd1"
+      ]
+    ]
+  },
+  {
+    "title": "Sahil yolu",
+    "note": "Tişörtün kolunu tek kat kıvırarak sade kesime hareket kat.",
+    "items": [
+      "5-348ac9ba7ae06745",
+      "4-d8bd5644b9627799"
+    ],
+    "options": [
+      [
+        "5-348ac9ba7ae06745",
+        "5-62d0e9b278e012f8",
+        "3-fd0530d502dbd89f",
+        "3-9200b54a794613ab",
+        "3-730ebe85c955797e",
+        "3-86794de522e58100",
+        "5-cb846a9b8c4410e1"
+      ],
+      [
+        "4-d8bd5644b9627799",
+        "4-f7646cb82e453148",
+        "4-cdb6c3fcb3e55c0f"
+      ]
+    ]
+  },
+  {
+    "title": "Serin akşam",
+    "note": "Trikonun dokusunu öne çıkarmak için kemeri ve ayakkabıyı aynı tonda tut.",
+    "items": [
+      "6-ad26b7823356395d",
+      "6-288ae4d3e4c3db15"
+    ],
+    "options": [
+      [
+        "6-ad26b7823356395d",
+        "6-7e0a4407cd5f0533",
+        "6-4728b531fbaf38bc",
+        "6-4f76971370f3acfd"
+      ],
+      [
+        "6-288ae4d3e4c3db15",
+        "5-12c84ba406e28a8d"
+      ]
+    ]
+  },
+  {
+    "title": "Gece hattı",
+    "note": "Ceketi açık bırakıp boyuna bir çizgi oluştur. İçine düz bir tişört seç.",
+    "items": [
+      "7-27ca42b6d078a32e",
+      "5-387d5f2053a84891"
+    ],
+    "options": [
+      [
+        "7-27ca42b6d078a32e",
+        "4-253b83b8c606fac8",
+        "4-386066e39981291a",
+        "4-e20d562be42433e2"
+      ],
+      [
+        "5-387d5f2053a84891",
+        "5-0f785a8ac640e8d5"
+      ]
+    ]
+  },
+  {
+    "title": "Hafta sonu",
+    "note": "Yumuşak alt parçayı sade bir üst ve spor ayakkabıyla tamamla.",
+    "items": [
+      "5-833f3009f682130f",
       "3-ffd2674eb57c9d19"
     ],
     "options": [
       [
-        "5-d4ef8c441a9f71fe",
-        "3-1955651d2a10c38d",
-        "5-b52c730844141414"
+        "5-833f3009f682130f",
+        "5-55936c8f959c8bf7"
       ],
       [
         "3-ffd2674eb57c9d19",
@@ -42,264 +168,11 @@
     ]
   },
   {
-    "title": "Galeri günü",
-    "note": "Gömleğin önünü hafifçe içeri alarak bel çizgisini belirginleştir.",
-    "items": [
-      "4-43b00aea85fd404a",
-      "4-d8bd5644b9627799"
-    ],
-    "options": [
-      [
-        "4-43b00aea85fd404a",
-        "4-eb1476f772c95b00",
-        "4-af66cca42c587f8b",
-        "4-1e5774bc887c94f3",
-        "4-a1f94f0b090f487d",
-        "4-e683782db47de29c",
-        "4-ce6ce3323635ee04",
-        "4-2a7ba9f0a0a375a3",
-        "6-2a9b658832725bc9"
-      ],
-      [
-        "4-d8bd5644b9627799",
-        "4-f7646cb82e453148",
-        "4-cdb6c3fcb3e55c0f"
-      ]
-    ]
-  },
-  {
-    "title": "Sahil yolu",
-    "note": "Tişörtün kolunu tek kat kıvırarak sade kesime hareket kat.",
-    "items": [
-      "5-348ac9ba7ae06745",
-      "6-288ae4d3e4c3db15"
-    ],
-    "options": [
-      [
-        "5-348ac9ba7ae06745",
-        "5-62d0e9b278e012f8",
-        "3-fd0530d502dbd89f",
-        "3-9200b54a794613ab",
-        "3-730ebe85c955797e",
-        "3-86794de522e58100",
-        "5-cb846a9b8c4410e1"
-      ],
-      [
-        "6-288ae4d3e4c3db15",
-        "5-12c84ba406e28a8d"
-      ]
-    ]
-  },
-  {
-    "title": "Serin akşam",
-    "note": "Örgü dokusunu düz bir paça çizgisi ve sade ayakkabılarla tamamla.",
-    "items": [
-      "6-ad26b7823356395d",
-      "5-387d5f2053a84891"
-    ],
-    "options": [
-      [
-        "6-ad26b7823356395d",
-        "6-7e0a4407cd5f0533",
-        "6-4728b531fbaf38bc",
-        "6-4f76971370f3acfd"
-      ],
-      [
-        "5-387d5f2053a84891",
-        "5-0f785a8ac640e8d5"
-      ]
-    ]
-  },
-  {
-    "title": "Gece hattı",
-    "note": "Ceketi açık bırakıp boyuna bir çizgi oluştur. İçine düz bir tişört seç.",
-    "items": [
-      "7-27ca42b6d078a32e",
-      "3-aa2af368174f3247"
-    ],
-    "options": [
-      [
-        "7-27ca42b6d078a32e",
-        "4-253b83b8c606fac8",
-        "4-386066e39981291a",
-        "4-e20d562be42433e2"
-      ],
-      [
-        "3-aa2af368174f3247",
-        "3-8479a929212fe753"
-      ]
-    ]
-  },
-  {
-    "title": "Hafta sonu",
-    "note": "Yumuşak alt parçayı kısa kollu bir üst ve spor ayakkabıyla tamamla.",
-    "items": [
-      "5-348ac9ba7ae06745",
-      "5-b3abe71d3448eff3"
-    ],
-    "options": [
-      [
-        "5-348ac9ba7ae06745",
-        "5-62d0e9b278e012f8",
-        "3-fd0530d502dbd89f",
-        "3-9200b54a794613ab",
-        "3-730ebe85c955797e",
-        "3-86794de522e58100",
-        "5-cb846a9b8c4410e1"
-      ],
-      [
-        "5-b3abe71d3448eff3",
-        "5-a22685287245060a",
-        "5-97b106e76c33d46b"
-      ]
-    ]
-  },
-  {
     "title": "Katmanlar",
     "note": "Gömleği ince bir iç katman üzerine açık giyerek iki farklı uzunluk oluştur.",
     "items": [
-      "4-43b00aea85fd404a",
-      "6-9d650719e90ab0e9"
-    ],
-    "options": [
-      [
-        "4-43b00aea85fd404a",
-        "4-eb1476f772c95b00",
-        "4-af66cca42c587f8b",
-        "4-1e5774bc887c94f3",
-        "4-a1f94f0b090f487d",
-        "4-e683782db47de29c",
-        "4-ce6ce3323635ee04",
-        "4-2a7ba9f0a0a375a3",
-        "6-2a9b658832725bc9"
-      ],
-      [
-        "6-9d650719e90ab0e9",
-        "6-205d37ee788e5cad"
-      ]
-    ]
-  },
-  {
-    "title": "Kampüs yolu",
-    "note": "Yumuşak üstü pantolonun belirgin paça çizgisiyle dengele.",
-    "items": [
-      "3-388a40e2ea10066a",
-      "5-3051d9a6ade37fcf"
-    ],
-    "options": [
-      [
-        "3-388a40e2ea10066a",
-        "3-a82efa95bdf7e941",
-        "3-5ba13e396f6d33b7",
-        "3-860f13637e59a00b",
-        "7-8cd1e45186ce4c91",
-        "7-5c63263efa7134ef",
-        "7-9f0666fdec0b09d6",
-        "7-9ec9f23598d47699",
-        "7-99675333a6c11e14",
-        "7-d0e2e05308a2a77a",
-        "7-e06ccb0a17715314",
-        "7-a78920db3d0f954a",
-        "7-6409bb3dfb13441a",
-        "4-605bf3f5ebb41423",
-        "4-15243e220a6d318f",
-        "4-0a6a64bfb1885a75",
-        "4-0f3df48c0a24fa7a",
-        "4-81019033cee14be4",
-        "4-afb932bd1cc58441",
-        "4-70c86b1dd16e817c",
-        "4-758cc0a5db5eb180",
-        "4-a841b0b05a53c325",
-        "4-b2e5624e945c12d8",
-        "4-4b5e00686c2b9ba4",
-        "4-62b4dafbf12b135c",
-        "7-0330c54eb21f4b12",
-        "7-77db0b39f12994ed",
-        "7-d145ed8a86cdea03",
-        "7-1ccf5fbb6b0e3f25",
-        "7-3db5728ce72ac408",
-        "7-939cfa3d21c5cc89",
-        "7-22f10ea403259505",
-        "7-48aefa9035734d71",
-        "7-48ba549d6f25baba",
-        "7-f0271b947daa7225",
-        "7-4f5d1e9f839ca3fb",
-        "7-51937dd1f1cdd68d",
-        "7-e4de5316aebc3344",
-        "3-ed1aec0923d86fcb",
-        "7-db4b6d2798cc0bab"
-      ],
-      [
-        "5-3051d9a6ade37fcf",
-        "3-9bcf2051dfa899d1",
-        "3-1ac05a3423787d5b",
-        "3-48c3bcf7b1186188"
-      ]
-    ]
-  },
-  {
-    "title": "Güne yavaş başla",
-    "note": "Benzer dokularla rahat bir takım kur. Ayakkabıda sade bir ton seç.",
-    "items": [
-      "3-388a40e2ea10066a",
-      "5-b3abe71d3448eff3"
-    ],
-    "options": [
-      [
-        "3-388a40e2ea10066a",
-        "3-a82efa95bdf7e941",
-        "3-5ba13e396f6d33b7",
-        "3-860f13637e59a00b",
-        "7-8cd1e45186ce4c91",
-        "7-5c63263efa7134ef",
-        "7-9f0666fdec0b09d6",
-        "7-9ec9f23598d47699",
-        "7-99675333a6c11e14",
-        "7-d0e2e05308a2a77a",
-        "7-e06ccb0a17715314",
-        "7-a78920db3d0f954a",
-        "7-6409bb3dfb13441a",
-        "4-605bf3f5ebb41423",
-        "4-15243e220a6d318f",
-        "4-0a6a64bfb1885a75",
-        "4-0f3df48c0a24fa7a",
-        "4-81019033cee14be4",
-        "4-afb932bd1cc58441",
-        "4-70c86b1dd16e817c",
-        "4-758cc0a5db5eb180",
-        "4-a841b0b05a53c325",
-        "4-b2e5624e945c12d8",
-        "4-4b5e00686c2b9ba4",
-        "4-62b4dafbf12b135c",
-        "7-0330c54eb21f4b12",
-        "7-77db0b39f12994ed",
-        "7-d145ed8a86cdea03",
-        "7-1ccf5fbb6b0e3f25",
-        "7-3db5728ce72ac408",
-        "7-939cfa3d21c5cc89",
-        "7-22f10ea403259505",
-        "7-48aefa9035734d71",
-        "7-48ba549d6f25baba",
-        "7-f0271b947daa7225",
-        "7-4f5d1e9f839ca3fb",
-        "7-51937dd1f1cdd68d",
-        "7-e4de5316aebc3344",
-        "3-ed1aec0923d86fcb",
-        "7-db4b6d2798cc0bab"
-      ],
-      [
-        "5-b3abe71d3448eff3",
-        "5-a22685287245060a",
-        "5-97b106e76c33d46b"
-      ]
-    ]
-  },
-  {
-    "title": "Sergi açılışı",
-    "note": "Gömleğin önünü hafifçe içeri alarak bel çizgisini belirginleştir.",
-    "items": [
       "6-7cbddb9dc039fc99",
-      "4-d8bd5644b9627799"
+      "3-aa2af368174f3247"
     ],
     "options": [
       [
@@ -312,9 +185,83 @@
         "4-44d9ce8991c1c812"
       ],
       [
-        "4-d8bd5644b9627799",
-        "4-f7646cb82e453148",
-        "4-cdb6c3fcb3e55c0f"
+        "3-aa2af368174f3247",
+        "3-8479a929212fe753"
+      ]
+    ]
+  },
+  {
+    "title": "Kampüs yolu",
+    "note": "Yumuşak üstü pantolonun belirgin paça çizgisiyle dengele.",
+    "items": [
+      "3-1955651d2a10c38d",
+      "6-319f77fec7f6f4a9"
+    ],
+    "options": [
+      [
+        "3-1955651d2a10c38d",
+        "5-b52c730844141414"
+      ],
+      [
+        "6-319f77fec7f6f4a9",
+        "7-66b17505ee3b04d0"
+      ]
+    ]
+  },
+  {
+    "title": "Güne yavaş başla",
+    "note": "Benzer dokularla rahat bir takım kur. Ayakkabıda sade bir ton seç.",
+    "items": [
+      "3-5ba13e396f6d33b7",
+      "5-b3abe71d3448eff3"
+    ],
+    "options": [
+      [
+        "3-5ba13e396f6d33b7",
+        "3-860f13637e59a00b",
+        "7-a78920db3d0f954a",
+        "4-605bf3f5ebb41423",
+        "4-15243e220a6d318f",
+        "4-0a6a64bfb1885a75",
+        "4-0f3df48c0a24fa7a",
+        "4-81019033cee14be4",
+        "4-afb932bd1cc58441",
+        "4-70c86b1dd16e817c",
+        "4-758cc0a5db5eb180",
+        "4-a841b0b05a53c325",
+        "4-b2e5624e945c12d8",
+        "4-4b5e00686c2b9ba4",
+        "4-62b4dafbf12b135c",
+        "7-0330c54eb21f4b12",
+        "7-77db0b39f12994ed",
+        "7-d145ed8a86cdea03",
+        "7-1ccf5fbb6b0e3f25",
+        "7-3db5728ce72ac408",
+        "7-939cfa3d21c5cc89",
+        "3-ed1aec0923d86fcb"
+      ],
+      [
+        "5-b3abe71d3448eff3",
+        "5-a22685287245060a",
+        "5-97b106e76c33d46b"
+      ]
+    ]
+  },
+  {
+    "title": "Sergi açılışı",
+    "note": "Gömleğin önünü hafifçe içeri alarak bel çizgisini belirginleştir.",
+    "items": [
+      "6-034cd5ca65829c87",
+      "6-9d650719e90ab0e9"
+    ],
+    "options": [
+      [
+        "6-034cd5ca65829c87",
+        "6-b367c5c9ef6ffa5c"
+      ],
+      [
+        "6-9d650719e90ab0e9",
+        "6-205d37ee788e5cad"
       ]
     ]
   },
@@ -322,26 +269,38 @@
     "title": "Marina",
     "note": "Tişörtün kolunu tek kat kıvırarak sade kesime hareket kat.",
     "items": [
-      "5-833f3009f682130f",
-      "6-288ae4d3e4c3db15"
+      "3-68fb84c8b803680f",
+      "7-3ff9fac434de9715"
     ],
     "options": [
       [
-        "5-833f3009f682130f",
-        "5-55936c8f959c8bf7"
+        "3-68fb84c8b803680f",
+        "3-61390d32e195caec",
+        "5-7dad30e20a1a72b8",
+        "5-b67dab5456b2dff9",
+        "7-d208b8caa46213f0",
+        "7-e40bec5a4dc55762",
+        "7-9271b614f9e8b1c0",
+        "7-895ceffe6b615456",
+        "7-ae535ef75b442f6f",
+        "7-51d35654c56855d7",
+        "7-0dc137f90c6c30a7"
       ],
       [
-        "6-288ae4d3e4c3db15",
-        "5-12c84ba406e28a8d"
+        "7-3ff9fac434de9715",
+        "3-cdbafd2cb5c3ddbc",
+        "6-3f099c76e67fc3d2",
+        "6-9ee65842fff1d837",
+        "6-e27d5839869214d9"
       ]
     ]
   },
   {
     "title": "Kahve arası",
-    "note": "Örgü dokusunu düz bir paça çizgisi ve sade ayakkabılarla tamamla.",
+    "note": "Trikonun dokusunu öne çıkarmak için kemeri ve ayakkabıyı aynı tonda tut.",
     "items": [
       "6-14fb987cc2bf1a46",
-      "5-387d5f2053a84891"
+      "5-3051d9a6ade37fcf"
     ],
     "options": [
       [
@@ -349,8 +308,10 @@
         "6-b29794d709ac3f9a"
       ],
       [
-        "5-387d5f2053a84891",
-        "5-0f785a8ac640e8d5"
+        "5-3051d9a6ade37fcf",
+        "3-9bcf2051dfa899d1",
+        "3-1ac05a3423787d5b",
+        "3-48c3bcf7b1186188"
       ]
     ]
   },
@@ -359,7 +320,7 @@
     "note": "Ceketi açık bırakıp boyuna bir çizgi oluştur. İçine düz bir tişört seç.",
     "items": [
       "4-5b6a7e8e18319e8b",
-      "3-aa2af368174f3247"
+      "6-4ab49e0c0323c0f5"
     ],
     "options": [
       [
@@ -369,22 +330,29 @@
         "4-bbe7fee4df2879fc"
       ],
       [
-        "3-aa2af368174f3247",
-        "3-8479a929212fe753"
+        "6-4ab49e0c0323c0f5",
+        "6-cb05c5c59ee47eee",
+        "6-4947d0326749b4ee",
+        "6-37b32f63aac8afd1"
       ]
     ]
   },
   {
     "title": "Kaykay parkı",
-    "note": "Yumuşak alt parçayı kısa kollu bir üst ve spor ayakkabıyla tamamla.",
+    "note": "Yumuşak alt parçayı sade bir üst ve spor ayakkabıyla tamamla.",
     "items": [
-      "5-833f3009f682130f",
+      "5-348ac9ba7ae06745",
       "3-c89b255556f2977b"
     ],
     "options": [
       [
-        "5-833f3009f682130f",
-        "5-55936c8f959c8bf7"
+        "5-348ac9ba7ae06745",
+        "5-62d0e9b278e012f8",
+        "3-fd0530d502dbd89f",
+        "3-9200b54a794613ab",
+        "3-730ebe85c955797e",
+        "3-86794de522e58100",
+        "5-cb846a9b8c4410e1"
       ],
       [
         "3-c89b255556f2977b",
@@ -406,8 +374,90 @@
     "title": "Açık hava",
     "note": "Gömleği ince bir iç katman üzerine açık giyerek iki farklı uzunluk oluştur.",
     "items": [
+      "4-43b00aea85fd404a",
+      "4-d8bd5644b9627799"
+    ],
+    "options": [
+      [
+        "4-43b00aea85fd404a",
+        "4-eb1476f772c95b00",
+        "4-af66cca42c587f8b",
+        "4-1e5774bc887c94f3",
+        "4-a1f94f0b090f487d",
+        "4-e683782db47de29c",
+        "4-ce6ce3323635ee04",
+        "4-2a7ba9f0a0a375a3",
+        "6-2a9b658832725bc9"
+      ],
+      [
+        "4-d8bd5644b9627799",
+        "4-f7646cb82e453148",
+        "4-cdb6c3fcb3e55c0f"
+      ]
+    ]
+  },
+  {
+    "title": "Şehir turu",
+    "note": "Yumuşak üstü pantolonun belirgin paça çizgisiyle dengele.",
+    "items": [
+      "3-5b1c85f3fad6d1f5",
+      "6-288ae4d3e4c3db15"
+    ],
+    "options": [
+      [
+        "3-5b1c85f3fad6d1f5",
+        "3-0201a0a6c252195f"
+      ],
+      [
+        "6-288ae4d3e4c3db15",
+        "5-12c84ba406e28a8d"
+      ]
+    ]
+  },
+  {
+    "title": "Pazar kahvesi",
+    "note": "Benzer dokularla rahat bir takım kur. Ayakkabıda sade bir ton seç.",
+    "items": [
+      "6-fdf484707f0d9494",
+      "4-b54da310b2455528"
+    ],
+    "options": [
+      [
+        "6-fdf484707f0d9494",
+        "7-213468e39e7ee6d1",
+        "7-0c341e0f9fec5e2c",
+        "3-20b15c5ffc261dfd",
+        "3-db0e1cbac9ac9026",
+        "4-a8708075ebbe63b6",
+        "7-1d2d749526907125",
+        "7-c6554dbebc21d525",
+        "7-e9f53caf81cb5c1d",
+        "7-1ddbfe4efd8809cd",
+        "7-1f0697bf2452c999",
+        "7-b2ca092063c918b1",
+        "7-06b3459e1f70f6a0",
+        "7-426ba172e2e904aa",
+        "7-a227aaace99414c0",
+        "7-dd3231815f74a314",
+        "6-1abe0ad68a779875",
+        "7-6e50fff21844f434",
+        "7-686a0058a38f5e6d"
+      ],
+      [
+        "4-b54da310b2455528",
+        "4-4f40bbd478b2c13e",
+        "4-b4373f257c16b11c",
+        "4-e83164b8119957a4",
+        "4-1fe5b829e5817fd3"
+      ]
+    ]
+  },
+  {
+    "title": "Ortak çalışma",
+    "note": "Gömleğin önünü hafifçe içeri alarak bel çizgisini belirginleştir.",
+    "items": [
       "6-7cbddb9dc039fc99",
-      "6-9d650719e90ab0e9"
+      "5-387d5f2053a84891"
     ],
     "options": [
       [
@@ -420,75 +470,8 @@
         "4-44d9ce8991c1c812"
       ],
       [
-        "6-9d650719e90ab0e9",
-        "6-205d37ee788e5cad"
-      ]
-    ]
-  },
-  {
-    "title": "Şehir turu",
-    "note": "Yumuşak üstü pantolonun belirgin paça çizgisiyle dengele.",
-    "items": [
-      "7-e6cfc6cd56fefa5b",
-      "5-3051d9a6ade37fcf"
-    ],
-    "options": [
-      [
-        "7-e6cfc6cd56fefa5b",
-        "3-635d8a3ba3835a69"
-      ],
-      [
-        "5-3051d9a6ade37fcf",
-        "3-9bcf2051dfa899d1",
-        "3-1ac05a3423787d5b",
-        "3-48c3bcf7b1186188"
-      ]
-    ]
-  },
-  {
-    "title": "Pazar kahvesi",
-    "note": "Benzer dokularla rahat bir takım kur. Ayakkabıda sade bir ton seç.",
-    "items": [
-      "7-e6cfc6cd56fefa5b",
-      "3-c89b255556f2977b"
-    ],
-    "options": [
-      [
-        "7-e6cfc6cd56fefa5b",
-        "3-635d8a3ba3835a69"
-      ],
-      [
-        "3-c89b255556f2977b",
-        "8-7a450ea276a8e11b",
-        "3-81124280cf8334d6",
-        "3-5d72e9c4e4f929f5",
-        "3-d67e4689a29cf043",
-        "3-f1dea2e043521f5b",
-        "3-5823dd5bdc1c26fc",
-        "7-23ea89bae70ccc4d",
-        "7-4fcb33e798e410d7",
-        "7-8250443772a95a06",
-        "7-d29e289ba1820ed0",
-        "7-e9c6773e8223f0eb"
-      ]
-    ]
-  },
-  {
-    "title": "Ortak çalışma",
-    "note": "Gömleğin önünü hafifçe içeri alarak bel çizgisini belirginleştir.",
-    "items": [
-      "6-034cd5ca65829c87",
-      "4-d8bd5644b9627799"
-    ],
-    "options": [
-      [
-        "6-034cd5ca65829c87",
-        "6-b367c5c9ef6ffa5c"
-      ],
-      [
-        "4-d8bd5644b9627799",
-        "4-f7646cb82e453148",
-        "4-cdb6c3fcb3e55c0f"
+        "5-387d5f2053a84891",
+        "5-0f785a8ac640e8d5"
       ]
     ]
   },
@@ -496,63 +479,13 @@
     "title": "Kıyı şeridi",
     "note": "Tişörtün kolunu tek kat kıvırarak sade kesime hareket kat.",
     "items": [
-      "3-68fb84c8b803680f",
-      "6-288ae4d3e4c3db15"
-    ],
-    "options": [
-      [
-        "3-68fb84c8b803680f",
-        "3-61390d32e195caec",
-        "5-7dad30e20a1a72b8",
-        "5-b67dab5456b2dff9",
-        "7-d208b8caa46213f0",
-        "7-e40bec5a4dc55762",
-        "7-9271b614f9e8b1c0",
-        "7-895ceffe6b615456",
-        "7-ae535ef75b442f6f",
-        "7-51d35654c56855d7",
-        "7-0dc137f90c6c30a7"
-      ],
-      [
-        "6-288ae4d3e4c3db15",
-        "5-12c84ba406e28a8d"
-      ]
-    ]
-  },
-  {
-    "title": "Soğuk sabah",
-    "note": "Örgü dokusunu düz bir paça çizgisi ve sade ayakkabılarla tamamla.",
-    "items": [
-      "5-5cd967583907b328",
-      "5-387d5f2053a84891"
-    ],
-    "options": [
-      [
-        "5-5cd967583907b328",
-        "3-b33fd01727b2e07c",
-        "3-be7c4fd0c5a21624",
-        "5-0ddbe0f01028cfed",
-        "5-9fbebfad023effa2",
-        "3-5adfc3b84e4ecde3",
-        "3-a790de870320d1b6"
-      ],
-      [
-        "5-387d5f2053a84891",
-        "5-0f785a8ac640e8d5"
-      ]
-    ]
-  },
-  {
-    "title": "Akşamüstü",
-    "note": "Ceketi açık bırakıp boyuna bir çizgi oluştur. İçine düz bir tişört seç.",
-    "items": [
-      "6-50ea955f35662065",
+      "5-833f3009f682130f",
       "3-aa2af368174f3247"
     ],
     "options": [
       [
-        "6-50ea955f35662065",
-        "5-6b71b432e7a65157"
+        "5-833f3009f682130f",
+        "5-55936c8f959c8bf7"
       ],
       [
         "3-aa2af368174f3247",
@@ -561,11 +494,47 @@
     ]
   },
   {
+    "title": "Soğuk sabah",
+    "note": "Trikonun dokusunu öne çıkarmak için kemeri ve ayakkabıyı aynı tonda tut.",
+    "items": [
+      "3-5adfc3b84e4ecde3",
+      "6-319f77fec7f6f4a9"
+    ],
+    "options": [
+      [
+        "3-5adfc3b84e4ecde3",
+        "3-a790de870320d1b6"
+      ],
+      [
+        "6-319f77fec7f6f4a9",
+        "7-66b17505ee3b04d0"
+      ]
+    ]
+  },
+  {
+    "title": "Akşamüstü",
+    "note": "Ceketi açık bırakıp boyuna bir çizgi oluştur. İçine düz bir tişört seç.",
+    "items": [
+      "6-50ea955f35662065",
+      "6-9d650719e90ab0e9"
+    ],
+    "options": [
+      [
+        "6-50ea955f35662065",
+        "5-6b71b432e7a65157"
+      ],
+      [
+        "6-9d650719e90ab0e9",
+        "6-205d37ee788e5cad"
+      ]
+    ]
+  },
+  {
     "title": "Spor sonrası",
-    "note": "Yumuşak alt parçayı kısa kollu bir üst ve spor ayakkabıyla tamamla.",
+    "note": "Yumuşak alt parçayı sade bir üst ve spor ayakkabıyla tamamla.",
     "items": [
       "3-68fb84c8b803680f",
-      "4-b54da310b2455528"
+      "3-ffd2674eb57c9d19"
     ],
     "options": [
       [
@@ -582,11 +551,10 @@
         "7-0dc137f90c6c30a7"
       ],
       [
-        "4-b54da310b2455528",
-        "4-4f40bbd478b2c13e",
-        "4-b4373f257c16b11c",
-        "4-e83164b8119957a4",
-        "4-1fe5b829e5817fd3"
+        "3-ffd2674eb57c9d19",
+        "3-e8d5ca1345500cc0",
+        "3-1af693599e3a9f56",
+        "3-6d307a38c466a8e9"
       ]
     ]
   },
@@ -595,7 +563,7 @@
     "note": "Gömleği ince bir iç katman üzerine açık giyerek iki farklı uzunluk oluştur.",
     "items": [
       "6-034cd5ca65829c87",
-      "6-9d650719e90ab0e9"
+      "7-3ff9fac434de9715"
     ],
     "options": [
       [
@@ -603,8 +571,11 @@
         "6-b367c5c9ef6ffa5c"
       ],
       [
-        "6-9d650719e90ab0e9",
-        "6-205d37ee788e5cad"
+        "7-3ff9fac434de9715",
+        "3-cdbafd2cb5c3ddbc",
+        "6-3f099c76e67fc3d2",
+        "6-9ee65842fff1d837",
+        "6-e27d5839869214d9"
       ]
     ]
   }

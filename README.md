@@ -1,6 +1,6 @@
 # MONO
 
-Türkiye için Türkçe Flutter moda kataloğu. Dokuz mağaza, kategoriye göre filtrelenebilen bir katalog ve üç hazır kombin içerir. Ürün silüetleri cihazda çizilir. Veritabanı veya ücretli servis gerekmez.
+Türkiye için Türkçe Flutter moda kataloğu. Dokuz mağaza, kategoriye göre filtrelenebilen bir katalog ve 24 hazır kombin içerir. Ürün silüetleri cihazda çizilir. Veritabanı veya ücretli servis gerekmez.
 
 ## APK indir
 
@@ -34,7 +34,7 @@ flutter build apk --release
 - Uygulama önce paketli veriyi açar. Ürün listesini [GitHub üzerinden](https://raw.githubusercontent.com/Alperyl/mono-fashion-app/main/data/products.json) yeniler. İndirme veya doğrulama başarısız olursa paketli veriyi korur. GitHub Pages gerekmez.
 - Doğrulanmış fotoğraflı ürünlerde **Mağazada Gör** bağlantısı harici tarayıcıda açılır. Örnek etiketli kartlar temsili ürünlerdir ve mağaza ana sayfasını açar. İnternet yoksa görsel yerine ürün çizimi gösterilir. Beden önerileri yaklaşık değerlerdir.
 - **Kategoriler** içinde ürün tipini veya Tüm Ürünler seçeneğini aç. Aynı gruptaki seçimlerden birinin, farklı gruplardaki seçimlerin hepsinin eşleşmesi gerekir. Sıralama TL fiyatını kullanır. Dolar fiyatlarında yaklaşık TL karşılığı Frankfurter kuruyla hesaplanır.
-- Ara sekmesinde “baggy”, “geniş paça” veya “half zip” dene. Ürüne dokunarak muadilleri gör ve stüdyoya ekle. Hazır kombinlerde çift ok aynı kategori, renk ve kesimde stokta bulunan başka markaya geçer.
+- Ara sekmesinde “baggy”, “geniş paça” veya “half zip” dene. Ürüne dokunarak muadilleri gör ve stüdyoya ekle. Hazır kombinlerde fotoğrafa dokunarak aynı tür, kalıp, yaka ve detay grubunun stoktaki alternatiflerini aç. Kapaklar Türkçe ürün adına göre sıralanır. Belirtilmemiş özellikler yalnızca diğer belirtilmemiş değerlerle eşleşir.
 - Favoriler, kombinler ve beden profili cihazda kalır. Ürün kimliklerini güncellemelerde koru. Fiyat ve stok karşılaştırması başarılı çevrimiçi yenilemede yapılır. Arka plan bildirimleri henüz yoktur.
 
 ## Günlük mağaza kataloğu
@@ -48,7 +48,14 @@ python -m pip install -r scraper/requirements.txt
 python -m unittest discover -s scraper
 python scraper/sources.py
 python scraper/stores.py
+python scraper/styling.py
 python scraper/catalog.py --bundle
 ```
 
-Bot Flaw Wear ve Manch Collection için en fazla 12, Atestudios, Giesto ve Fakemood için en fazla 8, Aksesuarix için en fazla 4 ürün seçer. Erişim kesilirse son kaydedilen ürünler korunur. Listeden çıkan ürünler satılmış olmayabilir. Bedenler stoktaki seçenekleri gösterir. Ürün tükenmişse tüm tanımlı bedenleri listeler. Fiyat seçilen varyantların en düşük fiyatıdır. Satın almadan önce mağazadaki güncel bilgileri kontrol et.
+Bot Flaw Wear için en fazla 45, Manch Collection, Atestudios, Giesto ve Fakemood için mağaza başına 65, Aksesuarix için 4 ürün seçer. Stok ve fiyatı satın almadan önce kontrol et.
+
+## Keşfet ve kombin kaynakları
+
+Keşfet yalnızca mağazanın ana sayfasında veya yeni koleksiyon sayfasında bulunan stoktaki gerçek ürünleri gösterir. Kaynak her kaydın `featured_source` alanındadır. Örnek taramada Flaw Wear New Drop, Manch Yeni Gelenler, Atestudios Çok Satanlar, Giesto ve Fakemood vitrinleri doğrulandı. Aksesuarix kategori listesinden gelen ürünler kendiliğinden vitrine girmez.
+
+Kombinler MONO önerileridir. Manch'in Complete the Look bölümü ve sweatshirt-pantolon takımları gibi mağaza örneklerinden ilham alır. Satıcıların hazır paketleri olarak sunulmaz. `styling.py` stoktaki ürünleri başlıkta belirtilen detaylarla eşleştirir ve her kapak için en az bir seçenek gerektirir. Günlük iş akışı ürünlerle kombinleri aynı commit içinde yayımlar.
