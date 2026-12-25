@@ -259,14 +259,14 @@ class _HomeState extends State<Home> {
       letterSpacing: -.7,
     ),
   );
-  Widget block(Widget child) => Container(
-    margin: const EdgeInsets.only(bottom: 14),
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
+  Widget block(Widget child) => Padding(
+    padding: const EdgeInsets.only(bottom: 14),
+    child: Material(
       borderRadius: round,
+      clipBehavior: Clip.antiAlias,
       color: dark ? Colors.white10 : Colors.white,
+      child: Padding(padding: const EdgeInsets.all(16), child: child),
     ),
-    child: child,
   );
   Widget flow(Iterable<Widget> children) =>
       Wrap(spacing: 7, runSpacing: 5, children: children.toList());
