@@ -1,17 +1,20 @@
-from concurrent.futures import ThreadPoolExecutor
-import re
+import gzip,re
 from bs4 import BeautifulSoup
 from stores import fetch
+from concurrent.futures import ThreadPoolExecutor
 
-def inspect(url):
+def check(url):
     try:
         r=fetch('https://'+url)
-        print('::notice::',url,len(r.content),re.findall(r'(?i)sitemap:.*',r.text)[:10], ' '.join(r.text.split())[:280])
-        if 'aksesuarix' in url and 'xml' not in url:
+        if 'xml' in url:
+            body=(gzip.decompress(r.content) if r.content[:2]==b'\x1f\x8b' else r.content).decode()
+            links=re.findall('<loc>(.*?)</loc>',body)
+            print('::notice::',url,len(body),links[:2],[l for l in links if 'tr' in l.lower().split('/')[-1]][:4])
+        else:
             s=BeautifulSoup(r.content,'html.parser')
-            print('::notice::',sorted([a['href'] for a in s.select('a[href]') if 'aksesuarix.com/' in a['href']],key=len)[-5:], [a.get('src','') for a in s.select('img')][-6:])
-    except Exception as e:
-        print('::warning::',url,str(e)[:120])
-if __name__=='__main__':
-    with ThreadPoolExecutor(4) as pool:
-        list(pool.map(inspect,['www.aksesuarix.com/sitemap.xml','www.aksesuarix.com/erkek','www.aksesuarix.com/robots.txt','www.zara.com/robots.txt','www.bershka.com/robots.txt','www.pullandbear.com/robots.txt','www.fakemood.com/products.json?limit=3','giesto.com/products.json?limit=3']))
+            print('::notice::',url,r.url,' '.join(r.text.split())[:140], [t.get('content') for t in s.select('meta[property^="og:"]')][:6])
+            print('::notice::',url,[a.get_text(strip=True)[:500] for a in s.select('script[type="application/ld+json"]')][-2:], [str(e)[:100] for e in s.select('[class*=beden], [class*=size], [class*=varyant]')][:6])
+    except Exception as exc:
+        print('::warning::',str(exc)[:150])
+with ThreadPoolExecutor(5) as pool:
+    list(pool.map(check,['atestudiostr.com/products.json?limit=2','atestudiostr.com/','www.aksesuarix.com/u/89748/black-grey-chaos-contrast-sweatpant-siyah-erkek-esofmanalti','www.zara.com/sitemaps/sitemap-index.xml.gz','www.bershka.com/sitemap/sitemap_indice.xml.gz','www.pullandbear.com/2/info/sitemaps/sitemap-index-products-pb.xml']))
