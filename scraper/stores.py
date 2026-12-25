@@ -46,6 +46,17 @@ def cut(title):
     return ''
 
 
+def ordered_sizes(values):
+    order = 'XXS XS S M L XL XXL XXXL 4XL 5XL'.split()
+    def rank(size):
+        if size in order:
+            return (0, order.index(size))
+        if size.isdecimal():
+            return (1, int(size))
+        return (2, size)
+    return sorted({str(s).strip().upper() for s in values}, key=rank)
+
+
 def product(brand, title, url, image, variants):
     if not classify(title) or urlsplit(url).hostname != STORES[brand]:
         return None
@@ -67,7 +78,7 @@ def product(brand, title, url, image, variants):
                 title=title, brand=brand, category=classify(title), cut_type=cut(title),
                 color=color, fabric='Belirtilmemiş', gsm=None, image_url=image,
                 product_url=url, price=min(v[1] for v in selected),
-                sizes=list(dict.fromkeys(v[0] for v in selected)), in_stock=bool(available),
+                sizes=ordered_sizes(v[0] for v in selected), in_stock=bool(available),
                 added_at=date.today().isoformat())
 
 

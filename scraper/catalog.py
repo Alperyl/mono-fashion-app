@@ -6,6 +6,8 @@ from shutil import copyfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+
+
 def validate(brands, products, outfits):
     def require(condition, message):
         if not condition:
@@ -23,6 +25,10 @@ def validate(brands, products, outfits):
             {p["category"] for p in products if names[p["brand"]] == "Aksesuarix"},
             "Aksesuarix kategorileri eksik")
     for p in products:
+        if p["brand"] in (3, 4):
+            domain = {3: "www.flawwears.com", 4: "manchcollection.com"}[p["brand"]]
+            require(p["product_url"].startswith(f"https://{domain}/") and
+                    p["image_url"].startswith("https://"), p["id"])
         require(p["sizes"] and p["price"] > 0 and (p["gsm"] is None or p["gsm"] > 0) and
                 isinstance(p["in_stock"], bool), p["id"])
     require(outfits, "Kombin bulunamadı")

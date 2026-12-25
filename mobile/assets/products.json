@@ -12,9 +12,9 @@
     "product_url": "https://www.flawwears.com/cift-pileli-kumas-pantolon-27898",
     "price": 1049.0,
     "sizes": [
-      "L",
-      "M",
       "S",
+      "M",
+      "L",
       "XL"
     ],
     "in_stock": true,
@@ -33,11 +33,11 @@
     "product_url": "https://www.flawwears.com/basic-oversize-siyah-sweatshirt",
     "price": 699.0,
     "sizes": [
-      "L",
-      "M",
+      "XS",
       "S",
-      "XL",
-      "XS"
+      "M",
+      "L",
+      "XL"
     ],
     "in_stock": true,
     "added_at": "2026-12-25"
@@ -55,9 +55,9 @@
     "product_url": "https://www.flawwears.com/cift-pileli-kumas-pantolon-29060",
     "price": 1049.0,
     "sizes": [
-      "L",
+      "S",
       "M",
-      "S"
+      "L"
     ],
     "in_stock": true,
     "added_at": "2026-12-25"
@@ -75,11 +75,11 @@
     "product_url": "https://www.flawwears.com/basic-oversize-siyah-hoodie2",
     "price": 899.0,
     "sizes": [
-      "L",
-      "M",
+      "XS",
       "S",
-      "XL",
-      "XS"
+      "M",
+      "L",
+      "XL"
     ],
     "in_stock": true,
     "added_at": "2026-12-25"
@@ -97,8 +97,8 @@
     "product_url": "https://www.flawwears.com/cift-pileli-kumas-pantolon-27709",
     "price": 1049.0,
     "sizes": [
-      "M",
       "S",
+      "M",
       "XL"
     ],
     "in_stock": true,
@@ -136,9 +136,9 @@
     "price": 799.0,
     "sizes": [
       "S",
-      "XL",
+      "M",
       "L",
-      "M"
+      "XL"
     ],
     "in_stock": true,
     "added_at": "2026-12-25"
@@ -156,9 +156,9 @@
     "product_url": "https://www.flawwears.com/basic-oversize-hoodie-30214",
     "price": 899.0,
     "sizes": [
-      "M",
-      "S",
       "XS",
+      "S",
+      "M",
       "XXL"
     ],
     "in_stock": true,
@@ -177,9 +177,9 @@
     "product_url": "https://www.flawwears.com/cift-pileli-kumas-pantolon-27795",
     "price": 1049.0,
     "sizes": [
-      "L",
-      "M",
       "S",
+      "M",
+      "L",
       "XL"
     ],
     "in_stock": true,
@@ -199,8 +199,8 @@
     "price": 699.0,
     "sizes": [
       "XS",
-      "L",
-      "M"
+      "M",
+      "L"
     ],
     "in_stock": true,
     "added_at": "2026-12-25"
@@ -236,9 +236,9 @@
     "product_url": "https://www.flawwears.com/cizgili-pijama-pantolon",
     "price": 849.0,
     "sizes": [
-      "L",
-      "M",
       "S",
+      "M",
+      "L",
       "XL"
     ],
     "in_stock": true,
@@ -257,7 +257,7 @@
     "product_url": "https://manchcollection.com/products/mp4376-w11-kargo-cepli-kamuflaj-pantolon-5151",
     "price": 1099.9,
     "sizes": [
-      "m",
+      "M",
       "L"
     ],
     "in_stock": true,
@@ -323,10 +323,10 @@
     "product_url": "https://manchcollection.com/products/mt4309-oversize-basic-t-shirt-beyaz",
     "price": 599.9,
     "sizes": [
-      "s",
-      "m",
-      "l",
-      "xl"
+      "S",
+      "M",
+      "L",
+      "XL"
     ],
     "in_stock": true,
     "added_at": "2026-12-25"
@@ -344,8 +344,8 @@
     "product_url": "https://manchcollection.com/products/mp4287-w11-kore-kesim-fitilli-pantolon-siyah-5122",
     "price": 849.9,
     "sizes": [
-      "s",
-      "m",
+      "S",
+      "M",
       "L"
     ],
     "in_stock": true,
@@ -364,10 +364,10 @@
     "product_url": "https://manchcollection.com/products/ms4325-baklava-desenli-regular-kalip-kazak-bordo-2855",
     "price": 1019.9,
     "sizes": [
-      "s",
-      "m",
+      "S",
+      "M",
       "L",
-      "xl"
+      "XL"
     ],
     "in_stock": true,
     "added_at": "2026-12-25"
@@ -408,9 +408,9 @@
     "product_url": "https://manchcollection.com/products/mp4346-w11-yikamali-desenli-ayarlanabilir-paca-pantolon-5143",
     "price": 999.9,
     "sizes": [
-      "s",
+      "S",
       "L",
-      "xl"
+      "XL"
     ],
     "in_stock": true,
     "added_at": "2026-12-25"
@@ -428,10 +428,10 @@
     "product_url": "https://manchcollection.com/products/mp4359-w11-kamuflaj-baggy-kalip-pantolon-haki-5149",
     "price": 999.9,
     "sizes": [
-      "s",
-      "m",
+      "S",
+      "M",
       "L",
-      "xl"
+      "XL"
     ],
     "in_stock": true,
     "added_at": "2026-12-25"
@@ -470,10 +470,10 @@
     "product_url": "https://manchcollection.com/products/ms4325-baklava-desenli-regular-kalip-kazak-laci-2855",
     "price": 1019.9,
     "sizes": [
-      "s",
-      "m",
+      "S",
+      "M",
       "L",
-      "xl"
+      "XL"
     ],
     "in_stock": true,
     "added_at": "2026-12-25"
@@ -491,7 +491,7 @@
     "product_url": "https://manchcollection.com/products/ms4343-25-12-acik-yaka-pis-dikisli-sweatshirt-siyah",
     "price": 599.9,
     "sizes": [
-      "s"
+      "S"
     ],
     "in_stock": true,
     "added_at": "2026-12-25"

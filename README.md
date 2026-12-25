@@ -1,6 +1,6 @@
 # MONO
 
-Türkiye için Türkçe Flutter moda kataloğu. Dokuz mağaza, dokuz kesim, 90 örnek ürün ve üç hazır kombin içerir. Ürün silüetleri cihazda çizilir. Veritabanı veya ücretli servis gerekmez.
+Türkiye için Türkçe Flutter moda kataloğu. Dokuz mağaza, dokuz kesim, iki mağazadan canlı seçki, yedi mağazadan örnek ürünler ve üç hazır kombin içerir. Ürün silüetleri cihazda çizilir. Veritabanı veya ücretli servis gerekmez.
 
 ## APK indir
 
@@ -31,8 +31,22 @@ flutter build apk --release
 ## Katalog ve kullanım
 
 - `data/` ana kaynaktır. Düzenledikten sonra kökte `python3 scraper/catalog.py --bundle` ile doğrula ve `mobile/assets/` yedeğini yenile. Actions bunu her derlemede yapar.
-- Çevrimiçi güncellemeler için GitHub **Settings → Pages → Deploy from a branch** altında `main` ve `/(root)` seç. Bu seçenek depo kökünü yayımlar. Yalnızca herkese açık olabilecek dosyalar kullan. Uygulama önce paketli veriyi gösterir, ardından `https://alperyl.github.io/mono-fashion-app/data/` altındaki üç JSON dosyasını birlikte yükler. Erişim veya veri hatasında yerel katalog kalır.
-- Fiyatlar, stoklar, ürünler ve beden katsayıları temsili. Mağaza adreslerini canlı kullanımdan önce doğrula. Ürünlerin `url` alanına gerçek HTTPS bağlantısını ekle. Alan boşken mağaza ana sayfası açılır. Sepet yoktur.
+- Uygulama önce paketli veriyi açar. Ürün listesini [GitHub üzerinden](https://raw.githubusercontent.com/Alperyl/mono-fashion-app/main/data/products.json) yeniler. İndirme veya doğrulama başarısız olursa paketli veriyi korur. GitHub Pages gerekmez.
+- Flaw Wear ve Manch Collection için doğrulanmış fotoğraflı ürünlerde **Mağazada Gör** bağlantısı harici tarayıcıda açılır. Diğer markalar örnektir. İnternet yoksa görsel yerine ürün çizimi gösterilir. Beden önerileri yaklaşık değerlerdir.
 - Ara sekmesinde “baggy”, “geniş paça” veya “half zip” dene. Ürüne dokunarak muadilleri gör ve stüdyoya ekle. Hazır kombinlerde çift ok aynı kategori, renk ve kesimde stokta bulunan başka markaya geçer.
 - Favoriler, kombinler ve beden profili cihazda kalır. Ürün kimliklerini güncellemelerde koru. Fiyat ve stok karşılaştırması başarılı çevrimiçi yenilemede yapılır. Arka plan bildirimleri henüz yoktur.
-- `scraper/catalog.py` içindeki Flaw Wear ve Manch Collection bağlantı noktaları ileride izinli veri kaynaklarıyla doldurulacak. Şimdilik canlı veri çekmez.
+
+## Günlük mağaza kataloğu
+
+Actions her gün Türkiye saatiyle 07.17’de veya **Run workflow** ile çalışır. Botun main dalına yazma yetkisi gerekir. Bot ürün listesini ve paket yedeğini beraber kaydeder. Bu işlem yeni APK gerektirmez.
+
+Python 3.12 ile depo kökünde çalıştırabilirsin.
+
+```sh
+python -m pip install -r scraper/requirements.txt
+python -m unittest discover -s scraper
+python scraper/stores.py
+python scraper/catalog.py --bundle
+```
+
+Bot mağaza başına en fazla 12 ürün seçer. Üçten az doğrulanmış kayıt bulursa o mağazanın önceki listesini korur. Listeden çıkan ürünler satılmış olmayabilir. Bedenler stoktaki seçenekleri gösterir. Ürün tükenmişse tüm tanımlı bedenleri listeler. Fiyat seçilen varyantların en düşük fiyatıdır. Satın almadan önce mağazadaki güncel bilgileri kontrol et.
