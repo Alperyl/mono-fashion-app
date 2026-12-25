@@ -44,12 +44,57 @@ def refresh():
     path.write_text(json.dumps(old,ensure_ascii=False,indent=2)+'\n')
 
 
+def accessories():
+    import re
+    import time
+    from stores import product
+    root='https://www.aksesuarix.com'
+    listing=BeautifulSoup(fetch(root+'/erkek').content,'html.parser')
+    urls=list(dict.fromkeys(a['href'].split('?')[0] for a in listing.select('a[href]')
+             if a['href'].startswith(root+'/u/') and re.search('esofman|pantolon|sweatshirt|tisort|ceket|gomlek',a['href'])))
+    print('::notice::',len(urls),'Aksesuarix links')
+    items=[]
+    for url in urls[:4]:
+        time.sleep(30)
+        try:
+            soup=BeautifulSoup(fetch(url).content,'html.parser')
+            for script in soup.select('script[type="application/ld+json"]'):
+                row=json.loads(script.get_text())
+                if row.get('@type')!='Product':
+                    continue
+                offer=row['offers']
+                currency=offer['priceCurrency']
+                price=float(offer['price'])
+                if currency=='USD':
+                    rate=fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=TRY').json()
+                    price=round(price*rate['rates']['TRY'],2)
+                elif currency!='TRY':
+                    continue
+                sizes=[o.get_text(strip=True).upper() for o in soup.select('option:not([disabled])')
+                       if re.fullmatch(r'X{0,3}[SL]|M|[23][0-9]|4[0-8]',o.get_text(strip=True).upper())]
+                p=product(8,row['name'],url,row['image'],[(s,price,offer['availability'].endswith('InStock')) for s in sizes])
+                if p:
+                    if currency=='USD':
+                        p.update(price_usd=float(offer['price']),rate_date=rate['date'])
+                    items.append(p)
+                print('::notice::',currency,len(sizes),bool(p))
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            print('::warning::',str(exc)[:150])
+    if items:
+        path=DATA/'products.json'
+        old=json.loads(path.read_text())
+        dates={p['id']:p['added_at'] for p in old}
+        for p in items:
+            p['added_at']=dates.get(p['id'],p['added_at'])
+        rows=items+[p for p in old if p['brand']!=8 or not p.get('product_url')]
+        path.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+
+
 if __name__=='__main__':
-    refresh()
-    url='https://www.aksesuarix.com/u/89748/black-grey-chaos-contrast-sweatpant-siyah-erkek-esofmanalti'
-    s=BeautifulSoup(fetch(url).content,'html.parser')
-    for t in s.select('script[type="application/ld+json"]'):
-        d=json.loads(t.get_text())
-        if 'offers' in d:
-            print('::notice::',str(d['offers'])[:500])
-    print('::notice::',[str(t)[:135] for t in s.find_all(string=lambda x:x and x.strip() in ['S','M','L','XL','TRY','TL']) for t in [t.parent]][:10])
+    import sys
+    if '--accessories-only' not in sys.argv:
+        refresh()
+    try:
+        accessories()
+    except (ValueError, KeyError, OSError) as exc:
+        print('::warning::',str(exc)[:150])

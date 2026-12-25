@@ -2,8 +2,8 @@
 import re
 
 TYPES = {
-    'Eşofman': 'esofman|jogger',
-    'Sweatshirt': 'sweat|hoodie|kapusonlu ust',
+    'Eşofman': 'esofman|jogger|sweatpant',
+    'Sweatshirt': 'sweat(?!pant)|hoodie|kapusonlu ust',
     'Tişört': 'tisort|t-shirt|t shirt|tshirt|tee |polo yaka',
     'Ceket / Mont': 'ceket|mont|kaban|parka|jacket|trenckot',
     'Pantolon': 'pantolon|kot$|jean|denim|trouser|pants',

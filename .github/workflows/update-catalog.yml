@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r scraper/requirements.txt
       - run: python -m unittest discover -s scraper
-      - run: python scraper/sources.py
+      - run: python scraper/sources.py ${{ github.event_name == 'push' && '--accessories-only' || '' }}
       - if: github.event_name != 'push'
         run: python scraper/stores.py
       - run: python scraper/catalog.py --bundle
