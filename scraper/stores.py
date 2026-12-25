@@ -149,7 +149,7 @@ def ticimax(url):
 def collect(source, adapter):
     rows = {}
     for i, candidate in enumerate(source()):
-        if i >= 40:
+        if i >= 70:
             break
         try:
             p = adapter(candidate)
@@ -158,7 +158,7 @@ def collect(source, adapter):
         except (requests.RequestException, ValueError, KeyError, IndexError, TypeError, OSError) as exc:
             if i < 4:
                 print('::warning::', source.__name__, type(exc).__name__, str(exc)[:120])
-        if len(rows) >= 12:
+        if len(rows) >= 45:
             break
     return list(rows.values())
 
@@ -168,9 +168,13 @@ def main():
     old = json.loads(path.read_text())
     dates = {p['id']: p['added_at'] for p in old}
     rows = []
-    for brand, source, adapter in [(3, flaw, ticimax), (4, manch, shopify)]:
+    for brand, source, adapter in [(3, flaw, ticimax)]:
+        from featured import inspect, key
         try:
-            items = collect(source, adapter)
+            featured = inspect(brand)
+            items = collect(lambda: list(featured_url for featured_url in ['https://www.flawwears.com/'+k for k in featured] if featured_url)+list(source()), adapter)
+            for p in items:
+                p['featured_source']=featured.get(key(p['product_url']))
         except (requests.RequestException, ValueError, KeyError) as exc:
             print('::warning::', str(exc)[:140])
             items = []
@@ -182,7 +186,7 @@ def main():
         for p in items:
             p['added_at'] = dates.get(p['id'], p['added_at'])
         rows.extend(items)
-    rows.extend(p for p in old if p['brand'] not in (3,4))
+    rows.extend(p for p in old if p['brand'] != 3)
     validate(json.loads((DATA/'brands.json').read_text()), rows,
              json.loads((DATA/'outfits.json').read_text()))
     if not any(p.get('product_url') for p in rows):

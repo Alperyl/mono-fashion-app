@@ -3,25 +3,29 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from bs4 import BeautifulSoup
 from stores import DATA, STORES, shopify, fetch, validate
+from featured import inspect, key
 from normalize import match, TYPES
 
 
 def selection(brand):
     items = []
     try:
-        products = fetch('https://'+STORES[brand]+'/products.json?limit=150').json()['products']
-        products.sort(key=lambda p: 'gömlek' not in p['title'].lower())
-        for row in products[:35]:
+        featured = inspect(brand)
+        products = fetch('https://'+STORES[brand]+'/products.json?limit=250').json()['products']
+        products.sort(key=lambda p: p['handle'] not in featured)
+        print('::notice::',brand,'sets', [p['title'] for p in products if 'takım' in p['title'].lower()][:5])
+        for row in products[:110]:
             if not row.get('images') or match(TYPES,row['title'],row.get('product_type'))=='Diğer':
                 continue
             try:
                 p = shopify(row,brand)
                 if p and p['category']!='Diğer':
+                    p['featured_source']=featured.get(key(p['product_url']))
                     items.append(p)
             except (ValueError, KeyError, TypeError, IndexError, OSError) as e:
                 if not items:
                     print('::warning::',brand,str(e)[:100])
-            if len(items)>=8:
+            if len(items)>=65:
                 break
     except (ValueError, KeyError, OSError) as e:
         print('::warning::',brand,str(e)[:100])
@@ -33,8 +37,8 @@ def refresh():
     path=DATA/'products.json'
     old=json.loads(path.read_text())
     dates={p['id']:p['added_at'] for p in old}
-    with ThreadPoolExecutor(3) as pool:
-        for brand,items in zip([5,6,7],pool.map(selection,[5,6,7])):
+    with ThreadPoolExecutor(4) as pool:
+        for brand,items in zip([4,5,6,7],pool.map(selection,[4,5,6,7])):
             if len(items)<3:
                 continue
             for p in items:
@@ -92,6 +96,14 @@ def accessories():
 
 if __name__=='__main__':
     refresh()
+    import sys
+    if '--quick' in sys.argv:
+        return_code = 0
+        try:
+            inspect(8)
+        except OSError:
+            pass
+        sys.exit(return_code)
     try:
         accessories()
     except (ValueError, KeyError, OSError) as exc:
