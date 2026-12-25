@@ -11,9 +11,10 @@ import requests
 from bs4 import BeautifulSoup
 from PIL import Image
 
+from normalize import normalize, match, TYPES
 from catalog import DATA, validate
 
-STORES = {3: 'www.flawwears.com', 4: 'manchcollection.com'}
+STORES = {3: 'www.flawwears.com', 4: 'manchcollection.com', 5:'atestudiostr.com', 6:'giesto.com',7:'www.fakemood.com',8:'www.aksesuarix.com'}
 session = requests.Session()
 session.headers.update({'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36', 'Accept-Language': 'tr-TR,tr;q=0.9'})
 
@@ -58,7 +59,7 @@ def ordered_sizes(values):
 
 
 def product(brand, title, url, image, variants):
-    if not classify(title) or urlsplit(url).hostname != STORES[brand]:
+    if urlsplit(url).hostname.removeprefix('www.') != STORES[brand].removeprefix('www.'):
         return None
     if not url.startswith('https://') or not image.startswith('https://'):
         return None
@@ -74,12 +75,12 @@ def product(brand, title, url, image, variants):
         photo.verify()
     colors = 'Lacivert Siyah Ekru Antrasit Haki Mavi Beyaz Krem Kahverengi Bej Bordo Gri Yeşil Taş'.split()
     color = next((c for c in colors if c.lower() in title.lower()), 'Belirtilmemiş')
-    return dict(id=f"{brand}-"+hashlib.sha256(url.encode()).hexdigest()[:16],
+    return normalize(dict(id=f"{brand}-"+hashlib.sha256(url.encode()).hexdigest()[:16],
                 title=title, brand=brand, category=classify(title), cut_type=cut(title),
                 color=color, fabric='Belirtilmemiş', gsm=None, image_url=image,
                 product_url=url, price=min(v[1] for v in selected),
                 sizes=ordered_sizes(v[0] for v in selected), in_stock=bool(available),
-                added_at=date.today().isoformat())
+                added_at=date.today().isoformat()))
 
 
 def manch():
@@ -92,15 +93,19 @@ def manch():
             yield row
 
 
-def shopify(row):
-    url = 'https://manchcollection.com/products/'+row['handle']
+def shopify(row, brand=4):
+    url = 'https://'+STORES[brand]+'/products/'+row['handle']
     response = fetch(url)
-    if urlsplit(response.url).path != urlsplit(url).path:
+    from urllib.parse import unquote
+    if unquote(urlsplit(response.url).path) != urlsplit(url).path:
         return None
     index = next((o['position'] for o in row['options']
                   if o['name'].lower() in ('beden', 'size')), 1)
     variants = [(v[f'option{index}'], v['price'], v['available']) for v in row['variants']]
-    return product(4, row['title'], url, row['images'][0]['src'], variants)
+    p = product(brand, row['title'], response.url, row['images'][0]['src'], variants)
+    if p:
+        color = next((o['values'][0] for o in row['options'] if o['name'].lower() in ('renk','color')), '')
+        return normalize(p,row.get('product_type',''),row.get('tags',[]),color)
 
 
 def flaw():
@@ -138,7 +143,9 @@ def ticimax(url):
                 variants.append((v.get('size'), offer['price'], stock == 'InStock'))
         if not variants:
             print('::warning::Variant fields', list(group['hasVariant'][0]), list(offer), stock)
-        return product(3, group['name'], group['url'], group['image'][0], variants)
+        p = product(3, group['name'], group['url'], group['image'][0], variants)
+        if p:
+            return normalize(p,group.get('category',''),variant=group.get('color',''))
 
 
 def collect(source, adapter):
@@ -177,7 +184,7 @@ def main():
         for p in items:
             p['added_at'] = dates.get(p['id'], p['added_at'])
         rows.extend(items)
-    rows.extend(p for p in old if p['brand'] not in STORES)
+    rows.extend(p for p in old if p['brand'] not in (3,4))
     validate(json.loads((DATA/'brands.json').read_text()), rows,
              json.loads((DATA/'outfits.json').read_text()))
     if not any(p.get('product_url') for p in rows):

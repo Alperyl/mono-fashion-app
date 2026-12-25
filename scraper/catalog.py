@@ -1,6 +1,7 @@
 """Validate and bundle the MONO feed."""
 import argparse
 import json
+from normalize import COLORS, TYPES
 from pathlib import Path
 from shutil import copyfile
 
@@ -22,9 +23,11 @@ def validate(brands, products, outfits):
             "Cropped Boxy", "Oversize", "Relaxed"}
     require(cuts <= {p["cut_type"] for p in products if p["cut_type"]} <= cuts | {"Regular", "Boxy"}, "Kesimleri kontrol et")
     require({"Üst Giyim", "Alt Giyim", "Dış Giyim", "Aksesuar"} <=
-            {p["category"] for p in products if names[p["brand"]] == "Aksesuarix"},
+            {p["department"] for p in products if names[p["brand"]] == "Aksesuarix"},
             "Aksesuarix kategorileri eksik")
     for p in products:
+        require(p["category"] in {*TYPES, "Diğer"} and p["color"] in {*COLORS, "Diğer"}
+                and p["gender"] in ("Erkek","Kadın","Unisex"), p["id"])
         if p["brand"] in (3, 4):
             domain = {3: "www.flawwears.com", 4: "manchcollection.com"}[p["brand"]]
             require(p["product_url"].startswith(f"https://{domain}/") and

@@ -3,9 +3,9 @@
     "id": "3-2b15ba9868d06346",
     "title": "Çift Pileli Kumaş Pantolon Ekru",
     "brand": 3,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "",
-    "color": "Ekru",
+    "color": "Beyaz",
     "fabric": "Belirtilmemiş",
     "gsm": null,
     "image_url": "https://static.ticimax.cloud/41607/uploads/urunresimleri/buyuk/cift-pileli-kumas-pantolon-ekru-22d766.jpg",
@@ -18,13 +18,15 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "3-42b98ec0342eb4dd",
     "title": "Basic Oversize Sweatshirt Siyah",
     "brand": 3,
-    "category": "Üst Giyim",
+    "category": "Sweatshirt",
     "cut_type": "Oversize",
     "color": "Siyah",
     "fabric": "Belirtilmemiş",
@@ -40,15 +42,17 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Üst Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "3-a64cae7b27d22d66",
     "title": "Çift Pileli Kumaş Antrasit Pantolon",
     "brand": 3,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Belirtilmemiş",
     "gsm": null,
     "image_url": "https://static.ticimax.cloud/41607/uploads/urunresimleri/buyuk/cift-pileli-kumas-antrasit-pantolon-4ba8-8.jpg",
@@ -60,13 +64,15 @@
       "L"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "3-83a30a7b9fc2165b",
     "title": "Basic Oversize Hoodie Siyah",
     "brand": 3,
-    "category": "Üst Giyim",
+    "category": "Sweatshirt",
     "cut_type": "Oversize",
     "color": "Siyah",
     "fabric": "Belirtilmemiş",
@@ -82,13 +88,15 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Üst Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "3-1d1ca528da32a206",
     "title": "Çift Pileli Kumaş Pantolon Bej",
     "brand": 3,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "",
     "color": "Bej",
     "fabric": "Belirtilmemiş",
@@ -102,13 +110,15 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "3-d36e64022c70eda8",
     "title": "Half Zip Lacivert Oversize Polo Yaka Sweatshirt",
     "brand": 3,
-    "category": "Üst Giyim",
+    "category": "Tişört",
     "cut_type": "Oversize",
     "color": "Lacivert",
     "fabric": "Belirtilmemiş",
@@ -120,13 +130,15 @@
       "S"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Üst Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "3-47e629580048afcf",
     "title": "Old Money Extra Rahat Baggy Fit Kumaş Pantolon Siyah",
     "brand": 3,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Baggy",
     "color": "Siyah",
     "fabric": "Belirtilmemiş",
@@ -141,13 +153,15 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "3-5569358bb6619dac",
     "title": "Basic Gri Melanj Oversize Hoodie",
     "brand": 3,
-    "category": "Üst Giyim",
+    "category": "Sweatshirt",
     "cut_type": "Oversize",
     "color": "Gri",
     "fabric": "Belirtilmemiş",
@@ -162,13 +176,15 @@
       "XXL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Üst Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "3-ddf999dafa2e3a95",
     "title": "Çift Pileli Kumaş Pantolon Lacivert",
     "brand": 3,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "",
     "color": "Lacivert",
     "fabric": "Belirtilmemiş",
@@ -183,13 +199,15 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "3-c3847db3cab7c6d8",
     "title": "Basic Lacivert Oversize Sweatshirt",
     "brand": 3,
-    "category": "Üst Giyim",
+    "category": "Sweatshirt",
     "cut_type": "Oversize",
     "color": "Lacivert",
     "fabric": "Belirtilmemiş",
@@ -203,15 +221,17 @@
       "L"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Üst Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "3-c64c585bb4bea7c8",
     "title": "Basic Slim Fit Ekru Tişört",
     "brand": 3,
-    "category": "Üst Giyim",
+    "category": "Tişört",
     "cut_type": "",
-    "color": "Ekru",
+    "color": "Beyaz",
     "fabric": "Belirtilmemiş",
     "gsm": null,
     "image_url": "https://static.ticimax.cloud/41607/uploads/urunresimleri/buyuk/basic-slim-fit-tisort-9a-4dc.jpg",
@@ -221,13 +241,15 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Üst Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "3-7d88995eb0342fcb",
     "title": "Çizgili Mavi Pijama Pantolon",
     "brand": 3,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "",
     "color": "Mavi",
     "fabric": "Belirtilmemiş",
@@ -242,15 +264,17 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "4-7c15face95f6cf52",
     "title": "MP4376 - W11 Kargo Cepli Kamuflaj Pantolon 5151",
     "brand": 4,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "",
-    "color": "Belirtilmemiş",
+    "color": "Haki",
     "fabric": "Belirtilmemiş",
     "gsm": null,
     "image_url": "https://cdn.shopify.com/s/files/1/0607/6320/9903/files/28802937-29D3-4044-AB21-3B17412F1F78.jpg?v=1791734758",
@@ -261,13 +285,15 @@
       "L"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "4-897d8273c88bf250",
     "title": "MP3234 - W11 Boyfriend Kot Pantolon mavi 2859-1",
     "brand": 4,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "",
     "color": "Mavi",
     "fabric": "Belirtilmemiş",
@@ -284,13 +310,15 @@
       "36"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "4-ea5fc077bf3aee93",
     "title": "MP3229 - W11 Regular Kalıp Kot Pantolon siyah beyaz dikişli 2955",
     "brand": 4,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Regular",
     "color": "Siyah",
     "fabric": "Belirtilmemiş",
@@ -308,13 +336,15 @@
       "36"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "4-5c262e70089e2ddb",
     "title": "MT4309 - Oversize Basic T-Shirt Beyaz",
     "brand": 4,
-    "category": "Üst Giyim",
+    "category": "Tişört",
     "cut_type": "Oversize",
     "color": "Beyaz",
     "fabric": "Belirtilmemiş",
@@ -329,13 +359,15 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Üst Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "4-ffcfcdd3d034217a",
     "title": "MP4287-W11 Kore Kesim Fitilli Pantolon siyah 5122",
     "brand": 4,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "",
     "color": "Siyah",
     "fabric": "Belirtilmemiş",
@@ -349,13 +381,15 @@
       "L"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "4-1c6f5394fc33e868",
     "title": "MS4325 - Baklava Desenli Regular Kalıp Kazak Bordo 2855",
     "brand": 4,
-    "category": "Üst Giyim",
+    "category": "Kazak / Triko",
     "cut_type": "Regular",
     "color": "Bordo",
     "fabric": "Belirtilmemiş",
@@ -370,15 +404,17 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Üst Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "4-0b98a65db0b2cf43",
     "title": "MP4091 - Regular Kalıp Kot Pantolon koyulaci 3203",
     "brand": 4,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Regular",
-    "color": "Belirtilmemiş",
+    "color": "Lacivert",
     "fabric": "Belirtilmemiş",
     "gsm": null,
     "image_url": "https://cdn.shopify.com/s/files/1/0607/6320/9903/files/D92F0DFB-BEEE-40A8-91A3-13A9E405ED6B.jpg?v=1761070237",
@@ -393,15 +429,17 @@
       "36"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "4-9682444db57e0f7c",
     "title": "MP4346 - W11 Yıkamalı Desenli Ayarlanabilir Paça Pantolon 5143",
     "brand": 4,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "",
-    "color": "Belirtilmemiş",
+    "color": "Diğer",
     "fabric": "Belirtilmemiş",
     "gsm": null,
     "image_url": "https://cdn.shopify.com/s/files/1/0607/6320/9903/files/97B0C8D0-5982-474A-8C47-E3745DABB254.jpg?v=1790880533",
@@ -413,13 +451,15 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "4-6a377aea568ac23f",
     "title": "MP4359 - W11 Kamuflaj Baggy Kalıp Pantolon Haki 5149",
     "brand": 4,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Baggy",
     "color": "Haki",
     "fabric": "Belirtilmemiş",
@@ -434,13 +474,15 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "4-ad1a71cc7c5fa563",
     "title": "MP4099 - W11 Boyfriend Kot Pantolon gri Yıkamalı 3192",
     "brand": 4,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "",
     "color": "Gri",
     "fabric": "Belirtilmemiş",
@@ -455,13 +497,15 @@
       "36"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Alt Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "4-a5241640bbb65daa",
     "title": "MS4325 - Baklava Desenli Regular Kalıp Kazak Lacivert 2855",
     "brand": 4,
-    "category": "Üst Giyim",
+    "category": "Kazak / Triko",
     "cut_type": "Regular",
     "color": "Lacivert",
     "fabric": "Belirtilmemiş",
@@ -476,13 +520,15 @@
       "XL"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Üst Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "4-aa6e707a5e8bedb5",
     "title": "MS4343 - 25-12 Açık Yaka Pis Dikişli Sweatshirt Siyah",
     "brand": 4,
-    "category": "Üst Giyim",
+    "category": "Sweatshirt",
     "cut_type": "",
     "color": "Siyah",
     "fabric": "Belirtilmemiş",
@@ -494,15 +540,17 @@
       "S"
     ],
     "in_stock": true,
-    "added_at": "2026-12-25"
+    "added_at": "2026-12-25",
+    "department": "Üst Giyim",
+    "gender": "Erkek"
   },
   {
     "id": "0-0",
     "brand": 0,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Straight",
     "title": "Pileli Kumaş Pantolon",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Modal-viskon",
     "gsm": 245,
     "price": 1590,
@@ -516,12 +564,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-31",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "0-1",
     "brand": 0,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Bootcut",
     "title": "Çizme Paça Kot",
     "color": "Lacivert",
@@ -538,12 +588,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-14",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "0-2",
     "brand": 0,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Flared",
     "title": "İspanyol Paça Pantolon",
     "color": "Siyah",
@@ -560,12 +612,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-27",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "0-3",
     "brand": 0,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Balloon",
     "title": "Balon Paça Kargo Pantolon",
     "color": "Haki",
@@ -582,12 +636,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-10",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "0-4",
     "brand": 0,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Baggy",
     "title": "Açık Mavi Geniş Paça Kot",
     "color": "Mavi",
@@ -604,12 +660,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-24",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "0-5",
     "brand": 0,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Super Baggy",
     "title": "Çok Bol Kot",
     "color": "Siyah",
@@ -626,15 +684,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-07",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "0-6",
     "brand": 0,
-    "category": "Üst Giyim",
+    "category": "Tişört",
     "cut_type": "Cropped Boxy",
     "title": "Dikişli Kısa Geniş Tişört",
-    "color": "Ekru",
+    "color": "Beyaz",
     "fabric": "%100 pamuk",
     "gsm": 240,
     "price": 590,
@@ -648,12 +708,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-19",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "0-7",
     "brand": 0,
-    "category": "Dış Giyim",
+    "category": "Ceket / Mont",
     "cut_type": "Oversize",
     "title": "Keten Karışımlı Bol Ceket",
     "color": "Haki",
@@ -670,12 +732,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-02",
-    "url": null
+    "url": null,
+    "department": "Dış Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "0-8",
     "brand": 0,
-    "category": "Üst Giyim",
+    "category": "Kazak / Triko",
     "cut_type": "Relaxed",
     "title": "Yarım Fermuarlı Kazak",
     "color": "Bordo",
@@ -692,7 +756,9 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-15",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "0-9",
@@ -700,7 +766,7 @@
     "category": "Aksesuar",
     "cut_type": "",
     "title": "Fitilli Bere",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Yün karışımı",
     "gsm": 220,
     "price": 390,
@@ -709,15 +775,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-29",
-    "url": null
+    "url": null,
+    "department": "Aksesuar",
+    "gender": "Unisex"
   },
   {
     "id": "1-0",
     "brand": 1,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Straight",
     "title": "Pileli Kumaş Pantolon",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Modal-viskon",
     "gsm": 250,
     "price": 1630,
@@ -729,12 +797,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-12",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "1-1",
     "brand": 1,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Bootcut",
     "title": "Çizme Paça Kot",
     "color": "Mavi",
@@ -749,12 +819,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-24",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "1-2",
     "brand": 1,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Flared",
     "title": "İspanyol Paça Pantolon",
     "color": "Lacivert",
@@ -769,15 +841,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-07",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "1-3",
     "brand": 1,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Balloon",
     "title": "Balon Paça Kargo Pantolon",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "%100 pamuk",
     "gsm": 325,
     "price": 1930,
@@ -789,12 +863,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-20",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "1-4",
     "brand": 1,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Baggy",
     "title": "Taşlanmış Geniş Paça Kot",
     "color": "Mavi",
@@ -809,12 +885,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-03",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "1-5",
     "brand": 1,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Super Baggy",
     "title": "Çok Bol Kot",
     "color": "Haki",
@@ -829,15 +907,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-17",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "1-6",
     "brand": 1,
-    "category": "Üst Giyim",
+    "category": "Tişört",
     "cut_type": "Cropped Boxy",
     "title": "Baskılı Kısa Geniş Tişört",
-    "color": "Ekru",
+    "color": "Beyaz",
     "fabric": "%100 pamuk",
     "gsm": 245,
     "price": 630,
@@ -849,12 +929,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-29",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "1-7",
     "brand": 1,
-    "category": "Dış Giyim",
+    "category": "Ceket / Mont",
     "cut_type": "Oversize",
     "title": "Kısa Bol Ceket",
     "color": "Haki",
@@ -869,12 +951,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-12",
-    "url": null
+    "url": null,
+    "department": "Dış Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "1-8",
     "brand": 1,
-    "category": "Üst Giyim",
+    "category": "Kazak / Triko",
     "cut_type": "Relaxed",
     "title": "Yarım Fermuarlı Kazak",
     "color": "Bordo",
@@ -889,7 +973,9 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-25",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "1-9",
@@ -897,7 +983,7 @@
     "category": "Aksesuar",
     "cut_type": "",
     "title": "Fitilli Bere",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Yün karışımı",
     "gsm": 225,
     "price": 430,
@@ -906,15 +992,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-08",
-    "url": null
+    "url": null,
+    "department": "Aksesuar",
+    "gender": "Unisex"
   },
   {
     "id": "2-0",
     "brand": 2,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Straight",
     "title": "Pileli Kumaş Pantolon",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Modal-viskon",
     "gsm": 255,
     "price": 1670,
@@ -926,12 +1014,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-22",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "2-1",
     "brand": 2,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Bootcut",
     "title": "Çizme Paça Kot",
     "color": "Lacivert",
@@ -946,12 +1036,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-05",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "2-2",
     "brand": 2,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Flared",
     "title": "İspanyol Paça Pantolon",
     "color": "Siyah",
@@ -966,12 +1058,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-17",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "2-3",
     "brand": 2,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Balloon",
     "title": "Balon Paça Kargo Pantolon",
     "color": "Haki",
@@ -986,12 +1080,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-30",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "2-4",
     "brand": 2,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Baggy",
     "title": "Dikiş Detaylı Geniş Paça Kot",
     "color": "Mavi",
@@ -1006,12 +1102,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-13",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "2-5",
     "brand": 2,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Super Baggy",
     "title": "Çok Bol Kot",
     "color": "Siyah",
@@ -1026,15 +1124,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-27",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "2-6",
     "brand": 2,
-    "category": "Üst Giyim",
+    "category": "Tişört",
     "cut_type": "Cropped Boxy",
     "title": "Çizgili Kısa Geniş Tişört",
-    "color": "Ekru",
+    "color": "Beyaz",
     "fabric": "%100 pamuk",
     "gsm": 250,
     "price": 670,
@@ -1046,12 +1146,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-10",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "2-7",
     "brand": 2,
-    "category": "Dış Giyim",
+    "category": "Ceket / Mont",
     "cut_type": "Oversize",
     "title": "Çift Cepli Bol Ceket",
     "color": "Haki",
@@ -1066,12 +1168,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-22",
-    "url": null
+    "url": null,
+    "department": "Dış Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "2-8",
     "brand": 2,
-    "category": "Üst Giyim",
+    "category": "Kazak / Triko",
     "cut_type": "Relaxed",
     "title": "Yarım Fermuarlı Kazak",
     "color": "Bordo",
@@ -1086,7 +1190,9 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-05",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "2-9",
@@ -1094,7 +1200,7 @@
     "category": "Aksesuar",
     "cut_type": "",
     "title": "Fitilli Bere",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Yün karışımı",
     "gsm": 230,
     "price": 470,
@@ -1103,15 +1209,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-18",
-    "url": null
+    "url": null,
+    "department": "Aksesuar",
+    "gender": "Unisex"
   },
   {
     "id": "5-0",
     "brand": 5,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Straight",
     "title": "Pileli Kumaş Pantolon",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Modal-viskon",
     "gsm": 270,
     "price": 1790,
@@ -1122,12 +1230,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-21",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "5-1",
     "brand": 5,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Bootcut",
     "title": "Çizme Paça Kot",
     "color": "Lacivert",
@@ -1141,12 +1251,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-04",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "5-2",
     "brand": 5,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Flared",
     "title": "İspanyol Paça Pantolon",
     "color": "Siyah",
@@ -1160,12 +1272,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-18",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "5-3",
     "brand": 5,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Balloon",
     "title": "Balon Paça Kargo Pantolon",
     "color": "Haki",
@@ -1179,12 +1293,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-30",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "5-4",
     "brand": 5,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Baggy",
     "title": "Çift Dizli Geniş Paça Kot",
     "color": "Mavi",
@@ -1198,12 +1314,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-13",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "5-5",
     "brand": 5,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Super Baggy",
     "title": "Çok Bol Kot",
     "color": "Siyah",
@@ -1217,15 +1335,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-26",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "5-6",
     "brand": 5,
-    "category": "Üst Giyim",
+    "category": "Tişört",
     "cut_type": "Cropped Boxy",
     "title": "Kabartmalı Kısa Geniş Tişört",
-    "color": "Ekru",
+    "color": "Beyaz",
     "fabric": "%100 pamuk",
     "gsm": 265,
     "price": 790,
@@ -1236,12 +1356,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-09",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "5-7",
     "brand": 5,
-    "category": "Dış Giyim",
+    "category": "Ceket / Mont",
     "cut_type": "Oversize",
     "title": "Kapüşonlu Bol Ceket",
     "color": "Haki",
@@ -1255,12 +1377,14 @@
     ],
     "in_stock": false,
     "added_at": "2026-03-23",
-    "url": null
+    "url": null,
+    "department": "Dış Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "5-8",
     "brand": 5,
-    "category": "Üst Giyim",
+    "category": "Kazak / Triko",
     "cut_type": "Relaxed",
     "title": "Yarım Fermuarlı Kazak",
     "color": "Bordo",
@@ -1274,7 +1398,9 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-06",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "5-9",
@@ -1282,7 +1408,7 @@
     "category": "Aksesuar",
     "cut_type": "",
     "title": "Fitilli Bere",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Yün karışımı",
     "gsm": 245,
     "price": 590,
@@ -1291,15 +1417,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-18",
-    "url": null
+    "url": null,
+    "department": "Aksesuar",
+    "gender": "Unisex"
   },
   {
     "id": "6-0",
     "brand": 6,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Straight",
     "title": "Pileli Kumaş Pantolon",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Modal-viskon",
     "gsm": 275,
     "price": 1830,
@@ -1313,12 +1441,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-01",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "6-1",
     "brand": 6,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Bootcut",
     "title": "Çizme Paça Kot",
     "color": "Lacivert",
@@ -1335,12 +1465,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-14",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "6-2",
     "brand": 6,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Flared",
     "title": "İspanyol Paça Pantolon",
     "color": "Siyah",
@@ -1357,12 +1489,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-28",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "6-3",
     "brand": 6,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Balloon",
     "title": "Balon Paça Kargo Pantolon",
     "color": "Haki",
@@ -1379,12 +1513,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-11",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "6-4",
     "brand": 6,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Baggy",
     "title": "Ham Geniş Paça Kot",
     "color": "Mavi",
@@ -1401,12 +1537,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-23",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "6-5",
     "brand": 6,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Super Baggy",
     "title": "Çok Bol Kot",
     "color": "Siyah",
@@ -1423,15 +1561,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-06",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "6-6",
     "brand": 6,
-    "category": "Üst Giyim",
+    "category": "Tişört",
     "cut_type": "Cropped Boxy",
     "title": "Cepli Kısa Geniş Tişört",
-    "color": "Ekru",
+    "color": "Beyaz",
     "fabric": "%100 pamuk",
     "gsm": 270,
     "price": 830,
@@ -1445,12 +1585,14 @@
     ],
     "in_stock": false,
     "added_at": "2026-04-19",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "6-7",
     "brand": 6,
-    "category": "Dış Giyim",
+    "category": "Ceket / Mont",
     "cut_type": "Oversize",
     "title": "Astarlı Bol Ceket",
     "color": "Haki",
@@ -1467,12 +1609,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-02",
-    "url": null
+    "url": null,
+    "department": "Dış Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "6-8",
     "brand": 6,
-    "category": "Üst Giyim",
+    "category": "Kazak / Triko",
     "cut_type": "Relaxed",
     "title": "Yarım Fermuarlı Kazak",
     "color": "Bordo",
@@ -1489,7 +1633,9 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-16",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "6-9",
@@ -1497,7 +1643,7 @@
     "category": "Aksesuar",
     "cut_type": "",
     "title": "Fitilli Bere",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Yün karışımı",
     "gsm": 250,
     "price": 630,
@@ -1506,15 +1652,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-28",
-    "url": null
+    "url": null,
+    "department": "Aksesuar",
+    "gender": "Unisex"
   },
   {
     "id": "7-0",
     "brand": 7,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Straight",
     "title": "Pileli Kumaş Pantolon",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Modal-viskon",
     "gsm": 280,
     "price": 1870,
@@ -1526,12 +1674,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-11",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "7-1",
     "brand": 7,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Bootcut",
     "title": "Çizme Paça Kot",
     "color": "Mavi",
@@ -1546,12 +1696,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-24",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "7-2",
     "brand": 7,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Flared",
     "title": "İspanyol Paça Pantolon",
     "color": "Lacivert",
@@ -1566,15 +1718,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-07",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "7-3",
     "brand": 7,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Balloon",
     "title": "Balon Paça Kargo Pantolon",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "%100 pamuk",
     "gsm": 355,
     "price": 2170,
@@ -1586,12 +1740,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-21",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "7-4",
     "brand": 7,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Baggy",
     "title": "Yıpratılmış Geniş Paça Kot",
     "color": "Mavi",
@@ -1606,12 +1762,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-04",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "7-5",
     "brand": 7,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Super Baggy",
     "title": "Çok Bol Kot",
     "color": "Haki",
@@ -1626,15 +1784,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-16",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "7-6",
     "brand": 7,
-    "category": "Üst Giyim",
+    "category": "Tişört",
     "cut_type": "Cropped Boxy",
     "title": "Nakışlı Kısa Geniş Tişört",
-    "color": "Ekru",
+    "color": "Beyaz",
     "fabric": "%100 pamuk",
     "gsm": 275,
     "price": 870,
@@ -1646,12 +1806,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-29",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "7-7",
     "brand": 7,
-    "category": "Dış Giyim",
+    "category": "Ceket / Mont",
     "cut_type": "Oversize",
     "title": "Dik Yaka Bol Ceket",
     "color": "Haki",
@@ -1666,12 +1828,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-12",
-    "url": null
+    "url": null,
+    "department": "Dış Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "7-8",
     "brand": 7,
-    "category": "Üst Giyim",
+    "category": "Kazak / Triko",
     "cut_type": "Relaxed",
     "title": "Yarım Fermuarlı Kazak",
     "color": "Bordo",
@@ -1686,7 +1850,9 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-26",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "7-9",
@@ -1694,7 +1860,7 @@
     "category": "Aksesuar",
     "cut_type": "",
     "title": "Fitilli Bere",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Yün karışımı",
     "gsm": 255,
     "price": 670,
@@ -1703,15 +1869,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-09",
-    "url": null
+    "url": null,
+    "department": "Aksesuar",
+    "gender": "Unisex"
   },
   {
     "id": "8-0",
     "brand": 8,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Straight",
     "title": "Pileli Kumaş Pantolon",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Modal-viskon",
     "gsm": 285,
     "price": 1910,
@@ -1723,12 +1891,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-21",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "8-1",
     "brand": 8,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Bootcut",
     "title": "Çizme Paça Kot",
     "color": "Lacivert",
@@ -1743,12 +1913,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-04",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "8-2",
     "brand": 8,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Flared",
     "title": "İspanyol Paça Pantolon",
     "color": "Siyah",
@@ -1763,12 +1935,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-17",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "8-3",
     "brand": 8,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Balloon",
     "title": "Balon Paça Kargo Pantolon",
     "color": "Haki",
@@ -1783,12 +1957,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-31",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "8-4",
     "brand": 8,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Baggy",
     "title": "Cepli Geniş Paça Kot",
     "color": "Mavi",
@@ -1803,12 +1979,14 @@
     ],
     "in_stock": false,
     "added_at": "2026-03-14",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "8-5",
     "brand": 8,
-    "category": "Alt Giyim",
+    "category": "Pantolon",
     "cut_type": "Super Baggy",
     "title": "Çok Bol Kot",
     "color": "Siyah",
@@ -1823,15 +2001,17 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-26",
-    "url": null
+    "url": null,
+    "department": "Alt Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "8-6",
     "brand": 8,
-    "category": "Üst Giyim",
+    "category": "Tişört",
     "cut_type": "Cropped Boxy",
     "title": "Grafik Desenli Kısa Geniş Tişört",
-    "color": "Ekru",
+    "color": "Beyaz",
     "fabric": "%100 pamuk",
     "gsm": 280,
     "price": 910,
@@ -1843,12 +2023,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-05-09",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "8-7",
     "brand": 8,
-    "category": "Dış Giyim",
+    "category": "Ceket / Mont",
     "cut_type": "Oversize",
     "title": "Çıtçıtlı Bol Ceket",
     "color": "Haki",
@@ -1863,12 +2045,14 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-22",
-    "url": null
+    "url": null,
+    "department": "Dış Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "8-8",
     "brand": 8,
-    "category": "Üst Giyim",
+    "category": "Kazak / Triko",
     "cut_type": "Relaxed",
     "title": "Yarım Fermuarlı Kazak",
     "color": "Bordo",
@@ -1883,7 +2067,9 @@
     ],
     "in_stock": true,
     "added_at": "2026-04-05",
-    "url": null
+    "url": null,
+    "department": "Üst Giyim",
+    "gender": "Unisex"
   },
   {
     "id": "8-9",
@@ -1891,7 +2077,7 @@
     "category": "Aksesuar",
     "cut_type": "",
     "title": "Fitilli Bere",
-    "color": "Antrasit",
+    "color": "Gri",
     "fabric": "Yün karışımı",
     "gsm": 260,
     "price": 710,
@@ -1900,6 +2086,8 @@
     ],
     "in_stock": true,
     "added_at": "2026-03-19",
-    "url": null
+    "url": null,
+    "department": "Aksesuar",
+    "gender": "Unisex"
   }
 ]

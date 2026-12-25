@@ -14,9 +14,9 @@ class Garment extends CustomPainter {
     );
     canvas.scale(scale);
     final cut = item['cut_type'];
-    final bottom = item['category'] == 'Alt Giyim';
-    final jacket = item['category'] == 'Dış Giyim';
-    final hat = item['category'] == 'Aksesuar';
+    final bottom = item['department'] == 'Alt Giyim';
+    final jacket = item['department'] == 'Dış Giyim';
+    final hat = item['department'] == 'Aksesuar';
     final shape = Path();
     final seam = Path();
     if (bottom) {

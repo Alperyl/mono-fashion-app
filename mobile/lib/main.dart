@@ -1,3 +1,4 @@
+import 'categories.dart';
 import 'dart:convert';
 import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
@@ -21,9 +22,10 @@ class Mono extends StatelessWidget {
   );
 }
 
-const tabs = ['Keşfet', 'Ara', 'Kombin', 'Favoriler', 'Profil'];
+const tabs = ['Keşfet', 'Kategoriler', 'Ara', 'Kombin', 'Favoriler', 'Profil'];
 const icons = [
   Icons.explore_outlined,
+  Icons.grid_view_rounded,
   Icons.search,
   Icons.layers_outlined,
   Icons.favorite_border,
@@ -118,11 +120,118 @@ class _HomeState extends State<Home> {
     prefs.setStringList('looks', saved.map((ids) => jsonEncode(ids)).toList());
   }
 
+  String? selectedType;
+  Selection active = {};
+  int sorting = 0;
+  void openType(String? value) {
+    scroll.jumpTo(0);
+    setState(() {
+      selectedType = value;
+      active = {};
+      sorting = 0;
+    });
+  }
+
+  List<Widget> categories() {
+    final products = catalog.products;
+    final names = {
+      allProducts,
+      ...types,
+      ...products.map((p) => p['category'] as String),
+    };
+    int count(String name) => name == allProducts
+        ? products.length
+        : products.where((p) => p['category'] == name).length;
+    if (selectedType == null)
+      return [
+        title('Kategoriler', 30),
+        gap,
+        for (final name in names)
+          block(
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: CircleAvatar(
+                backgroundColor: name == allProducts ? mint : paper,
+                child: Icon(
+                  name == allProducts ? Icons.apps : Icons.checkroom,
+                  color: Colors.black87,
+                ),
+              ),
+              title: Text(name),
+              subtitle: Text('${count(name)} ürün'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => openType(name),
+            ),
+          ),
+      ];
+    final rows = products
+        .where(
+          (p) => selectedType == allProducts || p['category'] == selectedType,
+        )
+        .toList();
+    final result = filtered(rows, active, sorting);
+    final total = active.values.fold<int>(0, (n, v) => n + v.length);
+    return [
+      Row(
+        children: [
+          IconButton(
+            onPressed: () => openType(null),
+            icon: const Icon(Icons.arrow_back),
+          ),
+          Expanded(child: title(selectedType!)),
+        ],
+      ),
+      gap,
+      Row(
+        children: [
+          FilledButton.icon(
+            icon: const Icon(Icons.tune),
+            label: Text(total == 0 ? 'Filtreler' : 'Filtreler ($total)'),
+            onPressed: () async {
+              final next = await showFilters(context, catalog, rows, active);
+              if (mounted && next != null) setState(() => active = next);
+            },
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: DropdownButton<int>(
+              isExpanded: true,
+              value: sorting,
+              items: [
+                for (final e in [
+                  'Varsayılan',
+                  'Artan Fiyat',
+                  'Azalan Fiyat',
+                ].asMap().entries)
+                  DropdownMenuItem(value: e.key, child: Text(e.value)),
+              ],
+              onChanged: (v) => setState(() => sorting = v!),
+            ),
+          ),
+        ],
+      ),
+      gap,
+      flow([
+        for (final e in active.entries)
+          for (final v in e.value)
+            InputChip(
+              shape: const StadiumBorder(),
+              label: Text(label(catalog, e.key, v)),
+              onDeleted: () => setState(() => e.value.remove(v)),
+            ),
+      ]),
+      Text('${result.length} ürün'),
+      gap,
+      ...grid(result),
+    ];
+  }
+
   void navigate(int index, [RowData? brand]) {
     FocusScope.of(context).unfocus();
     if (scroll.hasClients) scroll.jumpTo(0);
     setState(() {
       tab = index;
+      selectedType = null;
       store = brand;
       category = 'Tümü';
     });
@@ -172,7 +281,7 @@ class _HomeState extends State<Home> {
         color: const Color(0xe3222224),
         child: Row(
           children: List.generate(
-            5,
+            tabs.length,
             (i) => Expanded(
               child: InkWell(
                 onTap: () => navigate(i),
@@ -230,7 +339,13 @@ class _HomeState extends State<Home> {
     return PopScope(
       canPop: store == null && tab == 0,
       onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) navigate(0);
+        if (!didPop) {
+          if (tab == 1 && selectedType != null) {
+            openType(null);
+          } else {
+            navigate(0);
+          }
+        }
       },
       child: AnimatedTheme(
         data: theme,
@@ -267,9 +382,10 @@ class _HomeState extends State<Home> {
                       gap,
                       ...switch (tab) {
                         0 => store == null ? discover() : window(),
-                        1 => find(),
-                        2 => outfits(),
-                        3 => [
+                        1 => categories(),
+                        2 => find(),
+                        3 => outfits(),
+                        4 => [
                           title('Favorilerim', 30),
                           gap,
                           ...grid(
@@ -325,7 +441,7 @@ class _HomeState extends State<Home> {
                     backgroundColor: mint,
                     foregroundColor: Colors.black,
                   ),
-                  onPressed: () => navigate(2),
+                  onPressed: () => navigate(3),
                   child: const Text('Kombinlere bak'),
                 ),
               ],
@@ -364,7 +480,7 @@ class _HomeState extends State<Home> {
         .where(
           (p) =>
               p['brand'] == store!['id'] &&
-              (category == 'Tümü' || category == p['category']),
+              (category == 'Tümü' || category == p['department']),
         )
         .toList();
     return [
@@ -818,7 +934,7 @@ class _HomeState extends State<Home> {
           gap,
           flow([
             OutlinedButton(
-              onPressed: () => navigate(1),
+              onPressed: () => navigate(2),
               child: const Text('Parça ekle'),
             ),
             FilledButton(

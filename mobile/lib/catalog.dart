@@ -18,6 +18,16 @@ const cuts = {
 };
 const fits = ['Tam Oturan', 'Rahat', 'Ekstra Bol'];
 const colors = {
+  'Beyaz': 0xffeeeeee,
+  'Bej': 0xffdac7a4,
+  'Gri': 0xff8e9093,
+  'Kahverengi': 0xff77482a,
+  'Kırmızı': 0xffdc3434,
+  'Yeşil': 0xff24874c,
+  'Sarı': 0xfffeda35,
+  'Turuncu': 0xffff8844,
+  'Pembe': 0xffffabd2,
+  'Mor': 0xff9655bf,
   'Antrasit': 0xff41434a,
   'Lacivert': 0xff203455,
   'Siyah': 0xff202024,
@@ -148,6 +158,8 @@ class Catalog {
             'title',
             'color',
             'category',
+            'gender',
+            'department',
             'fabric',
             'cut_type',
             'added_at',
@@ -170,6 +182,7 @@ class Catalog {
     for (final p in c.products) {
       if (p['product_url'] != null &&
           !{
+            ...c.brands.map((b) => Uri.parse(b['url']).host),
             'flawwears.com',
             'www.flawwears.com',
             'manchcollection.com',
