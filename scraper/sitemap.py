@@ -1,11 +1,9 @@
-import re, collections
-from stores import fetch
-from bs4 import BeautifulSoup
-for host in ('www.flawwears.com','www.aksesuarix.com'):
- try:
-    r=fetch('https://'+host+'/sitemap.xml')
-    urls=re.findall('<loc>(.*?)</loc>',r.text)
-    print('::notice::',host,len(urls),urls[:4],urls[-3:],collections.Counter(u.split('/')[3] for u in urls if u.count('/')>=3).most_common(3),r.text[:200].replace('\n',' '))
-    if 'flaw' in host:
-        print('::notice::',fetch('https://'+host+'/robots.txt').text.replace('\n',' ')[:600])
- except Exception as e: print('::warning::',str(e))
+import requests,re,time
+for url in ['https://www.flawwears.com/sitemap/products/0.xml','https://www.flawwears.com/robots.txt','https://www.aksesuarix.com/sitemap.xml','https://www.aksesuarix.com/erkek']:
+ time.sleep(.5)
+ r=requests.get(url,timeout=25)
+ print('::notice::',url,r.status_code,len(r.content),len(re.findall('<loc>',r.text)), ' '.join(r.text.split())[:700])
+ if 'aksesuarix' in url:
+    print('::notice::',re.findall('<url>.*?</url>',r.text,re.S)[550:551], re.findall(r'href="([^"]*(?:Page|page|sayfa)[^"]*)"',r.text)[:4])
+    pos=r.text.find('/u/')
+    print('::notice::',' '.join(r.text[pos:pos+1300].split())[:560])
