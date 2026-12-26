@@ -17,6 +17,7 @@
         "7-99675333a6c11e14",
         "7-d0e2e05308a2a77a",
         "7-e06ccb0a17715314",
+        "7-94e05cb024efc6c9",
         "7-6409bb3dfb13441a",
         "7-22f10ea403259505",
         "7-48aefa9035734d71",
@@ -24,8 +25,7 @@
         "7-f0271b947daa7225",
         "7-4f5d1e9f839ca3fb",
         "7-51937dd1f1cdd68d",
-        "7-e4de5316aebc3344",
-        "7-db4b6d2798cc0bab"
+        "7-e4de5316aebc3344"
       ],
       [
         "5-3051d9a6ade37fcf",
@@ -39,13 +39,13 @@
     "title": "Sakin pazar",
     "note": "Benzer dokularla rahat bir takım kur. Ayakkabıda sade bir ton seç.",
     "items": [
-      "7-e6cfc6cd56fefa5b",
+      "7-b92e3a0c861afd5c",
       "4-b54da310b2455528"
     ],
     "options": [
       [
-        "7-e6cfc6cd56fefa5b",
-        "3-635d8a3ba3835a69"
+        "7-b92e3a0c861afd5c",
+        "7-c8986ec443f71714"
       ],
       [
         "4-b54da310b2455528",
@@ -194,13 +194,13 @@
     "title": "Kampüs yolu",
     "note": "Yumuşak üstü pantolonun belirgin paça çizgisiyle dengele.",
     "items": [
-      "3-1955651d2a10c38d",
+      "7-e6cfc6cd56fefa5b",
       "6-319f77fec7f6f4a9"
     ],
     "options": [
       [
-        "3-1955651d2a10c38d",
-        "5-b52c730844141414"
+        "7-e6cfc6cd56fefa5b",
+        "3-635d8a3ba3835a69"
       ],
       [
         "6-319f77fec7f6f4a9",
@@ -212,33 +212,13 @@
     "title": "Güne yavaş başla",
     "note": "Benzer dokularla rahat bir takım kur. Ayakkabıda sade bir ton seç.",
     "items": [
-      "3-5ba13e396f6d33b7",
+      "3-1955651d2a10c38d",
       "5-b3abe71d3448eff3"
     ],
     "options": [
       [
-        "3-5ba13e396f6d33b7",
-        "3-860f13637e59a00b",
-        "7-a78920db3d0f954a",
-        "4-605bf3f5ebb41423",
-        "4-15243e220a6d318f",
-        "4-0a6a64bfb1885a75",
-        "4-0f3df48c0a24fa7a",
-        "4-81019033cee14be4",
-        "4-afb932bd1cc58441",
-        "4-70c86b1dd16e817c",
-        "4-758cc0a5db5eb180",
-        "4-a841b0b05a53c325",
-        "4-b2e5624e945c12d8",
-        "4-4b5e00686c2b9ba4",
-        "4-62b4dafbf12b135c",
-        "7-0330c54eb21f4b12",
-        "7-77db0b39f12994ed",
-        "7-d145ed8a86cdea03",
-        "7-1ccf5fbb6b0e3f25",
-        "7-3db5728ce72ac408",
-        "7-939cfa3d21c5cc89",
-        "3-ed1aec0923d86fcb"
+        "3-1955651d2a10c38d",
+        "5-b52c730844141414"
       ],
       [
         "5-b3abe71d3448eff3",
@@ -269,21 +249,29 @@
     "title": "Marina",
     "note": "Tişörtün kolunu tek kat kıvırarak sade kesime hareket kat.",
     "items": [
-      "3-68fb84c8b803680f",
+      "5-e4e8a4f165cb10aa",
       "7-3ff9fac434de9715"
     ],
     "options": [
       [
+        "5-e4e8a4f165cb10aa",
         "3-68fb84c8b803680f",
+        "7-b5410e175d19d5bf",
         "3-61390d32e195caec",
         "5-7dad30e20a1a72b8",
         "5-b67dab5456b2dff9",
+        "7-2486394e8078adb1",
+        "7-34eea40a6369711f",
+        "7-786b5c41b2d1f850",
         "7-d208b8caa46213f0",
+        "7-dff76410635471f9",
         "7-e40bec5a4dc55762",
+        "7-1bbec5e6d5e041df",
         "7-9271b614f9e8b1c0",
+        "5-b767960689d0af3d",
         "7-895ceffe6b615456",
         "7-ae535ef75b442f6f",
-        "7-51d35654c56855d7",
+        "5-3f2a33304f231c73",
         "7-0dc137f90c6c30a7"
       ],
       [
@@ -362,11 +350,7 @@
         "3-d67e4689a29cf043",
         "3-f1dea2e043521f5b",
         "3-5823dd5bdc1c26fc",
-        "7-23ea89bae70ccc4d",
-        "7-4fcb33e798e410d7",
-        "7-8250443772a95a06",
-        "7-d29e289ba1820ed0",
-        "7-e9c6773e8223f0eb"
+        "7-d29e289ba1820ed0"
       ]
     ]
   },
@@ -400,13 +384,32 @@
     "title": "Şehir turu",
     "note": "Yumuşak üstü pantolonun belirgin paça çizgisiyle dengele.",
     "items": [
-      "3-5b1c85f3fad6d1f5",
+      "3-5ba13e396f6d33b7",
       "6-288ae4d3e4c3db15"
     ],
     "options": [
       [
-        "3-5b1c85f3fad6d1f5",
-        "3-0201a0a6c252195f"
+        "3-5ba13e396f6d33b7",
+        "3-860f13637e59a00b",
+        "7-a78920db3d0f954a",
+        "4-605bf3f5ebb41423",
+        "4-15243e220a6d318f",
+        "4-0a6a64bfb1885a75",
+        "4-0f3df48c0a24fa7a",
+        "4-81019033cee14be4",
+        "4-afb932bd1cc58441",
+        "4-70c86b1dd16e817c",
+        "4-758cc0a5db5eb180",
+        "4-a841b0b05a53c325",
+        "4-b2e5624e945c12d8",
+        "4-4b5e00686c2b9ba4",
+        "4-62b4dafbf12b135c",
+        "7-8487413c62e66b0b",
+        "7-0330c54eb21f4b12",
+        "7-77db0b39f12994ed",
+        "7-d145ed8a86cdea03",
+        "7-939cfa3d21c5cc89",
+        "3-ed1aec0923d86fcb"
       ],
       [
         "6-288ae4d3e4c3db15",
@@ -418,30 +421,13 @@
     "title": "Pazar kahvesi",
     "note": "Benzer dokularla rahat bir takım kur. Ayakkabıda sade bir ton seç.",
     "items": [
-      "6-fdf484707f0d9494",
+      "3-5b1c85f3fad6d1f5",
       "4-b54da310b2455528"
     ],
     "options": [
       [
-        "6-fdf484707f0d9494",
-        "7-213468e39e7ee6d1",
-        "7-0c341e0f9fec5e2c",
-        "3-20b15c5ffc261dfd",
-        "3-db0e1cbac9ac9026",
-        "4-a8708075ebbe63b6",
-        "7-1d2d749526907125",
-        "7-c6554dbebc21d525",
-        "7-e9f53caf81cb5c1d",
-        "7-1ddbfe4efd8809cd",
-        "7-1f0697bf2452c999",
-        "7-b2ca092063c918b1",
-        "7-06b3459e1f70f6a0",
-        "7-426ba172e2e904aa",
-        "7-a227aaace99414c0",
-        "7-dd3231815f74a314",
-        "6-1abe0ad68a779875",
-        "7-6e50fff21844f434",
-        "7-686a0058a38f5e6d"
+        "3-5b1c85f3fad6d1f5",
+        "3-0201a0a6c252195f"
       ],
       [
         "4-b54da310b2455528",
@@ -533,21 +519,29 @@
     "title": "Spor sonrası",
     "note": "Yumuşak alt parçayı sade bir üst ve spor ayakkabıyla tamamla.",
     "items": [
-      "3-68fb84c8b803680f",
+      "5-e4e8a4f165cb10aa",
       "3-ffd2674eb57c9d19"
     ],
     "options": [
       [
+        "5-e4e8a4f165cb10aa",
         "3-68fb84c8b803680f",
+        "7-b5410e175d19d5bf",
         "3-61390d32e195caec",
         "5-7dad30e20a1a72b8",
         "5-b67dab5456b2dff9",
+        "7-2486394e8078adb1",
+        "7-34eea40a6369711f",
+        "7-786b5c41b2d1f850",
         "7-d208b8caa46213f0",
+        "7-dff76410635471f9",
         "7-e40bec5a4dc55762",
+        "7-1bbec5e6d5e041df",
         "7-9271b614f9e8b1c0",
+        "5-b767960689d0af3d",
         "7-895ceffe6b615456",
         "7-ae535ef75b442f6f",
-        "7-51d35654c56855d7",
+        "5-3f2a33304f231c73",
         "7-0dc137f90c6c30a7"
       ],
       [
