@@ -47,12 +47,15 @@ Python 3.12 ile depo kökünde çalıştırabilirsin.
 python -m pip install -r scraper/requirements.txt
 python -m unittest discover -s scraper
 python scraper/sources.py
-python scraper/stores.py
 python scraper/styling.py
 python scraper/catalog.py --bundle
 ```
 
-Bot Flaw Wear için en fazla 45, Manch Collection, Atestudios, Giesto ve Fakemood için mağaza başına 65, Aksesuarix için 4 ürün seçer. Stok ve fiyatı satın almadan önce kontrol et.
+Manch Collection, Atestudios, Giesto ve Fakemood için Shopify akışı 250 kayıtlık sayfalarda ilk boş cevaba kadar okunur. Flaw Wear için Ticimax ürün haritalarındaki tüm adresler taranır. Aksesuarix erkek ve kadın listelerinde son sayfa bağlantısı izlenir. Siteye göre istek aralığı 0,35 saniyedir. Aksesuarix için yayımlanan 30 saniyelik bekleme kullanılır.
+
+Tek mağazayı yenilemek için `python scraper/sources.py 4` kullanılabilir. Sayı `data/brands.json` içindeki marka kimliğidir. Ardından kombinleri ve paket yedeğini yeniden üret. Rapor, ham kayıtları, stoksuz ve hatalı kayıtları ve kaydedilen sayıyı mağaza bazında gösterir. Kaynak okunamazsa ilgili mağazanın önceki kayıtları korunur.
+
+Stok bilgisi kesin olmayan ürünler listede kalır. Fiyat, görsel ve stok mağaza verisinden gelir. Tüm fotoğraflar ayrı ayrı indirilmez. Sipariş öncesinde mağazadan doğrula.
 
 ## Keşfet ve kombin kaynakları
 

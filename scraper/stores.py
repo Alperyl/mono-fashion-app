@@ -1,8 +1,6 @@
 """Shared storefront adapters and validated catalog records."""
 
 import hashlib
-import json
-import re
 import time
 from datetime import date
 import math
@@ -33,15 +31,15 @@ session.headers.update(
 )
 
 
-_locks=defaultdict(Lock)
-_next=defaultdict(float)
+_locks = defaultdict(Lock)
+_next = defaultdict(float)
 
 
 def throttle(url):
-    host=urlsplit(url).hostname
+    host = urlsplit(url).hostname
     with _locks[host]:
-        time.sleep(max(0,_next[host]-time.monotonic()))
-        _next[host]=time.monotonic()+(30 if host==STORES[8] else .35)
+        time.sleep(max(0, _next[host] - time.monotonic()))
+        _next[host] = time.monotonic() + (30 if host == STORES[8] else 0.35)
 
 
 def fetch(url):
@@ -54,23 +52,12 @@ def fetch(url):
                 raise
             time.sleep(2**attempt)
             continue
-        if response.status_code not in (429,500,502,503,504):
+        if response.status_code not in (429, 500, 502, 503, 504):
             break
-        delay=response.headers.get("Retry-After","")
-        time.sleep(int(delay) if delay.isdecimal() else 2**(attempt+1))
+        delay = response.headers.get("Retry-After", "")
+        time.sleep(int(delay) if delay.isdecimal() else 2 ** (attempt + 1))
     response.raise_for_status()
     return response
-
-
-def classify(title):
-    text = title.lower().replace("ı", "i").replace("̇", "")
-    if re.search("kadin|bayan|çocuk", text):
-        return None
-    if re.search("pantolon|jean|eşofman alti|jogger", text):
-        return "Alt Giyim"
-    if re.search("sweat|hoodie|tişört|t-shirt|tisort|gömlek|kazak|triko", text):
-        return "Üst Giyim"
-    return None
 
 
 def cut(title):
@@ -107,60 +94,91 @@ class SoldOut(ValueError):
 
 
 def product(brand, title, url, image, variants):
-    if variants and all(stock is False for _,_,stock in variants):
+    if variants and all(stock is False for _, _, stock in variants):
         raise SoldOut()
-    if not image or not image.startswith('https://') or not urlsplit(image).hostname:
+    if image and image.startswith("//"):
+        image = "https:" + image
+    if not image or not image.startswith("https://") or not urlsplit(image).hostname:
         return None
     if urlsplit(url).hostname != STORES[brand] or not url.startswith("https://"):
         raise ValueError("Unexpected storefront URL")
-    prices=[]
-    sizes=[]
-    for size,price,stock in variants:
+    prices = []
+    sizes = []
+    for size, price, stock in variants:
         if stock is False:
             continue
-        if size and size!='Default Title':
+        if size and size != "Default Title":
             sizes.append(size)
         try:
-            price=float(price)
-        except (ValueError,TypeError):
+            price = float(price)
+        except (ValueError, TypeError):
             continue
-        if math.isfinite(price) and price>0:
+        if math.isfinite(price) and price > 0:
             prices.append(price)
     if not prices:
         return None
-    return normalize(dict(id=f"{brand}-"+hashlib.sha256(url.encode()).hexdigest()[:16],
-        title=title,brand=brand,cut_type=cut(title),fabric='Belirtilmemiş',
-        image_url=image,product_url=url,price=min(prices),
-        sizes=ordered_sizes(sizes) or ['Tek beden'],in_stock=True,added_at=date.today().isoformat()))
+    return normalize(
+        dict(
+            id=f"{brand}-" + hashlib.sha256(url.encode()).hexdigest()[:16],
+            title=title,
+            brand=brand,
+            cut_type=cut(title),
+            fabric="Belirtilmemiş",
+            image_url=image,
+            product_url=url,
+            price=min(prices),
+            sizes=ordered_sizes(sizes) or ["Belirtilmemiş"],
+            in_stock=True,
+            added_at=date.today().isoformat(),
+        )
+    )
 
 
 def shopify_pages(brand):
-    seen=set()
-    page=1
+    seen = set()
+    page = 1
     while True:
-        url=f'https://{STORES[brand]}/products.json?limit=250&page={page}'
-        batch=fetch(url).json()['products']
-        if not isinstance(batch,list):
-            raise ValueError('Invalid product page')
+        url = f"https://{STORES[brand]}/products.json?limit=250&page={page}"
+        batch = fetch(url).json()["products"]
+        if not isinstance(batch, list):
+            raise ValueError("Invalid product page")
         if not batch:
             break
-        before=len(seen)
+        before = len(seen)
         for row in batch:
-            if row['id'] not in seen:
-                seen.add(row['id'])
+            if row["id"] not in seen:
+                seen.add(row["id"])
                 yield row
-        if len(seen)==before:
-            raise ValueError(f'Repeated page {page}')
-        page+=1
+        if len(seen) == before:
+            raise ValueError(f"Repeated page {page}")
+        page += 1
 
 
-def shopify(row,brand):
-    url=f"https://{STORES[brand]}/products/"+quote(row['handle'],safe='-%')
-    options={o['name'].lower():o for o in row.get('options',[])}
-    size=options.get('beden') or options.get('size') or {}
-    color=options.get('renk') or options.get('color') or {}
-    variants=[(v.get("option"+str(size.get("position",1))),v.get('price'),v.get('available')) for v in row['variants']]
-    image=next((im['src'] for im in row.get('images',[]) if im.get('src')),None)
-    p=product(brand,row['title'],url,image,variants)
+def shopify(row, brand):
+    url = f"https://{STORES[brand]}/products/" + quote(row["handle"], safe="-%")
+    options = {o["name"].lower(): o for o in row.get("options", [])}
+    size = options.get("beden") or options.get("size") or {}
+    color = options.get("renk") or options.get("color") or {}
+    variants = [
+        (
+            v.get("option" + str(size.get("position", 1))),
+            v.get("price"),
+            v.get("available"),
+        )
+        for v in row["variants"]
+    ]
+    image = next((im["src"] for im in row.get("images", []) if im.get("src")), None)
+    if not image:
+        image = next(
+            (
+                v["featured_image"]["src"]
+                for v in row["variants"]
+                if (v.get("featured_image") or {}).get("src")
+            ),
+            None,
+        )
+    p = product(brand, row["title"], url, image, variants)
     if p:
-        return normalize(p,row.get('product_type',''),row.get('tags',[]),color.get('values',[]))
+        return normalize(
+            p, row.get("product_type", ""), row.get("tags", []), color.get("values", [])
+        )

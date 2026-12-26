@@ -214,10 +214,19 @@ def build(products):
 
 if __name__ == "__main__":
     products = json.loads((DATA / "products.json").read_text())
+    for item in products:
+        item.pop("rate_date", None)
+        item.pop("url", None)  # Legacy samples use the link from brands.json.
     outfits = build(products)
     if len(outfits) < 8:
         raise ValueError("Yeterli eşleşme yok, önceki katalog korunuyor")
     for name, rows in [("products", products), ("outfits", outfits)]:
         (DATA / f"{name}.json").write_text(
-            json.dumps(rows, ensure_ascii=False, separators=(",",":") if len(products)>1000 else None, indent=None if len(products)>1000 else 2) + "\n"
+            json.dumps(
+                rows,
+                ensure_ascii=False,
+                separators=(",", ":") if len(products) > 1000 else None,
+                indent=None if len(products) > 1000 else 2,
+            )
+            + "\n"
         )
