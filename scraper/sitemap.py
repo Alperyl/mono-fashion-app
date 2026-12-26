@@ -126,7 +126,7 @@ def accessories():
     from urllib.parse import parse_qs
 
     root = "https://www.aksesuarix.com"
-    rate = None
+    rates = {}
     seen = set()
     for category in ("erkek", "kadin"):
         page = last = 1
@@ -155,19 +155,36 @@ def accessories():
                     continue
                 seen.add(target)
                 img = link.select_one("img")
+                price_box = card.select_one(".price") or card
                 price = re.search(
-                    r"([\d.]+,\d\d)\s*([₺$]|TL)", card.get_text(" ", strip=True)
+                    r"([0-9.,]+[.,]\d{2})\s*(₺|TL|TRY|USD|EUR|GBP|[$€£])",
+                    price_box.get_text(" ", strip=True),
+                    re.I,
                 )
                 if not price or not img:
+                    if page == 1 and card is cards[0]:
+                        print(
+                            "::warning::Eksik fiyat veya fotoğraf",
+                            price_box.get_text(" ", strip=True)[:120],
+                        )
                     yield None
                     continue
-                amount = float(price[1].replace(".", "").replace(",", "."))
-                if price[2] == "$":
-                    if rate is None:
-                        rate = fetch(
-                            "https://api.frankfurter.dev/v1/latest?base=USD&symbols=TRY"
-                        ).json()
-                    amount = round(amount * rate["rates"]["TRY"], 2)
+                digits = price[1]
+                amount = float(re.sub("[.,]", "", digits[:-3]) + "." + digits[-2:])
+                currency = {
+                    "$": "USD",
+                    "€": "EUR",
+                    "£": "GBP",
+                    "₺": "TRY",
+                    "TL": "TRY",
+                }.get(price[2].upper(), price[2].upper())
+                original = amount
+                if currency != "TRY":
+                    if currency not in rates:
+                        rates[currency] = fetch(
+                            f"https://api.frankfurter.dev/v1/latest?base={currency}&symbols=TRY"
+                        ).json()["rates"]["TRY"]
+                    amount = round(amount * rates[currency], 2)
                 sizes = [
                     s.get_text(strip=True)
                     for s in card.select("option:not([disabled])")
@@ -179,15 +196,11 @@ def accessories():
                     title,
                     target,
                     urljoin(root, image) if image else None,
-                    [(s, amount, None) for s in sizes or ["Belirtilmemiş"]],
+                    [(s, amount, None) for s in sizes or [None]],
                 )
                 if p:
                     normalize(p, category)
-                    if price[2] == "$":
-                        p.update(
-                            price_usd=float(
-                                price[1].replace(".", "").replace(",", ".")
-                            ),
-                        )
+                    if currency == "USD":
+                        p["price_usd"] = original
                 yield p
             page += 1
