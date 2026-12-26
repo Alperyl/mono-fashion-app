@@ -20,7 +20,7 @@ def inspect(brand):
         if re.search("yeni|drop|new-|kombin|lookbook|takim|en-cok|best-seller", a, re.I)
     ]
     print(
-        "::notice::",
+        "Vitrin",
         brand,
         campaigns[:12],
         [h.get_text(strip=True)[:45] for h in soup.select("h1,h2")][:10],
@@ -51,5 +51,5 @@ def inspect(brand):
         except OSError:
             continue
         break
-    print("::notice::", brand, len(result), "storefront cards", list(result)[:3])
+    print("Vitrin", brand, len(result), "storefront cards", list(result)[:3])
     return result

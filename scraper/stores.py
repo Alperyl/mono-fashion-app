@@ -9,7 +9,8 @@ import math
 from urllib.parse import urlsplit, quote
 
 import requests
-from bs4 import BeautifulSoup
+from threading import Lock
+from collections import defaultdict
 
 
 from normalize import normalize
@@ -32,9 +33,20 @@ session.headers.update(
 )
 
 
+_locks=defaultdict(Lock)
+_next=defaultdict(float)
+
+
+def throttle(url):
+    host=urlsplit(url).hostname
+    with _locks[host]:
+        time.sleep(max(0,_next[host]-time.monotonic()))
+        _next[host]=time.monotonic()+(30 if host==STORES[8] else .35)
+
+
 def fetch(url):
     for attempt in range(5):
-        time.sleep(0.4)
+        throttle(url)
         try:
             response = session.get(url, timeout=30)
         except (requests.Timeout, requests.ConnectionError):

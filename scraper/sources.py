@@ -38,12 +38,12 @@ def collect(brand, candidates, parse, featured):
 
 def scan(brand):
     try:
-        featured=inspect(brand)
+        featured=inspect(brand) if brand!=8 else {}
     except OSError:
         featured={}
     if brand in (3,8):
-        from sitemap import scan_products
-        return scan_products(brand,featured)
+        from sitemap import flaw_records, accessories, decode
+        return collect(brand,flaw_records() if brand==3 else accessories(),decode,featured)
     return collect(brand,shopify_pages(brand),lambda row:shopify(row,brand),featured)
 
 

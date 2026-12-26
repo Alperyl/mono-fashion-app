@@ -2,7 +2,7 @@ name: Günlük mağaza kataloğu
 on:
   push:
     branches: [main]
-    paths: [scraper/sitemap.py]
+    paths: [scraper/sources.py]
   schedule:
     - cron: '17 4 * * *'
   workflow_dispatch:
@@ -15,7 +15,7 @@ jobs:
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -23,4 +23,15 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r scraper/requirements.txt
       - run: python -m unittest discover -s scraper
-      - run: python scraper/sitemap.py
+      - run: |
+          python scraper/sources.py
+      - run: python scraper/styling.py
+      - run: python scraper/catalog.py --bundle
+      - name: Katalog değişikliklerini yayımla
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/products.json mobile/assets/products.json data/outfits.json mobile/assets/outfits.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Mağaza kataloğunu güncelle'
+          git push origin HEAD:main
