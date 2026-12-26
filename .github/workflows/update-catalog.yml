@@ -1,8 +1,5 @@
 name: Günlük mağaza kataloğu
 on:
-  push:
-    branches: [main]
-    paths: [scraper/sitemap.py]
   schedule:
     - cron: '17 4 * * *'
   workflow_dispatch:
@@ -23,7 +20,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r scraper/requirements.txt
       - run: python -m unittest discover -s scraper
-      - run: python -u scraper/sources.py 8
+      - run: python -u scraper/sources.py
       - run: python scraper/styling.py
       - run: python scraper/catalog.py --bundle
       - name: Katalog değişikliklerini yayımla

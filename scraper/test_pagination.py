@@ -105,6 +105,22 @@ class FeedTests(unittest.TestCase):
         get.side_effect = [response(1), response(2), response(2)]
         self.assertEqual([p["price"] for p in accessories()], [1259.95, 1259.95])
 
+    @patch("sitemap.fetch")
+    def test_discounted_usd_listing(self, get):
+        card = SimpleNamespace(content=b"""
+            <div class="product-item" data-id="123">
+            <a class="image-inner" href="/u/123/jacket?c=1">
+            <img data-src="//cdn.aksesuarix.com/photo.webp" src="/spacer.gif" alt="Ceket">
+            </a>
+            <div class="price"><div>52,50 <span>$</span></div><div>75,00 $</div></div>
+            </div>""")
+        get.side_effect = [card, Mock(json=lambda: {"rates": {"TRY": 40}}), card]
+        (item,) = accessories()
+        self.assertEqual(item["price"], 2100)
+        self.assertEqual(item["price_usd"], 52.5)
+        self.assertEqual(item["image_url"], "https://cdn.aksesuarix.com/photo.webp")
+        self.assertEqual(item["sizes"], ["Belirtilmemiş"])
+
     def test_report(self):
         def parse(i):
             return product(
