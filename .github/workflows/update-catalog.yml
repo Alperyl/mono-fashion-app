@@ -26,10 +26,16 @@ jobs:
       - run: |
           cd scraper
           python - <<'PY'
-          from bs4 import BeautifulSoup
+          import sitemap
+          from unittest.mock import patch
           from stores import fetch
-          soup = BeautifulSoup(fetch("https://www.aksesuarix.com/erkek?sayfa=1").content, "html.parser", from_encoding="utf-8")
-          card = ' '.join(str(soup.select_one(".product-item[data-id]")).split())
-          for i in range(0,min(4800,len(card)),600):
-              print(f"::notice::{i} {card[i:i+600]}")
+          response=fetch("https://www.aksesuarix.com/erkek?sayfa=1")
+          with patch('sitemap.fetch', side_effect=lambda url: response if 'aksesuarix.com' in url else fetch(url)), patch('sitemap.product', wraps=sitemap.product) as prod:
+              rows=sitemap.accessories()
+              item=next(rows)
+              print("::notice::",item,prod.call_args)
+              from bs4 import BeautifulSoup
+              soup = BeautifulSoup(response.content,"html.parser",from_encoding="utf-8")
+              card = soup.select_one(".product-item[data-id]")
+              print("::notice::",repr(card.get_text(" ",strip=True)),card.select_one('a.image-inner[href] img'))
           PY
