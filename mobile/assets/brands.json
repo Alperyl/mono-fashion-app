@@ -61,5 +61,12 @@
     "url": "https://www.aksesuarix.com/",
     "theme": "lab",
     "size_offset": 0
+  },
+  {
+    "id": 9,
+    "name": "VOIDTR",
+    "url": "https://voidtr.com/",
+    "theme": "zine",
+    "size_offset": 0
   }
 ]

@@ -16,7 +16,7 @@ def validate(brands, products, outfits):
             raise ValueError(message)
 
     names = {b["id"]: b["name"] for b in brands}
-    require(len(names) == len(brands) == 9, "Markalar eksik veya yinelenmiş")
+    require(len(names) == len(brands), "Markalar eksik veya yinelenmiş")
     ids = {p["id"] for p in products}
     require(len(ids) == len(products), "Ürün kodları benzersiz olmalı")
     require(set(names) == {p["brand"] for p in products}, "Marka eşleşmesi hatalı")

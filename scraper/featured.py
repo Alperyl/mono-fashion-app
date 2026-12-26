@@ -29,6 +29,7 @@ def inspect(brand):
     def cards(page):
         selector = {
             3: ".productItem a[href], a.detailLink[href], .productName a[href]",
+            9: 'a[href^="/"], a[href^="https://voidtr.com/"]',
             8: 'a[href*="/u/"]',
         }.get(brand, 'a[href*="/products/"]')
         return [key(a["href"]) for a in page.select(selector) if key(a["href"])]
@@ -37,7 +38,7 @@ def inspect(brand):
     for link in campaigns:
         url = urljoin(root, link)
         if urlsplit(url).hostname != STORES[brand] or not re.search(
-            "yeni-gelen|new-drop|new-in|new-arrival|yeni-sezon|yeni-koleksiyon",
+            r"/(?:kadin-)?yeni/?$|yeni-gelen|new-drop|new-in|new-arrival|yeni-sezon|yeni-koleksiyon",
             link,
             re.I,
         ):
@@ -50,6 +51,7 @@ def inspect(brand):
             )
         except OSError:
             continue
-        break
+        if brand != 9:
+            break
     print("Vitrin", brand, len(result), "storefront cards", list(result)[:3])
     return result

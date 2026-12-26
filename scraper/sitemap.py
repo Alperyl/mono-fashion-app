@@ -4,7 +4,7 @@ from xml.etree import ElementTree
 from urllib.parse import urlsplit, urljoin
 import json
 import re
-from stores import fetch, product
+from stores import STORES, fetch, product
 from normalize import normalize
 
 
@@ -41,7 +41,7 @@ def availability(offer):
     return True if state == "InStock" else None
 
 
-def parse_detail(url, html):
+def structured_products(html):
     for raw in re.findall(
         r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
         html,
@@ -51,57 +51,119 @@ def parse_detail(url, html):
             obj = json.loads(raw.strip(), strict=False)
         except ValueError:
             continue
+        if not isinstance(obj, (dict, list)):
+            continue
         for row in obj if isinstance(obj, list) else obj.get("@graph", [obj]):
+            if not isinstance(row, dict):
+                continue
             if row.get("@type") not in ("ProductGroup", "Product"):
                 continue
-            variants = []
-            image = row.get("image")
-            for variant in row.get("hasVariant") or [row]:
-                image = image or variant.get("image")
-                offers = variant.get("offers") or row.get("offers") or {}
-                for offer in offers if isinstance(offers, list) else [offers]:
-                    price = offer.get("price") or offer.get("lowPrice")
-                    variants.append((variant.get("size"), price, availability(offer)))
-            if isinstance(image, list):
-                image = next(iter(image), None)
-            if isinstance(image, dict):
-                image = image.get("url")
-            p = product(
-                3,
-                row["name"],
-                urljoin(url, row.get("url") or url),
-                urljoin(url, image) if image else None,
-                variants,
+            yield row
+
+
+def parse_voidtr(url, html):
+    """Join ikas public offers with sizes by variant ID, independent of order."""
+    from urllib.parse import parse_qs
+
+    marker = re.search(r"window\.__IKAS_DATA__\s*=\s*", html)
+    if not marker:
+        raise ValueError("İkas ürün bilgisi bulunamadı")
+    data, _ = json.JSONDecoder().raw_decode(html, marker.end())
+    info = data["pageSpecificData"] or {}
+    categories = [
+        name
+        for c in info.get("categories") or []
+        for name in [c["name"], *(c.get("categoryPath") or [])]
+    ]
+    tags = [t["name"] for t in info.get("tags") or []]
+    values = {}
+    for group in info.get("variantTypes") or []:
+        kind = group["variantType"]
+        for value in kind["values"]:
+            values[value["id"]] = (kind["name"].lower(), value["name"])
+    options = {
+        v["id"]: dict(
+            values[x["id"]] for x in v.get("variantValues") or [] if x["id"] in values
+        )
+        for v in info["variants"]
+    }
+    for row in structured_products(html):
+        variants = []
+        colors = []
+        offers = row.get("offers") or []
+        for offer in offers if isinstance(offers, list) else [offers]:
+            vid = parse_qs(urlsplit(offer.get("url", "")).query).get("vid", [""])[0]
+            choices = options.get(vid, {})
+            stock = availability(offer)
+            price = (
+                offer.get("price")
+                if offer.get("priceCurrency", "TRY") == "TRY"
+                else None
             )
-            if p:
-                return normalize(
-                    p, row.get("category", ""), variant=row.get("color", "")
-                )
+            variants.append((choices.get("beden") or choices.get("size"), price, stock))
+            if stock is not False:
+                colors.append(choices.get("renk") or choices.get("color"))
+        image = row.get("image")
+        if isinstance(image, list):
+            image = next(iter(image), None)
+        p = product(9, row["name"], url, image, variants)
+        if p:
+            return normalize(p, categories, tags, colors)
     return None
 
 
-def flaw_records():
+def parse_detail(url, html):
+    for row in structured_products(html):
+        variants = []
+        image = row.get("image")
+        for variant in row.get("hasVariant") or [row]:
+            image = image or variant.get("image")
+            offers = variant.get("offers") or row.get("offers") or {}
+            for offer in offers if isinstance(offers, list) else [offers]:
+                price = offer.get("price") or offer.get("lowPrice")
+                variants.append((variant.get("size"), price, availability(offer)))
+        if isinstance(image, list):
+            image = next(iter(image), None)
+        if isinstance(image, dict):
+            image = image.get("url")
+        p = product(
+            3,
+            row["name"],
+            urljoin(url, row.get("url") or url),
+            urljoin(url, image) if image else None,
+            variants,
+        )
+        if p:
+            return normalize(p, row.get("category", ""), variant=row.get("color", ""))
+    return None
+
+
+def sitemap_records(brand):
     from concurrent.futures import ThreadPoolExecutor
     import requests
 
-    links = list(sitemap_urls("https://www.flawwears.com/sitemap.xml"))
+    parser = parse_voidtr if brand == 9 else parse_detail
+    links = list(sitemap_urls(f"https://{STORES[brand]}/sitemap.xml"))
     if not links:
         raise ValueError("Ürün haritası boş")
-    print("Ticimax ürün URL sayısı:", len(links), flush=True)
+    print(STORES[brand], "ürün URL sayısı:", len(links), flush=True)
 
     def detail(url):
         try:
             r = fetch(url)
-            return parse_detail(url, r.content.decode("utf-8", "replace"))
+            return parser(url, r.content.decode("utf-8", "replace"))
+        except requests.TooManyRedirects:
+            print("Yönlendirme döngüsü", url)
+            return None
         except requests.HTTPError as e:
-            if e.response.status_code in (404, 410):
+            if e.response.status_code in (400, 404, 410):
                 return None
             raise
 
     with ThreadPoolExecutor(5) as pool:
         for i, result in enumerate(pool.map(wrapped(detail), links), 1):
             if i % 250 == 0:
-                print("Flaw Wear", i, "/", len(links), flush=True)
+                print(STORES[brand], i, "/", len(links), flush=True)
             yield result
 
 
@@ -109,8 +171,10 @@ def wrapped(fn):
     def capture(arg):
         try:
             return fn(arg)
-        except (ValueError, KeyError, TypeError, IndexError) as exc:
-            return exc
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+            if isinstance(exc, AttributeError):
+                return ValueError(str(exc))
+            return exc.with_traceback(None)
 
     return capture
 

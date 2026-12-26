@@ -23,6 +23,11 @@ const groups = {
 };
 typedef Selection = Map<String, Set<dynamic>>;
 
+bool matchesGender(String product, String selected) =>
+    selected == 'Tümü' ||
+    product == selected ||
+    (product == 'Unisex' && (selected == 'Erkek' || selected == 'Kadın'));
+
 bool inRange(num price, RangeValues range) =>
     price >= range.start && price <= range.end;
 String rangeLabel(RangeValues r) => '${r.start.round()} ₺ – ${r.end.round()} ₺';
@@ -33,7 +38,9 @@ List<RowData> filtered(List<RowData> rows, Selection filters, int order) {
         (p) => filters.entries.every(
           (e) =>
               e.value.isEmpty ||
-              (e.key == 'price'
+              (e.key == 'gender'
+                  ? e.value.any((g) => matchesGender(p['gender'], g))
+                  : e.key == 'price'
                   ? inRange(p['price'], e.value.single)
                   : e.key == 'cut_type'
                   ? e.value.contains(fitOf(p))

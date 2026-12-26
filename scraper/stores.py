@@ -21,6 +21,7 @@ STORES = {
     6: "giesto.com",
     7: "www.fakemood.com",
     8: "www.aksesuarix.com",
+    9: "voidtr.com",
 }
 session = requests.Session()
 session.headers.update(

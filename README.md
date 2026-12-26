@@ -1,6 +1,6 @@
 # MONO
 
-Türkiye için Türkçe Flutter moda kataloğu. Dokuz mağaza, kategoriye göre filtrelenebilen bir katalog ve 24 hazır kombin içerir. Ürün silüetleri cihazda çizilir. Veritabanı veya ücretli servis gerekmez.
+Türkiye için Türkçe Flutter moda kataloğu. On mağaza, kategoriye göre filtrelenebilen bir katalog ve 24 hazır kombin içerir. Ürün silüetleri cihazda çizilir. Veritabanı veya ücretli servis gerekmez.
 
 ## APK indir
 
@@ -30,6 +30,8 @@ flutter build apk --release
 
 ## Katalog ve kullanım
 
+- Erkek ve Kadın filtreleri Unisex ürünleri de gösterir. Unisex tek başına seçildiğinde sadece bu ürünler listelenir.
+
 - `data/` ana kaynaktır. Düzenledikten sonra kökte `python3 scraper/catalog.py --bundle` ile doğrula ve `mobile/assets/` yedeğini yenile. Actions bunu her derlemede yapar.
 - Uygulama önce paketli veriyi açar. Ürün listesini [GitHub üzerinden](https://raw.githubusercontent.com/Alperyl/mono-fashion-app/main/data/products.json) yeniler. İndirme veya doğrulama başarısız olursa paketli veriyi korur. GitHub Pages gerekmez.
 - Doğrulanmış fotoğraflı ürünlerde **Mağazada Gör** bağlantısı harici tarayıcıda açılır. Örnek etiketli kartlar temsili ürünlerdir ve mağaza ana sayfasını açar. İnternet yoksa görsel yerine ürün çizimi gösterilir. Beden önerileri yaklaşık değerlerdir.
@@ -51,7 +53,7 @@ python scraper/styling.py
 python scraper/catalog.py --bundle
 ```
 
-Manch Collection, Atestudios, Giesto ve Fakemood için Shopify akışı 250 kayıtlık sayfalarda ilk boş cevaba kadar okunur. Flaw Wear için Ticimax ürün haritalarındaki tüm adresler taranır. Aksesuarix erkek ve kadın listelerinde son sayfa bağlantısı izlenir. Siteye göre istek aralığı 0,35 saniyedir. Aksesuarix için yayımlanan 30 saniyelik bekleme kullanılır.
+Manch Collection, Atestudios, Giesto ve Fakemood için Shopify akışı 250 kayıtlık sayfalarda ilk boş cevaba kadar okunur. Flaw Wear (Ticimax) ve VOIDTR (ikas) için ürün haritalarındaki tüm adresler taranır. VOIDTR fiyat ve stok bilgisi, ürün sayfasındaki varyant kimliği üzerinden beden ve renkle eşleştirilir. Aksesuarix erkek ve kadın listelerinde son sayfa bağlantısı izlenir. Siteye göre istek aralığı 0,35 saniyedir. Aksesuarix için yayımlanan 30 saniyelik bekleme kullanılır.
 
 Tek mağazayı yenilemek için `python scraper/sources.py 4` kullanılabilir. Sayı `data/brands.json` içindeki marka kimliğidir. Ardından kombinleri ve paket yedeğini yeniden üret. Rapor, ham kayıtları, stoksuz ve hatalı kayıtları ve kaydedilen sayıyı mağaza bazında gösterir. Kaynak okunamazsa ilgili mağazanın önceki kayıtları korunur.
 

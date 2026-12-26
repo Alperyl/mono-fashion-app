@@ -400,7 +400,7 @@ class _HomeState extends State<Home> {
   );
   Widget categories() {
     final rows = catalog.products
-        .where((p) => gender == 'Tümü' || gender == p['gender'])
+        .where((p) => matchesGender(p['gender'], gender))
         .toList();
     final names = {
       allProducts,

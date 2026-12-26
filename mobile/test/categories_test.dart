@@ -30,6 +30,14 @@ void main() {
       'cut_type': 'Boxy',
     },
   ];
+  test('Unisex iki bölümde de görünür ve tek başına seçilebilir', () {
+    List<RowData> select(Set<String> values) =>
+        filtered(rows, {'gender': values}, 0);
+    expect(select({'Erkek'}), [rows[0], rows[1]]);
+    expect(select({'Kadın'}), [rows[1], rows[2]]);
+    expect(select({'Unisex'}), [rows[1]]);
+    expect(select({'Kadın', 'Erkek'}), rows);
+  });
   test('Grup içinde veya, gruplar arasında ve', () {
     final filters = <String, Set<dynamic>>{
       'gender': {'Unisex', 'Erkek'},
@@ -70,7 +78,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Erkek'));
     await tester.pumpAndSettle();
-    expect(find.text('Uygula (1 ürün göster)'), findsOneWidget);
+    expect(find.text('Uygula (2 ürün göster)'), findsOneWidget);
     await tester.tap(find.text('Temizle'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Uygula (3 ürün göster)'));

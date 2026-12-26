@@ -3,7 +3,7 @@
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
-from stores import DATA, SoldOut, shopify, shopify_pages
+from stores import DATA, STORES, SoldOut, shopify, shopify_pages
 from featured import inspect, key
 
 HEADER = "Mağaza Adı | Bulunan Ham Ürün | Elenen (Stoksuz/Hatalı) | Kaydedilen Ürün"
@@ -44,11 +44,14 @@ def scan(brand):
         featured = inspect(brand) if brand != 8 else {}
     except OSError:
         featured = {}
-    if brand in (3, 8):
-        from sitemap import flaw_records, accessories, decode
+    if brand in (3, 8, 9):
+        from sitemap import sitemap_records, accessories, decode
 
         return collect(
-            brand, flaw_records() if brand == 3 else accessories(), decode, featured
+            brand,
+            accessories() if brand == 8 else sitemap_records(brand),
+            decode,
+            featured,
         )
     return collect(
         brand, shopify_pages(brand), lambda row: shopify(row, brand), featured
@@ -83,4 +86,4 @@ def refresh(brands):
 
 
 if __name__ == "__main__":
-    refresh([int(x) for x in sys.argv[1:]] or [3, 4, 5, 6, 7, 8])
+    refresh([int(x) for x in sys.argv[1:]] or list(STORES))

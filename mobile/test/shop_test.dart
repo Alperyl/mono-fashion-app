@@ -32,7 +32,7 @@ void main() {
       final rows = filtered(catalog.products, selected, 1);
       expect(rows, contains(p));
       for (final q in rows) {
-        if (mask & 1 != 0) expect(q['gender'], p['gender']);
+        if (mask & 1 != 0) expect(q['gender'], anyOf(p['gender'], 'Unisex'));
         if (mask & 2 != 0) expect(q['brand'], p['brand']);
         if (mask & 4 != 0) expect(q['color'], p['color']);
         if (mask & 8 != 0) expect(q['sizes'], contains(values[3]));
@@ -104,7 +104,8 @@ void main() {
       await t.pumpAndSettle();
     }
     final rows = t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
-    expect(rows.every((p) => p['gender'] == 'Erkek'), isTrue);
+    expect(rows.any((p) => p['gender'] == 'Kadın'), isFalse);
+    expect(rows.any((p) => p['gender'] == 'Unisex'), isTrue);
     expect(rows.first['price'], lessThanOrEqualTo(rows.last['price']));
     await t.tap(find.byIcon(Icons.close));
     await t.pumpAndSettle();

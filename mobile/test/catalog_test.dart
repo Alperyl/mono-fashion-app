@@ -25,7 +25,8 @@ void main() {
   });
   test('Yerel katalog, tarih sırası ve değiştirilebilir parçalar', () async {
     final c = await Catalog.load();
-    expect(c.brands, hasLength(9));
+    expect(c.brand(9)['name'], 'VOIDTR');
+    expect(c.products.any((p) => p['brand'] == 9), isTrue);
     expect(
       c.products.map((p) => p['cut_type']).toSet(),
       containsAll(cuts.keys.where((key) => !['Regular', 'Boxy'].contains(key))),
