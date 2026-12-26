@@ -1,16 +1,16 @@
-"""Refresh a bounded selection from the two public men's storefronts."""
+"""Shared storefront adapters and validated catalog records."""
 
 import hashlib
 import json
 import re
 import time
 from datetime import date
-from io import BytesIO
-from urllib.parse import urljoin, urlsplit
+import math
+from urllib.parse import urlsplit, quote
 
 import requests
 from bs4 import BeautifulSoup
-from PIL import Image
+
 
 from normalize import normalize
 from catalog import DATA
@@ -33,8 +33,19 @@ session.headers.update(
 
 
 def fetch(url):
-    time.sleep(0.35)
-    response = session.get(url, timeout=18)
+    for attempt in range(5):
+        time.sleep(0.4)
+        try:
+            response = session.get(url, timeout=30)
+        except (requests.Timeout, requests.ConnectionError):
+            if attempt == 4:
+                raise
+            time.sleep(2**attempt)
+            continue
+        if response.status_code not in (429,500,502,503,504):
+            break
+        delay=response.headers.get("Retry-After","")
+        time.sleep(int(delay) if delay.isdecimal() else 2**(attempt+1))
     response.raise_for_status()
     return response
 
@@ -79,190 +90,65 @@ def ordered_sizes(values):
     return sorted({str(s).strip().upper() for s in values}, key=rank)
 
 
+class SoldOut(ValueError):
+    pass
+
+
 def product(brand, title, url, image, variants):
-    if urlsplit(url).hostname.removeprefix("www.") != STORES[brand].removeprefix(
-        "www."
-    ):
+    if variants and all(stock is False for _,_,stock in variants):
+        raise SoldOut()
+    if not image or not image.startswith('https://') or not urlsplit(image).hostname:
         return None
-    if not url.startswith("https://") or not image.startswith("https://"):
-        return None
-    variants = [
-        (str(s).strip(), float(p), stock)
-        for s, p, stock in variants
-        if s and s != "Default Title" and p and isinstance(stock, bool)
-    ]
-    if not variants:
-        return None
-    available = [v for v in variants if v[2]]
-    selected = available or variants
-    with Image.open(BytesIO(fetch(image).content)) as photo:
-        if max(photo.size) < 600 or photo.format not in ("JPEG", "PNG", "WEBP"):
-            return None
-        photo.verify()
-    return normalize(
-        dict(
-            id=f"{brand}-" + hashlib.sha256(url.encode()).hexdigest()[:16],
-            title=title,
-            brand=brand,
-            category=classify(title),
-            cut_type=cut(title),
-            fabric="Belirtilmemiş",
-            gsm=None,
-            image_url=image,
-            product_url=url,
-            price=min(v[1] for v in selected),
-            sizes=ordered_sizes(v[0] for v in selected),
-            in_stock=bool(available),
-            added_at=date.today().isoformat(),
-        )
-    )
-
-
-def shopify(row, brand=4):
-    url = "https://" + STORES[brand] + "/products/" + row["handle"]
-    response = fetch(url)
-    from urllib.parse import unquote
-
-    if unquote(urlsplit(response.url).path) != urlsplit(url).path:
-        return None
-    index = next(
-        (
-            o["position"]
-            for o in row["options"]
-            if o["name"].lower() in ("beden", "size")
-        ),
-        1,
-    )
-    variants = [
-        (v[f"option{index}"], v["price"], v["available"]) for v in row["variants"]
-    ]
-    p = product(brand, row["title"], response.url, row["images"][0]["src"], variants)
-    if p:
-        color = next(
-            (
-                o["values"][0]
-                for o in row["options"]
-                if o["name"].lower() in ("renk", "color")
-            ),
-            "",
-        )
-        return normalize(p, row.get("product_type", ""), row.get("tags", []), color)
-
-
-def flaw(featured=()):
-    root = "https://www.flawwears.com/"
-    seen = set()
-    for slug in featured:
-        url = root + slug
-        if url not in seen:
-            seen.add(url)
-            yield url
-    groups = []
-    for path in ("erkek-pantolon", "erkek/ust-giyim/sweatshirt", "erkek-tisort"):
-        soup = BeautifulSoup(
-            fetch(root + path).content, "html.parser", from_encoding="utf-8"
-        )
-        group = []
-        for a in soup.select(
-            ".productItem a[href], a.detailLink[href], .productName a[href]"
-        ):
-            url = urljoin(root, a["href"]).split("?")[0].split("#")[0]
-            if urlsplit(url).hostname == STORES[3] and url not in seen:
-                group.append(url)
-                seen.add(url)
-        groups.append(group)
-    for i in range(18):
-        for group in groups:
-            if len(group) > i:
-                yield group[i]
-
-
-def ticimax(url):
-    soup = BeautifulSoup(fetch(url).content, "html.parser", from_encoding="utf-8")
-    for script in soup.select('script[type="application/ld+json"]'):
-        group = json.loads(script.get_text(), strict=False)
-        if not isinstance(group, dict) or not group.get("hasVariant"):
+    if urlsplit(url).hostname != STORES[brand] or not url.startswith("https://"):
+        raise ValueError("Unexpected storefront URL")
+    prices=[]
+    sizes=[]
+    for size,price,stock in variants:
+        if stock is False:
             continue
-        variants = []
-        for v in group["hasVariant"]:
-            offer = v["offers"]
-            if isinstance(offer, list):
-                offer = offer[0]
-            stock = offer.get("availability", "").split("/")[-1]
-            if (
-                stock in ("InStock", "OutOfStock", "SoldOut")
-                and offer.get("priceCurrency") == "TRY"
-            ):
-                variants.append((v.get("size"), offer["price"], stock == "InStock"))
-        if not variants:
-            print(
-                "::warning::Variant fields",
-                list(group["hasVariant"][0]),
-                list(offer),
-                stock,
-            )
-        p = product(3, group["name"], group["url"], group["image"][0], variants)
-        if p:
-            return normalize(
-                p, group.get("category", ""), variant=group.get("color", "")
-            )
-
-
-def collect(source, adapter):
-    rows = {}
-    for i, candidate in enumerate(source):
-        if i >= 70:
-            break
+        if size and size!='Default Title':
+            sizes.append(size)
         try:
-            p = adapter(candidate)
-            if p:
-                rows[p["id"]] = p
-        except (
-            requests.RequestException,
-            ValueError,
-            KeyError,
-            IndexError,
-            TypeError,
-            OSError,
-        ) as exc:
-            if i < 4:
-                print(
-                    "::warning::", adapter.__name__, type(exc).__name__, str(exc)[:120]
-                )
-        if len(rows) >= 45:
+            price=float(price)
+        except (ValueError,TypeError):
+            continue
+        if math.isfinite(price) and price>0:
+            prices.append(price)
+    if not prices:
+        return None
+    return normalize(dict(id=f"{brand}-"+hashlib.sha256(url.encode()).hexdigest()[:16],
+        title=title,brand=brand,cut_type=cut(title),fabric='Belirtilmemiş',
+        image_url=image,product_url=url,price=min(prices),
+        sizes=ordered_sizes(sizes) or ['Tek beden'],in_stock=True,added_at=date.today().isoformat()))
+
+
+def shopify_pages(brand):
+    seen=set()
+    page=1
+    while True:
+        url=f'https://{STORES[brand]}/products.json?limit=250&page={page}'
+        batch=fetch(url).json()['products']
+        if not isinstance(batch,list):
+            raise ValueError('Invalid product page')
+        if not batch:
             break
-    return list(rows.values())
+        before=len(seen)
+        for row in batch:
+            if row['id'] not in seen:
+                seen.add(row['id'])
+                yield row
+        if len(seen)==before:
+            raise ValueError(f'Repeated page {page}')
+        page+=1
 
 
-def main():
-    path = DATA / "products.json"
-    old = json.loads(path.read_text())
-    dates = {p["id"]: p["added_at"] for p in old}
-    rows = []
-    for brand, source, adapter in [(3, flaw, ticimax)]:
-        from featured import inspect, key
-
-        try:
-            featured = inspect(brand)
-            items = collect(source(featured), adapter)
-            for p in items:
-                p["featured_source"] = featured.get(key(p["product_url"]))
-        except (requests.RequestException, ValueError, KeyError) as exc:
-            print("::warning::", str(exc)[:140])
-            items = []
-        print("::notice::", source.__name__, len(items), "verified")
-        previous = [p for p in old if p["brand"] == brand]
-        if len(items) < 3:
-            print("::warning::", source.__name__, "retaining prior records")
-            items = previous
-        for p in items:
-            p["added_at"] = dates.get(p["id"], p["added_at"])
-        rows.extend(items)
-    rows.extend(p for p in old if p["brand"] != 3)
-    if not any(p.get("product_url") for p in rows):
-        raise RuntimeError("Doğrulanmış ürün yok")
-    path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
-
-
-if __name__ == "__main__":
-    main()
+def shopify(row,brand):
+    url=f"https://{STORES[brand]}/products/"+quote(row['handle'],safe='-%')
+    options={o['name'].lower():o for o in row.get('options',[])}
+    size=options.get('beden') or options.get('size') or {}
+    color=options.get('renk') or options.get('color') or {}
+    variants=[(v.get("option"+str(size.get("position",1))),v.get('price'),v.get('available')) for v in row['variants']]
+    image=next((im['src'] for im in row.get('images',[]) if im.get('src')),None)
+    p=product(brand,row['title'],url,image,variants)
+    if p:
+        return normalize(p,row.get('product_type',''),row.get('tags',[]),color.get('values',[]))

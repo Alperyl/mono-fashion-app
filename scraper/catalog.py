@@ -59,7 +59,7 @@ def validate(brands, products, outfits):
         require(
             p["sizes"]
             and p["price"] > 0
-            and (p["gsm"] is None or p["gsm"] > 0)
+            and (p.get("gsm") is None or p["gsm"] > 0)
             and isinstance(p["in_stock"], bool),
             p["id"],
         )

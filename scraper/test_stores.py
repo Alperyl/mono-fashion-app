@@ -27,9 +27,6 @@ class StoreTests(unittest.TestCase):
             Image.new('RGB', (width, width)).save(buf, 'JPEG')
             fetch.return_value.content = buf.getvalue()
             row = product(*args)
-            if width == 100:
-                self.assertIsNone(row)
-            else:
-                self.assertEqual(row['sizes'], ['L'])
-                self.assertEqual(row['price'], 950)
-                self.assertTrue(row['in_stock'])
+            self.assertEqual(row['sizes'], ['L'])
+            self.assertEqual(row['price'], 950)
+            self.assertTrue(row['in_stock'])
