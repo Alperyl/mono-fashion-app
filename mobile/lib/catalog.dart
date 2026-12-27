@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:isolate';
+import 'catalog_signals.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
@@ -36,8 +38,11 @@ const colors = {
   'Ekru': 0xfffaf3dd,
   'Bordo': 0xff732c3c,
 };
+final _separators = RegExp(r'[- ]+');
+
 String normalize(String s) {
   s = s
+      .replaceAll('İ', 'i')
       .toLowerCase()
       .replaceAll('ı', 'i')
       .replaceAll('ş', 's')
@@ -45,9 +50,9 @@ String normalize(String s) {
       .replaceAll('ğ', 'g')
       .replaceAll('ü', 'u')
       .replaceAll('ö', 'o')
-      .replaceAll(RegExp(r'[- ]+'), ' ')
+      .replaceAll(_separators, ' ')
       .trim();
-  for (final group in [
+  for (final group in const [
     ['super baggy', 'cok bol kesim', 'cok bol'],
     ['baggy', 'genis paca', 'bol kesim'],
     ['half zip', 'yarim fermuarli'],
@@ -61,10 +66,12 @@ String normalize(String s) {
   return s;
 }
 
-bool matches(RowData p, String name, String query) {
-  final text = normalize(
+String _searchText(RowData p, String name) => normalize(
     "$name ${p['title']} ${p['category']} ${p['cut_type']} ${cuts[p['cut_type']] ?? ''} ${p['color']} ${p['fabric']} ${p['gsm']} GSM",
   );
+
+bool matches(RowData p, String name, String query) {
+  final text = _searchText(p, name);
   return normalize(query).split(' ').every(text.contains);
 }
 
@@ -112,7 +119,24 @@ class Catalog {
     return stores.where((b) => ids.contains(b['id'])).toList();
   }
 
-  List<RowData> get featured {
+  final signals = CatalogSignals();
+  late final _byBrand = {for (final b in brands) b['id']: b};
+  late final _byId = {for (final p in products) p['id']: p};
+  late final List<String> searchIndex = [
+    for (final p in products) _searchText(p, brand(p['brand'])['name']),
+  ];
+  late final List<RowData> featured = _featured();
+
+  List<RowData> search(String query) {
+    final terms = normalize(query).split(' ');
+    final index = searchIndex;
+    return [
+      for (var i = 0; i < index.length; i++)
+        if (terms.every(index[i].contains)) products[i],
+    ];
+  }
+
+  List<RowData> _featured() {
     final groups = <int, List<RowData>>{};
     for (final p in products) {
       if (p['in_stock'] != true ||
@@ -140,8 +164,9 @@ class Catalog {
     ];
   }
 
-  RowData brand(dynamic id) => brands.firstWhere((b) => b['id'] == id);
-  RowData item(String id) => products.firstWhere((p) => p['id'] == id);
+  RowData brand(dynamic id) => _byBrand[id] ?? (throw const FormatException());
+  RowData? findItem(String id) => _byId[id];
+  RowData item(String id) => findItem(id) ?? (throw const FormatException());
   List<RowData> similar(RowData p) => products
       .where(
         (q) =>
@@ -150,30 +175,45 @@ class Catalog {
             ['category', 'color', 'cut_type'].every((k) => q[k] == p[k]),
       )
       .toList();
-  static Future<Catalog> load({bool online = false}) async {
-    Future<List<RowData>> read(String name) async {
-      String body;
-      if (online) {
-        final response = await http
-            .get(
-              Uri.parse(
-                'https://raw.githubusercontent.com/Alperyl/mono-fashion-app/main/data/$name.json',
-              ),
-            )
-            .timeout(const Duration(seconds: 6));
-        if (response.statusCode != 200) throw const FormatException();
-        body = utf8.decode(response.bodyBytes);
-      } else {
-        body = await rootBundle.loadString('assets/$name.json');
+
+  static Future<Catalog> load({
+    bool online = false,
+    String? previousSignals,
+  }) async {
+    Future<TransferableTypedData> read(String name) async {
+      if (!online) {
+        final data = await rootBundle.load('assets/$name.json');
+        return TransferableTypedData.fromList([data]);
       }
+      final response = await http
+          .get(Uri.parse(
+            'https://raw.githubusercontent.com/Alperyl/mono-fashion-app/main/data/$name.json',
+          ))
+          .timeout(const Duration(seconds: 6));
+      if (response.statusCode != 200) throw const FormatException();
+      return TransferableTypedData.fromList([response.bodyBytes]);
+    }
+
+    final files = await Future.wait(
+      ['brands', 'products', 'outfits'].map(read),
+    );
+    return Isolate.run(
+      () => _parse(files, previousSignals, online),
+      debugName: 'KOLEKT catalog',
+    );
+  }
+
+  static Catalog _parse(
+    List<TransferableTypedData> files,
+    String? previousSignals,
+    bool online,
+  ) {
+    final lists = files.map((file) {
+      final body = utf8.decode(file.materialize().asUint8List());
       final rows = (jsonDecode(body) as List).cast<RowData>().toList();
       if (rows.isEmpty) throw const FormatException();
       return rows;
-    }
-
-    final lists = await Future.wait(
-      ['brands', 'products', 'outfits'].map(read),
-    );
+    }).toList();
     final products = lists[1].where((p) =>
         p['product_url'] != null && p['image_url'] != null).toList();
     if (products.isEmpty) throw const FormatException();
@@ -228,18 +268,23 @@ class Catalog {
         }
       }
     }
+    final hosts = {
+      ...c.brands.map((b) => Uri.parse(b['url']).host),
+      'flawwears.com',
+      'www.flawwears.com',
+      'manchcollection.com',
+      'www.manchcollection.com',
+    };
     for (final p in c.products) {
-      if (p['product_url'] != null &&
-          !{
-            ...c.brands.map((b) => Uri.parse(b['url']).host),
-            'flawwears.com',
-            'www.flawwears.com',
-            'manchcollection.com',
-            'www.manchcollection.com',
-          }.contains(Uri.parse(p['product_url']).host))
+      if (!hosts.contains(Uri.parse(p['product_url']).host)) {
         throw const FormatException();
+      }
     }
     c.products.sort((a, b) => b['added_at'].compareTo(a['added_at']));
+    // Warm both indices after sorting, before returning to the UI isolate.
+    c.searchIndex;
+    c.featured;
+    c.signals.evaluate(previousSignals, c.products, fresh: online);
     return c;
   }
 }

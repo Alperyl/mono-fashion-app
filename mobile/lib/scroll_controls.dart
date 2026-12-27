@@ -26,14 +26,14 @@ class _ScrollControlsState extends State<ScrollControls> {
   static const revealDistance = 24.0;
   final headerKey = GlobalKey();
   final controlsKey = GlobalKey();
-  bool visible = true;
+  final visible = ValueNotifier<bool>(true);
   double travel = 0;
 
   @override
   void didUpdateWidget(ScrollControls oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.resultsKey != widget.resultsKey) {
-      visible = true;
+      visible.value = true;
       travel = 0;
     }
   }
@@ -47,7 +47,7 @@ class _ScrollControlsState extends State<ScrollControls> {
     if (event is! ScrollUpdateNotification) return false;
     if (metrics.extentBefore <= 0) {
       travel = 0;
-      if (!visible) setState(() => visible = true);
+      visible.value = true;
       return false;
     }
     if (event.dragDetails == null || metrics.outOfRange) return false;
@@ -56,40 +56,49 @@ class _ScrollControlsState extends State<ScrollControls> {
     if (travel.sign != delta.sign) travel = 0;
     travel += delta;
     // Short lists must remain scrollable after the viewport grows.
-    if (visible &&
+    if (visible.value &&
         travel >= hideDistance &&
         metrics.maxScrollExtent >
             (controlsKey.currentContext?.size?.height ?? 0) +
                 (headerKey.currentContext?.size?.height ?? 0)) {
       travel = 0;
-      setState(() => visible = false);
-    } else if (!visible && travel <= -revealDistance) {
+      visible.value = false;
+    } else if (!visible.value && travel <= -revealDistance) {
       travel = 0;
-      setState(() => visible = true);
+      visible.value = true;
     }
     return false;
   }
 
-  Widget sliding(Widget content, GlobalKey key) =>
-      TweenAnimationBuilder<double>(
-        tween: Tween(end: visible ? 1.0 : 0.0),
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : const Duration(milliseconds: 200),
-        curve: Curves.easeOutCubic,
-        builder: (_, factor, child) => ClipRect(
-          child: Align(
-            alignment: Alignment.bottomCenter,
-            heightFactor: factor,
-            child: child,
-          ),
+  @override
+  void dispose() {
+    visible.dispose();
+    super.dispose();
+  }
+
+  Widget sliding(Widget content, GlobalKey key) => ValueListenableBuilder<bool>(
+    valueListenable: visible,
+    child: content,
+    builder: (context, shown, child) => TweenAnimationBuilder<double>(
+      tween: Tween(end: shown ? 1.0 : 0.0),
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 200),
+      curve: Curves.easeOutCubic,
+      builder: (_, factor, child) => ClipRect(
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          heightFactor: factor,
+          child: child,
         ),
-        child: ExcludeSemantics(
-          key: key,
-          excluding: !visible,
-          child: IgnorePointer(ignoring: !visible, child: content),
-        ),
-      );
+      ),
+      child: ExcludeSemantics(
+        key: key,
+        excluding: !shown,
+        child: IgnorePointer(ignoring: !shown, child: child),
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) => Column(

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'brand_rail.dart';
@@ -302,26 +303,29 @@ class _CatalogSearchState extends State<CatalogSearch> {
       widget.prefs.getStringList('recentSearches') ?? <String>[];
   List<RowData> results = [];
   String query = '';
+  Timer? debounce;
+
+  void scheduleSearch(String term) {
+    debounce?.cancel();
+    if (term.trim().isEmpty) {
+      search('');
+    } else {
+      debounce = Timer(const Duration(milliseconds: 175), () => search(term));
+    }
+  }
+
   void search(String term) {
+    debounce?.cancel();
     final next = term.trim();
     if (next == query) return;
     setState(() {
       query = next;
-      results = query.isEmpty
-          ? []
-          : widget.catalog.products
-                .where(
-                  (p) => matches(
-                    p,
-                    widget.catalog.brand(p['brand'])['name'],
-                    query,
-                  ),
-                )
-                .toList();
+      results = query.isEmpty ? [] : widget.catalog.search(query);
     });
   }
 
   void save() {
+    final query = input.text.trim();
     if (query.isEmpty) return;
     history.removeWhere((term) => normalize(term) == normalize(query));
     history.insert(0, query);
@@ -338,6 +342,7 @@ class _CatalogSearchState extends State<CatalogSearch> {
 
   @override
   void dispose() {
+    debounce?.cancel();
     input.dispose();
     super.dispose();
   }
@@ -345,7 +350,10 @@ class _CatalogSearchState extends State<CatalogSearch> {
   @override
   Widget build(BuildContext context) => PopScope(
     onPopInvokedWithResult: (didPop, result) {
-      if (didPop) save();
+      if (didPop) {
+        debounce?.cancel();
+        save();
+      }
     },
     child: Scaffold(
       body: SafeArea(
@@ -361,8 +369,11 @@ class _CatalogSearchState extends State<CatalogSearch> {
                       controller: input,
                       autofocus: true,
                       textInputAction: TextInputAction.search,
-                      onChanged: search,
-                      onSubmitted: (_) => save(),
+                      onChanged: scheduleSearch,
+                      onSubmitted: (term) {
+                        search(term);
+                        save();
+                      },
                       style: const TextStyle(fontSize: 14),
                       decoration: InputDecoration(
                         hintText: searchHint,

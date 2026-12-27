@@ -7,13 +7,22 @@ import 'catalog_signals.dart';
 import 'entry.dart';
 import 'categories.dart';
 import 'dart:convert';
+import 'package:flutter/gestures.dart' as gestures;
+import 'package:flutter/painting.dart' as painting;
 import 'shop.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'catalog.dart';
 
-void main() => runApp(const Kolekt());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  gestures.GestureBinding.instance.resamplingEnabled = true;
+  painting.PaintingBinding.instance.imageCache
+    ..maximumSizeBytes = 150 * 1024 * 1024
+    ..maximumSize = 250;
+  runApp(const Kolekt());
+}
 
 class Kolekt extends StatelessWidget {
   const Kolekt({super.key});
@@ -57,7 +66,7 @@ class _HomeState extends State<Home> {
   int tab = 0, fit = 1;
   double height = 175, weight = 72;
 
-  final signals = CatalogSignals();
+  late CatalogSignals signals;
   Set<String> get discounted => signals.discounts;
   final changes = <String, String>{};
   final favorites = <String>{};
@@ -72,14 +81,23 @@ class _HomeState extends State<Home> {
 
   Future<void> init() async {
     prefs = await SharedPreferences.getInstance();
-    catalog = widget.initialCatalog ?? await Catalog.load();
+    final initial = widget.initialCatalog;
+    if (initial == null) {
+      catalog = await Catalog.load(
+        previousSignals: prefs.getString(CatalogSignals.key),
+      );
+      if (!mounted) return;
+      signals = catalog.signals..persist(prefs);
+    } else {
+      catalog = initial;
+      signals = CatalogSignals()..compare(prefs, initial.products);
+    }
     final preferred = prefs.getString('defaultGender');
     if (preferred == 'Erkek' || preferred == 'Kadın') {
       gender = preferred!;
       directoryGender = gender;
       entering = false;
     }
-    signals.compare(prefs, catalog.products);
     favorites.addAll(prefs.getStringList('favorites') ?? []);
     studio.addAll(prefs.getStringList('studio') ?? []);
     for (final entry in prefs.getStringList('looks') ?? []) {
@@ -92,15 +110,16 @@ class _HomeState extends State<Home> {
     setState(() => ready = true);
     if (widget.initialCatalog != null) return;
     try {
-      final fresh = await Catalog.load(online: true);
+      final fresh = await Catalog.load(
+        online: true,
+        previousSignals: prefs.getString(CatalogSignals.key),
+      );
       if (!mounted) return;
       setState(() {
-        signals.discounts.clear();
-        signals.fewerSizes.clear();
-        signals.compare(prefs, fresh.products, fresh: true);
-        for (final product in fresh.products) {
-          final id = product['id'] as String;
-          if (!favorites.contains(id)) continue;
+        signals = fresh.signals..persist(prefs);
+        for (final id in favorites) {
+          final product = fresh.findItem(id);
+          if (product == null) continue;
           final previous = prefs.getString('watch:$id');
           if (previous != null) {
             final last = jsonDecode(previous);
@@ -934,6 +953,7 @@ class _HomeState extends State<Home> {
                     },
                   )
                 : ListView.builder(
+                    scrollCacheExtent: productCacheExtent,
                     key: const PageStorageKey('saved'),
                     padding: const EdgeInsets.all(16),
                     itemCount: saved.length,
@@ -1119,7 +1139,7 @@ class _HomeState extends State<Home> {
   void selectStudio(int index) => setState(() => studioTab = index);
 
   List<RowData> piecesFor(List<String> ids) => ids
-      .map((id) => catalog.products.where((p) => p['id'] == id).firstOrNull)
+      .map(catalog.findItem)
       .whereType<RowData>()
       .toList();
 
@@ -1218,8 +1238,7 @@ class _HomeState extends State<Home> {
 
   Widget complements() {
     final selected = baseId!;
-    final pieces = {for (final p in catalog.products) p['id'] as String: p};
-    final base = pieces[selected];
+    final base = catalog.findItem(selected);
     if (base == null) return const SizedBox.shrink();
     // Only offer pairs already published together by the catalog.
     final suggestions = <String>{};
@@ -1254,12 +1273,13 @@ class _HomeState extends State<Home> {
           SizedBox(
             height: 222 + MediaQuery.textScalerOf(context).scale(88),
             child: ListView.separated(
+              scrollCacheExtent: productCacheExtent,
               key: PageStorageKey("complements-$selected"),
               scrollDirection: Axis.horizontal,
               itemCount: suggestions.length,
               separatorBuilder: (_, i) => const SizedBox(width: 10),
               itemBuilder: (_, i) {
-                final p = pieces[options[i]]!;
+                final p = catalog.item(options[i]);
                 return SizedBox(
                   width: 116,
                   child: Column(
@@ -1319,20 +1339,32 @@ class _HomeState extends State<Home> {
       showDragHandle: true,
       useSafeArea: true,
       builder: (ctx) => SafeArea(
-        child: ListView(
+        child: CustomScrollView(
+          // The modal sizes to short outfits and is never nested in a list.
           shrinkWrap: true,
-          padding: gutter,
-          children: [
-            title('Mağazalarda Gör', 20),
-            gap,
-            for (final p in pieces)
-              ListTile(
-                contentPadding: const EdgeInsets.symmetric(vertical: 6),
-                leading: SizedBox(width: 44, child: portrait(p)),
-                title: pieceInfo(p),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => detail(p),
+          slivers: [
+            SliverPadding(
+              padding: gutter,
+              sliver: SliverList.builder(
+                itemCount: pieces.length + 1,
+                itemBuilder: (_, i) {
+                  if (i == 0) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: title('Mağazalarda Gör', 20),
+                    );
+                  }
+                  final p = pieces[i - 1];
+                  return ListTile(
+                    contentPadding: const EdgeInsets.symmetric(vertical: 6),
+                    leading: SizedBox(width: 44, child: portrait(p)),
+                    title: pieceInfo(p),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => detail(p),
+                  );
+                },
               ),
+            ),
           ],
         ),
       ),

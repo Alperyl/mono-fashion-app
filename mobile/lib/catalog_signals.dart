@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'catalog.dart';
 
 /// Compare successive catalog observations locally. The feed has no unit counts.
 class CatalogSignals {
@@ -10,10 +9,27 @@ class CatalogSignals {
 
   void compare(
     SharedPreferences prefs,
-    List<RowData> products, {
+    List<Map<String, dynamic>> products, {
     bool fresh = false,
   }) {
-    final raw = prefs.getString(key);
+    evaluate(prefs.getString(key), products, fresh: fresh);
+    persist(prefs);
+  }
+
+  String? _snapshot;
+
+  void persist(SharedPreferences prefs) {
+    final snapshot = _snapshot;
+    if (snapshot != null) prefs.setString(key, snapshot);
+    _snapshot = null;
+  }
+
+  // Pure computation so the catalog isolate can also process the previous prices.
+  void evaluate(
+    String? raw,
+    List<Map<String, dynamic>> products, {
+    required bool fresh,
+  }) {
     Map<String, dynamic> prior = {};
     if (raw != null) {
       try {
@@ -22,7 +38,7 @@ class CatalogSignals {
         prior = {};
       }
     }
-    final next = <String, List<num>>{};
+    final next = fresh || raw == null ? <String, List<num>>{} : null;
     for (final p in products) {
       final String id = p['id'];
       final num price = p['price'];
@@ -40,13 +56,13 @@ class CatalogSignals {
             ((!fresh || sizes == previousCount) && last[3] == 1))
           fewerSizes.add(id);
       }
-      next[id] = [
+      next?[id] = [
         price,
         sizes,
         discounts.contains(id) ? 1 : 0,
         fewerSizes.contains(id) ? 1 : 0,
       ];
     }
-    if (fresh || raw == null) prefs.setString(key, jsonEncode(next));
+    if (next != null) _snapshot = jsonEncode(next);
   }
 }

@@ -12,6 +12,26 @@ void main() {
   setUpAll(() async {
     catalog = await Catalog.load();
   });
+  test('Görsel çözünürlüğü ekran yoğunluğu ve kart genişliğine uyar', () {
+    expect(decodeWidth(40, 3, large: false), 160);
+    expect(decodeWidth(90, 2.5, large: false), 225);
+    expect(decodeWidth(720, 2, large: false), 1080);
+    expect(decodeWidth(170, 3, large: true), 600);
+    expect(decodeWidth(350, 3, large: true), 1050);
+    expect(decodeWidth(500, 4, large: true), 1440);
+  });
+  test('Arama dizini Türkçe sorgularda sonuçları ve sırayı korur', () {
+    expect(normalize('İiIı'), 'iiii');
+    expect(catalog.searchIndex.length, catalog.products.length);
+    for (final term in ['TİŞÖRT', 'siyah', 'bol kesim', 'Flaw Wear']) {
+      final expected = catalog.products.where(
+        (p) => matches(p, catalog.brand(p['brand'])['name'], term),
+      );
+      expect(catalog.search(term), orderedEquals(expected));
+    }
+    expect(catalog.search('TİŞÖRT'), isNotEmpty);
+    expect(catalog.search('TİŞÖRT'), catalog.search('tisort'));
+  });
   test('Altı filtre grubunun 64 birleşimi ve iki fiyat yönü', () {
     final p = catalog.featured.firstWhere((r) => fitOf(r).isNotEmpty);
     final amount = (p['price'] as num).toDouble();
@@ -364,7 +384,12 @@ void main() {
     await t.tap(find.byType(TextField));
     await t.pumpAndSettle();
     expect(find.text('Popüler aramalar'), findsOneWidget);
+    await t.enterText(find.byType(TextField), 'bag');
+    await t.pump(const Duration(milliseconds: 120));
     await t.enterText(find.byType(TextField), 'baggy');
+    await t.pump(const Duration(milliseconds: 174));
+    expect(find.text('Sırala'), findsNothing);
+    await t.pump(const Duration(milliseconds: 1));
     await t.pumpAndSettle();
     expect(
       t

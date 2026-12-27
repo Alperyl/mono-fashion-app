@@ -49,6 +49,13 @@ Widget capsule(String label, {Color? dot, bool highlight = false}) => Container(
   ),
 );
 
+const productCacheExtent = ScrollCacheExtent.pixels(600);
+
+int decodeWidth(double logicalWidth, double pixelRatio, {required bool large}) {
+  final pixels = (logicalWidth * pixelRatio).round();
+  return large ? pixels.clamp(600, 1440) : pixels.clamp(160, 1080);
+}
+
 Widget portrait(RowData p, {bool large = false}) {
   final url = p['image_url'];
   const fallback = Center(
@@ -62,20 +69,29 @@ Widget portrait(RowData p, {bool large = false}) {
         color: mist,
         child: url == null
             ? fallback
-            : Image.network(
-                url,
-                fit: BoxFit.cover,
-                cacheWidth: large ? 1080 : 540,
-                headers: const {
-                  'User-Agent':
-                      'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36',
-                },
-                frameBuilder: (_, child, frame, sync) => AnimatedOpacity(
-                  opacity: frame == null ? 0 : 1,
-                  duration: const Duration(milliseconds: 240),
-                  child: child,
+            : LayoutBuilder(
+                builder: (context, bounds) => Image.network(
+                  url,
+                  fit: BoxFit.cover,
+                  cacheWidth: decodeWidth(
+                    bounds.maxWidth,
+                    MediaQuery.devicePixelRatioOf(context),
+                    large: large,
+                  ),
+                  filterQuality: large ? FilterQuality.medium : FilterQuality.low,
+                  headers: const {
+                    'User-Agent':
+                        'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36',
+                  },
+                  frameBuilder: (_, child, frame, sync) => sync
+                      ? child
+                      : AnimatedOpacity(
+                          opacity: frame == null ? 0 : 1,
+                          duration: const Duration(milliseconds: 135),
+                          child: child,
+                        ),
+                  errorBuilder: (_, error, stack) => fallback,
                 ),
-                errorBuilder: (_, error, stack) => fallback,
               ),
       ),
     ),
@@ -170,6 +186,9 @@ class ProductGrid extends StatelessWidget {
       final dense = columns == 8;
       final compact = columns == 4 || dense;
       return GridView.builder(
+        scrollCacheExtent: productCacheExtent,
+        // Flutter's sliver delegate wraps each card in a RepaintBoundary.
+        addRepaintBoundaries: true,
         key: key,
         scrollDirection: horizontal ? Axis.horizontal : Axis.vertical,
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -207,7 +226,7 @@ class ProductGrid extends StatelessWidget {
                   children: [
                     Semantics(
                       label: dense ? "${p['title']}, ${priceText(p)}" : null,
-                      child: portrait(p),
+                      child: portrait(p, large: !compact),
                     ),
                     Positioned(
                       top: compact ? 0 : 5,

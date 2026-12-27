@@ -35,20 +35,22 @@ class Discovery extends StatefulWidget {
 
 class _DiscoveryState extends State<Discovery> {
   final scroll = ScrollController();
-  int? highlighted;
+  final highlighted = ValueNotifier<int?>(null);
   double lastExtent = 0;
 
   @override
   void didUpdateWidget(Discovery oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.filters != widget.filters ||
-        !widget.rows.any((p) => p['brand'] == highlighted)) {
-      highlighted = null;
+        (highlighted.value != null &&
+            !widget.rows.any((p) => p['brand'] == highlighted.value))) {
+      highlighted.value = null;
     }
   }
 
   @override
   void dispose() {
+    highlighted.dispose();
     scroll.dispose();
     super.dispose();
   }
@@ -86,40 +88,43 @@ class _DiscoveryState extends State<Discovery> {
       header: widget.header,
       pinned: brands.isEmpty
           ? null
-          : BrandRail(
-              brands: brands,
-              selected: highlighted,
-              jumpMode: true,
-              onChanged: (id) {
-                FocusScope.of(context).unfocus();
-                final index = id == null
-                    ? 0
-                    : brands.indexWhere((b) => b['id'] == id);
-                if (index < 0) return;
-                setState(() => highlighted = id);
-                void jump() {
-                  if (!mounted || !scroll.hasClients) return;
-                  scroll.animateTo(
-                    (index * extent)
-                        .clamp(0.0, scroll.position.maxScrollExtent)
-                        .toDouble(),
-                    duration: const Duration(milliseconds: 400),
-                    curve: Curves.easeOutCubic,
-                  );
-                }
+          : ValueListenableBuilder<int?>(
+              valueListenable: highlighted,
+              builder: (_, selected, _) => BrandRail(
+                brands: brands,
+                selected: selected,
+                jumpMode: true,
+                onChanged: (id) {
+                  FocusScope.of(context).unfocus();
+                  final index = id == null
+                      ? 0
+                      : brands.indexWhere((b) => b['id'] == id);
+                  if (index < 0) return;
+                  highlighted.value = id;
+                  void jump() {
+                    if (!mounted || !scroll.hasClients) return;
+                    scroll.animateTo(
+                      (index * extent)
+                          .clamp(0.0, scroll.position.maxScrollExtent)
+                          .toDouble(),
+                      duration: const Duration(milliseconds: 400),
+                      curve: Curves.easeOutCubic,
+                    );
+                  }
 
-                if (widget.filteredGrid != null) {
-                  widget.showShelves();
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    if (mounted) {
-                      setState(() => highlighted = id);
-                      jump();
-                    }
-                  });
-                } else {
-                  jump();
-                }
-              },
+                  if (widget.filteredGrid != null) {
+                    widget.showShelves();
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (mounted) {
+                        highlighted.value = id;
+                        jump();
+                      }
+                    });
+                  } else {
+                    jump();
+                  }
+                },
+              ),
             ),
       controls: widget.controls,
       resultsKey: widget.filters,
@@ -136,12 +141,15 @@ class _DiscoveryState extends State<Discovery> {
                   onNotification: (event) {
                     if (event.depth == 0 &&
                         event.dragDetails != null &&
-                        highlighted != null) {
-                      setState(() => highlighted = null);
+                        highlighted.value != null) {
+                      highlighted.value = null;
                     }
                     return false;
                   },
                   child: ListView.builder(
+                    scrollCacheExtent: productCacheExtent,
+                    // One RepaintBoundary per shelf, provided by the delegate.
+                    addRepaintBoundaries: true,
                     key: PageStorageKey(
                       'shelves-${widget.key}-${widget.filters}',
                     ),
