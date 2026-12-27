@@ -1,5 +1,5 @@
 name: mono_fashion
-description: Türkiye için moda ve kombin rehberi
+description: KOLEKT — Türkiye için moda ve kombin rehberi
 publish_to: none
 version: 1.0.0+1
 environment:
@@ -19,3 +19,8 @@ flutter:
   assets:
     - assets/
     - assets/brands/
+    - fonts/OFL.txt
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: fonts/Manrope.ttf

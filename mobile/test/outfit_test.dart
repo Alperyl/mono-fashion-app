@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mono_fashion/catalog.dart';
 import 'package:mono_fashion/main.dart';
+import 'package:mono_fashion/shop.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -18,9 +19,14 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(MaterialApp(home: Home(initialCatalog: catalog)));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: shopTheme,
+        home: Home(initialCatalog: catalog),
+      ),
+    );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Erkek'));
+    await tester.tap(find.text('ERKEK'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Kombin'));
     await tester.pumpAndSettle();
@@ -52,5 +58,14 @@ void main() {
       (await SharedPreferences.getInstance()).getStringList('studio'),
       contains(next),
     );
+    expect(find.text('Kombini Kaydet'), findsOneWidget);
+    await tester.tap(find.text('Mağazalarda Gör (2)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mağazalarda Gör'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kombini Kaydet'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kombini sil'), findsOneWidget);
   });
 }

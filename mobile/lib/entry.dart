@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'shop.dart';
+import 'kolekt_theme.dart';
 
 class EntryPanels extends StatefulWidget {
   const EntryPanels({super.key, required this.onPick, required this.onOpened});
@@ -44,7 +44,7 @@ class _EntryPanelsState extends State<EntryPanels>
           end: Offset(0, top ? -1 : 1),
         ).chain(CurveTween(curve: Curves.easeInOutCubic)).animate(motion),
         child: Material(
-          color: top ? const Color(0xfffaf9f7) : const Color(0xffe8e8e8),
+          color: canvas,
           child: Semantics(
             button: true,
             child: InkWell(
@@ -52,74 +52,70 @@ class _EntryPanelsState extends State<EntryPanels>
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: FractionallySizedBox(
-                      widthFactor: .71,
-                      heightFactor: 1,
-                      child: ShaderMask(
-                        blendMode: BlendMode.dstIn,
-                        shaderCallback: (rect) => const LinearGradient(
-                          colors: [Colors.transparent, Colors.black],
-                          stops: [0, .33],
-                        ).createShader(rect),
-                        child: Image.asset(
-                          top ? 'assets/women.webp' : 'assets/men.webp',
-                          fit: BoxFit.cover,
-                          alignment: Alignment.topCenter,
-                          excludeFromSemantics: true,
+                  ClipRect(
+                    child: FittedBox(
+                      fit: BoxFit.cover,
+                      alignment: Alignment.topCenter,
+                      child: SizedBox.square(
+                        dimension: 512,
+                        child: ClipRect(
+                          child: FractionallySizedBox(
+                            heightFactor: 2,
+                            alignment: top
+                                ? Alignment.topCenter
+                                : Alignment.bottomCenter,
+                            child: Image.asset(
+                              'assets/kolekt.png',
+                              fit: BoxFit.fill,
+                              excludeFromSemantics: true,
+                            ),
+                          ),
                         ),
+                      ),
+                    ),
+                  ),
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Color(0x33000000),
+                          Color(0x10000000),
+                          Color(0x66000000),
+                          Color(0x22000000),
+                        ],
+                        stops: [0, .26, .54, 1],
                       ),
                     ),
                   ),
                   if (top)
                     const SafeArea(
                       bottom: false,
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(24, 16, 0, 0),
-                        child: Align(
-                          alignment: Alignment.topLeft,
-                          child: Text(
-                            'MONO',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 2.5,
-                            ),
-                          ),
+                      child: Align(
+                        alignment: Alignment.topLeft,
+                        child: Padding(
+                          padding: EdgeInsets.all(20),
+                          child: Text('KOLEKT', style: wordmark),
                         ),
                       ),
                     ),
-                  Align(
-                    alignment: const Alignment(-.82, .22),
-                    child: FractionallySizedBox(
-                      widthFactor: .39,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              label,
-                              style: const TextStyle(
-                                color: ink,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 50,
-                                letterSpacing: -2,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          const Icon(Icons.east, size: 29, color: ink),
-                        ],
+                  Center(
+                    child: Text(
+                      caps(label),
+                      style: const TextStyle(
+                        fontSize: 34,
+                        letterSpacing: -.8,
+                        height: 1.1,
+                        fontWeight: FontWeight.w800,
+                        color: ink,
                       ),
                     ),
                   ),
                   if (top)
                     const Align(
                       alignment: Alignment.bottomCenter,
-                      child: Divider(height: 1),
+                      child: Divider(color: seam, height: 1, thickness: 1),
                     ),
                 ],
               ),

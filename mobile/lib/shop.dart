@@ -1,47 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'catalog.dart';
 
-const ink = Color(0xff111111),
-    muted = Color(0xff6e6e73),
-    mist = Color(0xfff5f5f7),
-    line = Color(0xffe8e8ed);
-final round = BorderRadius.circular(10);
-const gap = SizedBox(height: 14);
-const gutter = EdgeInsets.symmetric(horizontal: 16);
-ThemeData get shopTheme => ThemeData(
-  scaffoldBackgroundColor: Colors.white,
-  colorScheme: const ColorScheme.light(
-    primary: ink,
-    onPrimary: Colors.white,
-    surface: Colors.white,
-    onSurface: ink,
-    onSurfaceVariant: muted,
-    outlineVariant: line,
-    secondary: ink,
-    secondaryContainer: ink,
-    onSecondaryContainer: Colors.white,
-  ),
-  dividerColor: line,
-  dividerTheme: const DividerThemeData(color: line, thickness: 1, space: 1),
-  bottomSheetTheme: const BottomSheetThemeData(
-    backgroundColor: Colors.white,
-    surfaceTintColor: Colors.transparent,
-  ),
-  filledButtonTheme: FilledButtonThemeData(
-    style: FilledButton.styleFrom(
-      backgroundColor: ink,
-      foregroundColor: Colors.white,
-      minimumSize: const Size(64, 48),
-      shape: RoundedRectangleBorder(borderRadius: round),
-    ),
-  ),
-  outlinedButtonTheme: OutlinedButtonThemeData(
-    style: OutlinedButton.styleFrom(
-      side: const BorderSide(color: line),
-      shape: RoundedRectangleBorder(borderRadius: round),
-    ),
-  ),
-);
+import 'kolekt_theme.dart';
+export 'kolekt_theme.dart';
+
 String priceText(RowData p) {
   final parts = (p['price'] as num).toStringAsFixed(2).split('.');
   final whole = parts.first.replaceAllMapped(
@@ -53,16 +15,40 @@ String priceText(RowData p) {
 
 String fitOf(RowData p) => p['fit'] ?? p['cut_type'] ?? '';
 Widget brandLabel(String name) => Text(
-  name.replaceAll('i', 'İ').toUpperCase(),
+  caps(name),
   maxLines: 1,
   overflow: TextOverflow.ellipsis,
-  style: const TextStyle(
-    fontSize: 11,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 1.1,
-    color: muted,
+  style: brandStyle,
+);
+
+Widget capsule(String label, {Color? dot, bool highlight = false}) => Container(
+  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+  decoration: BoxDecoration(
+    color: mist,
+    borderRadius: BorderRadius.circular(99),
+    border: Border.all(color: highlight ? lime : line),
+  ),
+  child: Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      if (dot != null) ...[
+        CircleAvatar(radius: 5, backgroundColor: dot),
+        const SizedBox(width: 6),
+      ],
+      Flexible(
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            color: highlight ? lime : ink,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    ],
   ),
 );
+
 Widget portrait(RowData p, {bool large = false}) {
   final url = p['image_url'];
   const fallback = Center(
@@ -99,8 +85,8 @@ Widget portrait(RowData p, {bool large = false}) {
 Widget heart(bool liked, VoidCallback toggle) => IconButton(
   tooltip: liked ? 'Favorilerden çıkar' : 'Favorilere ekle',
   style: IconButton.styleFrom(
-    backgroundColor: const Color(0xe6ffffff),
-    foregroundColor: ink,
+    backgroundColor: glass,
+    foregroundColor: liked ? lime : ink,
   ),
   icon: Icon(liked ? Icons.favorite : Icons.favorite_border, size: 20),
   onPressed: toggle,
@@ -120,11 +106,11 @@ Widget compactHeart(bool liked, VoidCallback toggle, bool dense) => Tooltip(
           child: Padding(
             padding: EdgeInsets.all(dense ? 2 : 4),
             child: CircleAvatar(
-              backgroundColor: const Color(0xd9ffffff),
+              backgroundColor: glass,
               radius: dense ? 8 : 12,
               child: Icon(
                 liked ? Icons.favorite : Icons.favorite_border,
-                color: ink,
+                color: liked ? lime : ink,
                 size: dense ? 11 : 15,
               ),
             ),
@@ -137,6 +123,8 @@ Widget compactHeart(bool liked, VoidCallback toggle, bool dense) => Tooltip(
 
 class ProductGrid extends StatelessWidget {
   final List<RowData> rows;
+  final Set<String> discounts;
+  final Map<String, String> updates;
   final double? shelfWidth;
   final int? columns;
   static double spacing(int? columns) => columns == 8
@@ -164,6 +152,8 @@ class ProductGrid extends StatelessWidget {
   const ProductGrid({
     super.key,
     required this.rows,
+    this.discounts = const {},
+    this.updates = const {},
     this.shelfWidth,
     this.columns,
     required this.catalog,
@@ -197,6 +187,12 @@ class ProductGrid extends StatelessWidget {
         itemBuilder: (context, i) {
           final p = rows[i];
           final fit = fitOf(p);
+          final discounted = discounts.contains(p['id']);
+          final stock = updates[p['id']]?.contains('Tekrar stokta') == true
+              ? 'Tekrar stokta'
+              : !p['in_stock']
+              ? 'Tükendi'
+              : null;
           return GestureDetector(
             key: ValueKey(p['id']),
             behavior: HitTestBehavior.opaque,
@@ -224,7 +220,8 @@ class ProductGrid extends StatelessWidget {
                               () => onFavorite(p),
                             ),
                     ),
-                    if (!compact && (fit.isNotEmpty || !p['in_stock']))
+                    if (!compact &&
+                        (fit.isNotEmpty || stock != null || discounted))
                       Positioned(
                         bottom: 8,
                         left: 8,
@@ -234,12 +231,17 @@ class ProductGrid extends StatelessWidget {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xefffffff),
+                            color: glass,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
-                            p['in_stock'] ? fit : 'Tükendi',
-                            style: const TextStyle(
+                            stock ?? (discounted ? '↓ İndirim' : fit),
+                            style: TextStyle(
+                              color: stock != null
+                                  ? muted
+                                  : discounted
+                                  ? lime
+                                  : ink,
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                             ),
@@ -268,10 +270,7 @@ class ProductGrid extends StatelessWidget {
                       priceText(p),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: compact ? 12 : 15,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: priceStyle.copyWith(fontSize: compact ? 12 : 15),
                     ),
                   ),
                 ],

@@ -62,7 +62,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     if (!enter) return;
-    await tester.tap(find.text('Erkek'));
+    await tester.tap(find.text('ERKEK'));
     await tester.pumpAndSettle();
   }
 
@@ -95,13 +95,13 @@ void main() {
       expect(field, findsNothing);
       expect(quick, findsNothing);
       expect(t.getCenter(mark).dy, lessThan(start.dy));
-      expect(find.text('MONO').hitTestable(), findsNothing);
+      expect(find.text('KOLEKT').hitTestable(), findsNothing);
       await dragList(t, 30);
       expect(field, findsNothing);
       await dragList(t, 80);
       expect(field, findsOneWidget);
       expect(quick, findsOneWidget);
-      expect(find.text('MONO').hitTestable(), findsOneWidget);
+      expect(find.text('KOLEKT').hitTestable(), findsOneWidget);
       expect(t.getCenter(mark), start);
     },
   );
@@ -134,8 +134,8 @@ void main() {
     'Kadın ve erkek panelleri ayrılır, marka ve karma seçimleri çalışır',
     (t) async {
       await open(t, enter: false);
-      final women = find.text('Kadın');
-      final men = find.text('Erkek');
+      final women = find.text('KADIN');
+      final men = find.text('ERKEK');
       final top = t.getCenter(women).dy;
       final bottom = t.getCenter(men).dy;
       expect(top, lessThan(422));
@@ -323,7 +323,7 @@ void main() {
     final sample = Catalog(catalog.brands, [first, second], []);
     await t.pumpWidget(MaterialApp(home: Home(initialCatalog: sample)));
     await t.pumpAndSettle();
-    await t.tap(find.text('Erkek'));
+    await t.tap(find.text('ERKEK'));
     await t.pumpAndSettle();
     await t.tap(find.byKey(ValueKey(first['id'])));
     await t.pumpAndSettle();
@@ -368,7 +368,7 @@ void main() {
         .first;
     await t.tap(find.byKey(ValueKey(p['id'])));
     await t.pumpAndSettle();
-    expect(find.text('Mağazada Gör'), findsOneWidget);
+    expect(find.text('MAĞAZADA GÖR'), findsOneWidget);
     expect(t.getCenter(find.byTooltip('Geri')).dx, lessThan(70));
     expect(t.getCenter(find.byTooltip('Favorilere ekle')).dx, greaterThan(320));
     await t.tap(find.byTooltip('Favorilere ekle'));
@@ -431,7 +431,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.text('Erkek'));
     await t.pumpAndSettle();
-    await t.tap(find.text('Uygula (${rows.length} ürün göster)'));
+    await t.tap(find.text('Filtreleri Uygula (${rows.length} Ürün)'));
     await t.pumpAndSettle();
     expect(find.byType(InputChip), findsOneWidget);
   });

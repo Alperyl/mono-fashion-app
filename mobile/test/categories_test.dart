@@ -78,10 +78,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Erkek'));
     await tester.pumpAndSettle();
-    expect(find.text('Uygula (2 ürün göster)'), findsOneWidget);
+    expect(find.text('Filtreleri Uygula (2 Ürün)'), findsOneWidget);
     await tester.tap(find.text('Temizle'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Uygula (3 ürün göster)'));
+    await tester.tap(find.text('Filtreleri Uygula (3 Ürün)'));
     await tester.pumpAndSettle();
     expect(result!['gender'], isEmpty);
   });

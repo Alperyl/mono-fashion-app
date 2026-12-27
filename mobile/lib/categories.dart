@@ -112,10 +112,28 @@ Future<Selection?> showFilters(
         builder: (ctx, update) => SafeArea(
           child: Column(
             children: [
-              const Text(
-                'Filtreler',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              Padding(
+                padding: gutter,
+                child: Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        'Filtrele',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: 'Kapat',
+                      onPressed: () => Navigator.pop(ctx),
+                      icon: const Icon(Icons.close, color: muted),
+                    ),
+                  ],
+                ),
               ),
+              const Divider(),
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.all(18),
@@ -140,13 +158,13 @@ Future<Selection?> showFilters(
                               FilterChip(
                                 shape: const StadiumBorder(),
                                 showCheckmark: false,
-                                selectedColor: ink,
+                                selectedColor: mist,
                                 backgroundColor: mist,
-                                side: BorderSide.none,
+                                side: draft[e.key]!.contains(v)
+                                    ? const BorderSide(color: lime)
+                                    : outline,
                                 labelStyle: TextStyle(
-                                  color: draft[e.key]!.contains(v)
-                                      ? Colors.white
-                                      : ink,
+                                  color: draft[e.key]!.contains(v) ? lime : ink,
                                 ),
                                 selected: draft[e.key]!.contains(v),
                                 avatar: e.key == 'color'
@@ -213,8 +231,11 @@ Future<Selection?> showFilters(
                     Expanded(
                       child: FilledButton(
                         onPressed: () => Navigator.pop(ctx, draft),
-                        child: Text(
-                          'Uygula (${filtered(rows, draft, 0).length} ürün göster)',
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            'Filtreleri Uygula (${filtered(rows, draft, 0).length} Ürün)',
+                          ),
                         ),
                       ),
                     ),

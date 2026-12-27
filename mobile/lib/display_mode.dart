@@ -42,6 +42,11 @@ class DisplayControls extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 6),
           child: IconButton(
             key: const ValueKey('display-mode'),
+            style: IconButton.styleFrom(
+              backgroundColor: mist,
+              foregroundColor: ink,
+              shape: tileShape,
+            ),
             tooltip: '$next×$next görünüme geç',
             onPressed: () => onChange(next),
             icon: AnimatedSwitcher(

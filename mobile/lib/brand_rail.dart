@@ -78,21 +78,21 @@ class _BrandRailState extends State<BrandRail> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: selected ? ink : line,
-                      width: selected ? 2 : 1,
+                      color: selected ? lime : line,
+                      width: selected ? 1.5 : 1,
                     ),
                   ),
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: id == null && selected ? ink : Colors.white,
+                      color: id == null ? mist : ink,
                     ),
                     child: id == null
                         ? Icon(
                             widget.jumpMode
                                 ? Icons.vertical_align_top
                                 : Icons.shuffle_rounded,
-                            color: selected ? Colors.white : ink,
+                            color: ink,
                           )
                         : Padding(
                             padding: EdgeInsets.all(id == 3 || id == 9 ? 5 : 9),

@@ -148,12 +148,12 @@ class _DiscoveryState extends State<Discovery> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  brand['name'],
+                                  caps(brand['name']),
                                   key: ValueKey('section-$id'),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
-                                    fontSize: 20,
+                                    fontSize: 17,
                                     fontWeight: FontWeight.w700,
                                     letterSpacing: -.5,
                                   ),
@@ -175,7 +175,11 @@ class _DiscoveryState extends State<Discovery> {
                                 key: ValueKey('open-brand-$id'),
                                 tooltip: "${brand['name']} öne çıkanları",
                                 onPressed: () => widget.onBrand(brand),
-                                icon: const Icon(Icons.east, size: 21),
+                                icon: const Icon(
+                                  Icons.east,
+                                  size: 19,
+                                  color: muted,
+                                ),
                               ),
                             ],
                           ),
