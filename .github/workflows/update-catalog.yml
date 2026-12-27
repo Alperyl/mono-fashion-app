@@ -21,6 +21,8 @@ jobs:
       - run: python -m pip install -r scraper/requirements.txt
       - run: python -m unittest discover -s scraper
       - run: python -u scraper/sources.py
+        env:
+          AKSESUARIX_PROXY_URL: ${{ secrets.AKSESUARIX_PROXY_URL }}
       - run: python scraper/styling.py
       - run: python scraper/catalog.py --bundle
       - name: Katalog değişikliklerini yayımla

@@ -40,16 +40,27 @@ def collect(brand, candidates, parse, featured):
 
 
 def scan(brand):
+    if brand == 8:
+        from aksesuarix import turkey_reader
+        from sitemap import accessories, decode
+
+        with turkey_reader() as read:
+            try:
+                featured = inspect(brand, read)
+            except OSError:
+                featured = {}
+            return collect(brand, accessories(read), decode, featured)
+
     try:
         featured = inspect(brand)
     except OSError:
         featured = {}
-    if brand in (3, 8, 9):
-        from sitemap import sitemap_records, accessories, decode
+    if brand in (3, 9):
+        from sitemap import sitemap_records, decode
 
         return collect(
             brand,
-            accessories() if brand == 8 else sitemap_records(brand),
+            sitemap_records(brand),
             decode,
             featured,
         )

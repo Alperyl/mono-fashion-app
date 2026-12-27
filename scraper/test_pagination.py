@@ -3,9 +3,11 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from sitemap import parse_detail, sitemap_urls, accessories
+from sitemap import parse_detail, sitemap_urls, _accessory_pages
+from bs4 import BeautifulSoup
+from aksesuarix import PriceError, prices, validate_region, storefront, select_turkey
 from stores import SoldOut, product, shopify, shopify_pages
-from sources import collect
+from sources import collect, scan
 
 
 class FeedTests(unittest.TestCase):
@@ -96,17 +98,15 @@ class FeedTests(unittest.TestCase):
         )
         self.assertEqual((p["price"], p["sizes"]), (550, ["L"]))
 
-    @patch("sitemap.fetch")
-    def test_category_pages(self, get):
+    def test_category_pages(self):
         def response(i):
             html = f'<a href="/erkek?sayfa=2"></a><div class="product-item" data-id="{i}"><a class="image-inner" href="/u/{i}/item"><img data-src="//cdn.example.com/i.jpg" alt="Test"></a>1.259,95 ₺</div>'
-            return SimpleNamespace(content=html.encode())
+            return BeautifulSoup(html, "html.parser")
 
-        get.side_effect = [response(1), response(2), response(2)]
-        self.assertEqual([p["price"] for p in accessories()], [1259.95, 1259.95])
+        get = Mock(side_effect=[response(1), response(2), response(2)])
+        self.assertEqual([p["price"] for p in _accessory_pages(get)], [1259.95, 1259.95])
 
-    @patch("sitemap.fetch")
-    def test_discounted_usd_listing(self, get):
+    def test_discounted_usd_listing(self):
         card = SimpleNamespace(content=b"""
             <div class="product-item" data-id="123">
             <a class="image-inner" href="/u/123/jacket?c=1">
@@ -114,12 +114,70 @@ class FeedTests(unittest.TestCase):
             </a>
             <div class="price"><div>52,50 <span>$</span></div><div>75,00 $</div></div>
             </div>""")
-        get.side_effect = [card, Mock(json=lambda: {"rates": {"TRY": 40}}), card]
-        (item,) = accessories()
-        self.assertEqual(item["price"], 2100)
-        self.assertEqual(item["price_usd"], 52.5)
-        self.assertEqual(item["image_url"], "https://cdn.aksesuarix.com/photo.webp")
-        self.assertEqual(item["sizes"], ["Belirtilmemiş"])
+        with self.assertRaisesRegex(PriceError, "yabancı"):
+            next(_accessory_pages(lambda url: BeautifulSoup(card.content, "html.parser")))
+
+    def test_turkish_prices(self):
+        html = """
+        <div class="price">
+          <div class="old-price">2.250,00 <i class="fa fa-try"></i></div>
+          <div class="discounted-price">1.575,00 <i class="fa fa-try"></i></div>
+          <span class="discount">%30 İndirim</span>
+        </div>"""
+        self.assertEqual(prices(BeautifulSoup(html, "html.parser")), (1575, 2250))
+        for text in ("1.499,90 TL", "TRY 1.499,90", "₺1499,90"):
+            self.assertEqual(str(prices(BeautifulSoup(text, "html.parser"))[0]), "1499.90")
+
+    def test_unverified_prices(self):
+        for text in ("52 USD", "99 TL 12 $", "1,499.90 TL", "12", "0 ₺", "19,90 EUR"):
+            with self.subTest(text=text), self.assertRaises(PriceError):
+                prices(BeautifulSoup(text, "html.parser"))
+
+    def test_territory(self):
+        client = Mock()
+        client.get.return_value.json.return_value = {"result": [{"id": 1, "ulke": "Türkiye"}]}
+        client.post.return_value.content = b'{"ParaBirimi":"TRY","GecerliUlke":1}'
+        self.assertEqual(select_turkey(client), "1")
+        self.assertEqual(client.post.call_args.kwargs["data"]["ParaBirimiDegistir"], "TRY")
+        for body in (b'{"ParaBirimi":"USD","GecerliUlke":1}',
+                     b'{"ParaBirimi":"TRY","GecerliUlke":3}', b''):
+            with self.assertRaises(PriceError):
+                validate_region(SimpleNamespace(content=body), "1")
+
+    @patch.dict("os.environ", {"AKSESUARIX_PROXY_URL": "http://proxy.example"})
+    def test_proxy(self):
+        with storefront() as client:
+            self.assertEqual(client.headers["Accept-Language"], "tr-TR,tr;q=0.9")
+            self.assertEqual(client.proxies["https"], "http://proxy.example")
+
+    @patch("aksesuarix.throttle")
+    @patch("aksesuarix.storefront")
+    def test_live_session_contract(self, factory, throttle):
+        client = factory.return_value.__enter__.return_value
+        region = b'<script>site={"ParaBirimi":"TRY","GecerliUlke":"1"}</script>'
+        client.post.return_value.content = region
+        countries = Mock()
+        countries.json.return_value = {"result": [{"ulke": "Turkey", "id": 1}]}
+        card = b"""
+        <div class="product-item" data-id="123">
+          <a class="image-inner" href="/u/123/jacket">
+            <img data-src="//cdn.aksesuarix.com/j.webp" alt="Ceket">
+          </a>
+          <div class="price">
+            <div class="discounted-price">1.575,00 <i class="fa fa-try"></i></div>
+            <div class="old-price">2.250,00 <i class="fa fa-try"></i></div>
+          </div>
+        </div>"""
+        listing = Mock(content=region + card)
+        for last_page in (listing, Mock(content=region.replace(b"TRY", b"USD") + card)):
+            client.get.side_effect = [Mock(), countries, Mock(content=region), listing, last_page]
+            if last_page is listing:
+                (row,) = scan(8)
+                self.assertEqual(row["price"], 1575)
+                self.assertNotIn("price_usd", row)
+            else:
+                with self.assertRaisesRegex(PriceError, "USD"):
+                    scan(8)
 
     def test_report(self):
         def parse(i):

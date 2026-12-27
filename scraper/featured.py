@@ -29,9 +29,10 @@ def campaign(path):
     return None
 
 
-def inspect(brand):
+def inspect(brand, read=None):
+    read = read or fetch
     root = "https://" + STORES[brand] + "/"
-    soup = BeautifulSoup(fetch(root).content, "html.parser", from_encoding="utf-8")
+    soup = BeautifulSoup(read(root).content, "html.parser", from_encoding="utf-8")
     campaigns = {}
     for a in soup.select("a[href]"):
         url = urljoin(root, a["href"]).split("#")[0]
@@ -55,7 +56,7 @@ def inspect(brand):
     for url, kind in campaigns.items():
         try:
             page = BeautifulSoup(
-                fetch(url).content, "html.parser", from_encoding="utf-8"
+                read(url).content, "html.parser", from_encoding="utf-8"
             )
         except OSError as exc:
             print("Vitrin okunamadı", url, exc)
