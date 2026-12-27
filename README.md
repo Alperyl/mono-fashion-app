@@ -32,8 +32,9 @@ flutter build apk --release
 
 - Erkek ve Kadın filtreleri Unisex ürünleri de gösterir. Unisex tek başına seçildiğinde sadece bu ürünler listelenir.
 
+- Mağazalara bağlanmadan kategori değişikliklerini görmek için depo kökünde `python3 -m scraper.recategorize --dry-run` çalıştır. `python3 -m scraper.recategorize` değişiklikleri uygular, kombinleri, sıkıştırılmış kataloğu, manifesti ve mobil yedeği günceller. Çevrimdışı işlem yalnızca kayıtta bulunan bilgileri kullanır. Mağazanın ürün tipi ve kategori yolu günlük taramada ayrıca değerlendirilir.
 - `data/` ana kaynaktır. Düzenledikten sonra kökte `python3 scraper/catalog.py --bundle` ile doğrula ve `mobile/assets/` yedeğini yenile. Actions bunu her derlemede yapar.
-- KOLEKT 1.1.2 açılışta son doğrulanmış kataloğu, yoksa paketli yedeği gösterir. Arka planda `data/manifest.json` dosyasını kontrol eder. SHA-256 aynıysa tekrar katalog indirmez. Değiştiyse `products.json.gz` ile marka ve kombin listelerini indirir. Gzip kullanılamazsa `products.json` dosyasını dener. Doğrulanamayan güncelleme yerel kataloğun üzerine yazılmaz.
+- KOLEKT 1.2 açılışta son doğrulanmış kataloğu, yoksa paketli yedeği gösterir. Arka planda `data/manifest.json` dosyasını kontrol eder. SHA-256 aynıysa tekrar katalog indirmez. Değiştiyse `products.json.gz` ile marka ve kombin listelerini indirir. Gzip kullanılamazsa `products.json` dosyasını dener. Doğrulanamayan güncelleme yerel kataloğun üzerine yazılmaz.
 - `python3 scraper/catalog.py --bundle` doğrulamadan sonra sıkıştırılmış dosyayı ve manifesti de üretir. Güncellemelerde üç ürün dosyasını ve ilgili marka/kombin listelerini birlikte yayımla.
 - Doğrulanmış fotoğraflı ürünlerde **Mağazada Gör** bağlantısı harici tarayıcıda açılır. Uygulama yalnızca ürün ve fotoğraf bağlantısı bulunan kayıtları gösterir. Beden önerileri yaklaşık değerlerdir.
 - **Kategoriler** içinde ürün tipini veya Tüm Ürünler seçeneğini aç. Aynı gruptaki seçimlerden birinin, farklı gruplardaki seçimlerin hepsinin eşleşmesi gerekir. Sıralama TL fiyatını kullanır. Dolar fiyatlarında yaklaşık TL karşılığı Frankfurter kuruyla hesaplanır.

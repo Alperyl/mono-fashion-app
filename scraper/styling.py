@@ -4,7 +4,11 @@ import re
 import json
 from collections import defaultdict
 from pathlib import Path
-from normalize import fold
+
+if __package__:
+    from .normalize import fold
+else:
+    from normalize import fold
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 ALPHABET = " abcçdefgğhıijklmnoöprsştuüvyz"

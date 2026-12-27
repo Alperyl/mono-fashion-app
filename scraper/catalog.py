@@ -1,11 +1,20 @@
 """Validate and bundle the MONO feed."""
 
 import argparse
-from distribution import publish
 import json
-from normalize import COLORS, TYPES
 from pathlib import Path
 from shutil import copyfile
+
+if __package__:
+    from .categorizer import TYPES
+    from .distribution import publish
+    from .normalize import COLORS
+    from .styling import groups
+else:
+    from categorizer import TYPES
+    from distribution import publish
+    from normalize import COLORS
+    from styling import groups
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -45,7 +54,7 @@ def validate(brands, products, outfits):
     )
     for p in products:
         require(
-            p["category"] in {*TYPES, "Diğer"}
+            p["category"] in TYPES
             and p["color"] in {*COLORS, "Diğer"}
             and p["gender"] in ("Erkek", "Kadın", "Unisex"),
             p["id"],
@@ -65,7 +74,6 @@ def validate(brands, products, outfits):
             p["id"],
         )
     require(outfits, "Kombin bulunamadı")
-    from styling import groups
 
     buckets = groups(products)
     expected = {rows[0]["id"]: [p["id"] for p in rows] for rows in buckets.values()}
@@ -81,6 +89,14 @@ def validate(brands, products, outfits):
     )
 
 
+def bundle(products):
+    publish(DATA, products)
+    destination = ROOT / "mobile/assets"
+    destination.mkdir(exist_ok=True)
+    for name in ("brands.json", "products.json", "outfits.json"):
+        copyfile(DATA / name, destination / name)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bundle", action="store_true")
@@ -89,11 +105,7 @@ def main():
     validate(*(json.loads(path.read_text(encoding="utf8")) for path in files))
     if args.bundle:
         # Validation computes traits in memory. Preserve the original product fields.
-        publish(DATA, json.loads(files[1].read_bytes()))
-        destination = ROOT / "mobile/assets"
-        destination.mkdir(exist_ok=True)
-        for path in files:
-            copyfile(path, destination / path.name)
+        bundle(json.loads(files[1].read_bytes()))
 
 
 if __name__ == "__main__":
