@@ -2,6 +2,8 @@ import 'display_mode.dart';
 import 'scroll_controls.dart';
 import 'discovery.dart';
 import 'brand_rail.dart';
+import 'results.dart';
+import 'catalog_signals.dart';
 import 'entry.dart';
 import 'categories.dart';
 import 'dart:convert';
@@ -27,11 +29,17 @@ class Kolekt extends StatelessWidget {
   );
 }
 
-const tabs = ['Keşfet', 'Kategoriler', 'Favoriler'];
-const icons = [Icons.explore, Icons.grid_view_rounded, Icons.favorite];
+const tabs = ['Keşfet', 'Kategoriler', 'Kombin', 'Favoriler'];
+const icons = [
+  Icons.explore,
+  Icons.grid_view_rounded,
+  Icons.layers,
+  Icons.favorite,
+];
 const outlines = [
   Icons.explore_outlined,
   Icons.grid_view_outlined,
+  Icons.layers_outlined,
   Icons.favorite_border,
 ];
 
@@ -49,32 +57,29 @@ class _HomeState extends State<Home> {
   int tab = 0, fit = 1;
   double height = 175, weight = 72;
 
-  String query = '';
-
-  final discounted = <String>{};
+  final signals = CatalogSignals();
+  Set<String> get discounted => signals.discounts;
   final changes = <String, String>{};
   final favorites = <String>{};
   final studio = <String>[];
   final saved = <List<String>>[];
   final looks = <int, List<String>>{};
-  final search = TextEditingController();
-  final scroll = ScrollController();
   @override
   void initState() {
     super.initState();
     init();
   }
 
-  @override
-  void dispose() {
-    search.dispose();
-    scroll.dispose();
-    super.dispose();
-  }
-
   Future<void> init() async {
     prefs = await SharedPreferences.getInstance();
     catalog = widget.initialCatalog ?? await Catalog.load();
+    final preferred = prefs.getString('defaultGender');
+    if (preferred == 'Erkek' || preferred == 'Kadın') {
+      gender = preferred!;
+      directoryGender = gender;
+      entering = false;
+    }
+    signals.compare(prefs, catalog.products);
     favorites.addAll(prefs.getStringList('favorites') ?? []);
     studio.addAll(prefs.getStringList('studio') ?? []);
     for (final entry in prefs.getStringList('looks') ?? []) {
@@ -90,6 +95,9 @@ class _HomeState extends State<Home> {
       final fresh = await Catalog.load(online: true);
       if (!mounted) return;
       setState(() {
+        signals.discounts.clear();
+        signals.fewerSizes.clear();
+        signals.compare(prefs, fresh.products, fresh: true);
         for (final product in fresh.products) {
           final id = product['id'] as String;
           if (!favorites.contains(id)) continue;
@@ -131,26 +139,124 @@ class _HomeState extends State<Home> {
   String gender = 'Tümü', quick = 'Tümü';
   bool entering = true;
 
+  int directoryTab = 0, favoriteTab = 0;
+  int discoverColumns = 2, favoriteColumns = 2;
+  String directoryGender = 'Tümü', favoriteFilter = 'Tümü';
+  final visited = {0};
+  Selection initialFilters = {};
+
   void selectGender(String value) {
+    prefs.setString('defaultGender', value);
     setState(() {
       gender = value;
-
-      query = '';
-      search.clear();
+      directoryGender = value;
       quick = 'Tümü';
     });
   }
 
-  Selection active = {};
-  int sorting = 0;
-
   void navigate(int index) {
     FocusScope.of(context).unfocus();
     setState(() {
+      visited.add(index);
       tab = index;
-      selectedType = null;
     });
   }
+
+  Widget switcher(List<String> labels, int index, ValueChanged<int> onSelect) =>
+      Row(
+        children: [
+          for (var i = 0; i < labels.length; i++)
+            Expanded(
+              child: Semantics(
+                selected: index == i,
+                button: true,
+                child: InkWell(
+                  onTap: () => onSelect(i),
+                  child: Container(
+                    height: 46,
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                    decoration: BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: index == i ? lime : line,
+                          width: index == i ? 2 : 1,
+                        ),
+                      ),
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        labels[i],
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: index == i ? ink : muted,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      );
+
+  Widget profileButton() => IconButton(
+    tooltip: 'Profil',
+    icon: const Icon(Icons.person_outline),
+    onPressed: () => Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => StatefulBuilder(
+          builder: (_, update) => Scaffold(
+            appBar: AppBar(title: title('PROFİL', 20), centerTitle: false),
+            body: SafeArea(
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: profile((fn) {
+                  setState(fn);
+                  update(() {});
+                }),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget searchBar() => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+    child: TextField(
+      readOnly: true,
+      canRequestFocus: false,
+      showCursor: false,
+      enableInteractiveSelection: false,
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => CatalogSearch(
+            catalog: catalog,
+            prefs: prefs,
+            favorites: favorites,
+            onOpen: detail,
+            onFavorite: toggle,
+          ),
+        ),
+      ),
+      style: const TextStyle(fontSize: 14),
+      decoration: const InputDecoration(
+        hintText: searchHint,
+        hintStyle: TextStyle(color: muted),
+        prefixIcon: Icon(Icons.search, color: muted),
+        filled: true,
+        fillColor: mist,
+        border: searchBorder,
+        enabledBorder: searchBorder,
+      ),
+    ),
+  );
 
   Widget title(String text, [double size = 23]) => Text(
     text,
@@ -239,7 +345,7 @@ class _HomeState extends State<Home> {
   void toggle(RowData p) => change(() {
     if (favorites.remove(p['id'])) {
       changes.remove(p['id']);
-      discounted.remove(p['id']);
+
       prefs.remove("watch:${p['id']}");
     } else {
       favorites.add(p['id']);
@@ -247,49 +353,62 @@ class _HomeState extends State<Home> {
     }
   });
 
-  Widget grid(List<RowData> rows, String id) => rows.isEmpty
-      ? const Center(
-          child: Text(
-            'Eşleşen ürün bulunamadı.',
-            style: TextStyle(color: muted),
+  Widget grid(
+    List<RowData> rows,
+    String id,
+    int columns, {
+    String empty = 'Eşleşen ürün bulunamadı.',
+  }) => rows.isEmpty
+      ? Center(
+          child: Padding(
+            padding: gutter,
+            child: Text(
+              empty,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: muted),
+            ),
           ),
         )
-      : ProductGrid(
-          key: PageStorageKey(id),
-          discounts: id == 'liked' ? discounted : const {},
-          updates: id == 'liked' ? changes : const {},
-          rows: rows,
-          catalog: catalog,
-          favorites: favorites,
-          onOpen: detail,
-          onFavorite: toggle,
+      : GridSlide(
+          columns: columns,
+          child: ProductGrid(
+            key: PageStorageKey('$id-$columns'),
+            columns: columns,
+            discounts: discounted,
+            updates: changes,
+            lowStock: signals.fewerSizes,
+            rows: rows,
+            catalog: catalog,
+            favorites: favorites,
+            onOpen: detail,
+            onFavorite: toggle,
+          ),
+        );
+  @override
+  Widget build(BuildContext context) => !ready
+      ? const Scaffold(body: Center(child: CircularProgressIndicator()))
+      : Stack(
+          fit: StackFit.expand,
+          children: [
+            if (!entering || gender != 'Tümü')
+              ExcludeSemantics(
+                excluding: entering,
+                child: IgnorePointer(ignoring: entering, child: storefront()),
+              ),
+            if (entering)
+              EntryPanels(
+                onPick: selectGender,
+                onOpened: () => setState(() => entering = false),
+              ),
+          ],
         );
 
-  @override
-  Widget build(BuildContext context) => Stack(
-    fit: StackFit.expand,
-    children: [
-      if (!entering || gender != 'Tümü')
-        ExcludeSemantics(
-          excluding: entering,
-          child: IgnorePointer(ignoring: entering, child: storefront()),
-        ),
-      if (entering)
-        EntryPanels(
-          onPick: selectGender,
-          onOpened: () => setState(() => entering = false),
-        ),
-    ],
-  );
-
   Widget storefront() {
-    if (!ready)
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     return PopScope(
       canPop: tab == 0,
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) {
-          if (selectedType != null) {
+          if (tab == 1 && selectedType != null) {
             setState(() => selectedType = null);
           } else {
             navigate(0);
@@ -297,42 +416,22 @@ class _HomeState extends State<Home> {
         }
       },
       child: Scaffold(
+        resizeToAvoidBottomInset: false,
         backgroundColor: canvas,
         body: SafeArea(
           bottom: false,
-          child: switch (tab) {
-            0 => discover(),
-            1 => selectedType == null ? categories() : listing(),
-            2 => likedPage(),
-            _ => Column(
-              children: [
-                Row(
-                  children: [
-                    BackButton(onPressed: () => navigate(0)),
-                    if (tab == 3) ...[
-                      title('KOMBİN', 20),
-                      const Spacer(),
-                      const Icon(Icons.checkroom_outlined, size: 18),
-                      const SizedBox(width: 6),
-                      const Text(
-                        'Stüdyo',
-                        style: TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      const SizedBox(width: 16),
-                    ],
-                  ],
+          child: IndexedStack(
+            index: tab,
+            children: [
+              for (int i = 0; i < tabs.length; i++)
+                TickerMode(
+                  enabled: tab == i,
+                  child: visited.contains(i)
+                      ? page(i)
+                      : const SizedBox.shrink(),
                 ),
-                if (tab == 3) studioTabs(),
-                Expanded(
-                  child: ListView(
-                    controller: scroll,
-                    padding: const EdgeInsets.all(16),
-                    children: tab == 3 ? outfits() : profile(),
-                  ),
-                ),
-              ],
-            ),
-          },
+            ],
+          ),
         ),
         bottomNavigationBar: DecoratedBox(
           decoration: const BoxDecoration(
@@ -343,7 +442,7 @@ class _HomeState extends State<Home> {
             top: false,
             child: Row(
               children: [
-                for (int i = 0; i < 3; i++)
+                for (int i = 0; i < tabs.length; i++)
                   Expanded(
                     child: Semantics(
                       selected: tab == i,
@@ -369,7 +468,60 @@ class _HomeState extends State<Home> {
     );
   }
 
-  int? displayColumns;
+  Widget page(int index) => switch (index) {
+    0 => discover(),
+    1 =>
+      selectedType == null
+          ? categories()
+          : Results(
+              category: selectedType!,
+              initial: initialFilters,
+              onBack: () => setState(() => selectedType = null),
+              catalog: catalog,
+              rows: selectedType == allProducts
+                  ? catalog.products
+                  : catalog.products
+                        .where((p) => p['category'] == selectedType)
+                        .toList(),
+              favorites: favorites,
+              onOpen: detail,
+              onFavorite: toggle,
+            ),
+    2 => Column(
+      children: [
+        Padding(
+          padding: gutter,
+          child: Row(
+            children: [
+              title('KOMBİN', 20),
+              const Spacer(),
+              TextButton.icon(
+                onPressed: goSaved,
+                icon: const Icon(Icons.favorite_border, size: 17),
+                label: const Text(
+                  'Kaydedilen Kombinlere Git',
+                  style: TextStyle(fontSize: 12),
+                ),
+              ),
+            ],
+          ),
+        ),
+        switcher(
+          ['Hazır Kombinler', 'Kendi Kombinin'],
+          studioTab,
+          selectStudio,
+        ),
+        Expanded(
+          child: ListView(
+            key: PageStorageKey('studio-$studioTab'),
+            padding: const EdgeInsets.all(16),
+            children: outfits(),
+          ),
+        ),
+      ],
+    ),
+    _ => likedPage(),
+  };
 
   bool quickMatch(RowData p, String filter) =>
       filter == 'Tümü' || p['category'] == filter || fitOf(p).contains(filter);
@@ -394,7 +546,7 @@ class _HomeState extends State<Home> {
         )
         .toList();
     var filter = 'Tümü';
-    var columns = displayColumns ?? 2;
+    var columns = 2;
     Navigator.push(
       context,
       MaterialPageRoute<void>(
@@ -480,13 +632,36 @@ class _HomeState extends State<Home> {
 
   Widget discover() {
     final rows = catalog.featured
-        .where(
-          (p) =>
-              matchesGender(p['gender'], gender) &&
-              quickMatch(p, quick) &&
-              (query.trim().isEmpty || matches(p, brandName(p), query)),
-        )
+        .where((p) => matchesGender(p['gender'], gender))
         .toList();
+    final items = switch (quick) {
+      'Tümü' => <RowData>[],
+      'New Drop' =>
+        rows.where((p) => p['featured_kind'] == 'New Drop').toList(),
+      _ =>
+        catalog.products
+            .where(
+              (p) =>
+                  matchesGender(p['gender'], gender) &&
+                  (quick == 'İndirimdekiler'
+                      ? discounted.contains(p['id'])
+                      : quickMatch(p, quick)),
+            )
+            .toList(),
+    };
+    final filters = pills(
+      [
+        'Tümü',
+        'New Drop',
+        'İndirimdekiler',
+        'Boxy',
+        'Baggy',
+        'Oversize',
+        'Regular',
+      ],
+      quick,
+      (v) => setState(() => quick = v),
+    );
     return Discovery(
       header: Padding(
         padding: gutter,
@@ -500,7 +675,7 @@ class _HomeState extends State<Home> {
                 initialValue: gender,
                 onSelected: selectGender,
                 itemBuilder: (_) => [
-                  for (final value in ['Kadın', 'Erkek', 'Unisex', 'Tümü'])
+                  for (final value in ['Kadın', 'Erkek'])
                     PopupMenuItem(value: value, child: Text(value)),
                 ],
                 child: SizedBox(
@@ -522,30 +697,23 @@ class _HomeState extends State<Home> {
             ),
             if (offline)
               const Icon(Icons.cloud_off_outlined, size: 18, color: muted),
-            OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                minimumSize: const Size(64, 34),
-                textStyle: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              onPressed: () => navigate(3),
-              icon: const Icon(Icons.checkroom_outlined, size: 17),
-              label: const Text('Kombin'),
-            ),
-            IconButton(
-              tooltip: 'Profil',
-              onPressed: () => navigate(4),
-              icon: const Icon(Icons.person_outline),
-            ),
+            profileButton(),
           ],
         ),
       ),
       key: ValueKey(gender),
-      filters: '$quick-$query',
-      columns: displayColumns,
+      filters: quick,
+      showShelves: () => setState(() => quick = 'Tümü'),
+      filteredGrid: quick == 'Tümü'
+          ? null
+          : grid(
+              items,
+              'discover-$gender-$quick',
+              discoverColumns,
+              empty: quick == 'İndirimdekiler'
+                  ? 'Henüz fiyatı düşen ürün gözlenmedi.'
+                  : 'Eşleşen ürün bulunamadı.',
+            ),
       onBrand: openBrand,
       catalog: catalog,
       rows: rows,
@@ -555,309 +723,212 @@ class _HomeState extends State<Home> {
       controls: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-            child: TextField(
-              controller: search,
-              onChanged: (v) => setState(() => query = v),
-              textInputAction: TextInputAction.search,
-              style: const TextStyle(fontSize: 14),
-              decoration: InputDecoration(
-                hintText: 'Ürün, marka veya kalıp ara...',
-                hintStyle: const TextStyle(color: muted),
-                prefixIcon: const Icon(Icons.search, color: muted),
-                suffixIcon: query.isEmpty
-                    ? null
-                    : IconButton(
-                        onPressed: () => setState(() {
-                          search.clear();
-                          query = '';
-                        }),
-                        icon: const Icon(Icons.close),
-                      ),
-                filled: true,
-                fillColor: mist,
-                border: searchBorder,
-                enabledBorder: searchBorder,
-                focusedBorder: searchBorder.copyWith(
-                  borderSide: const BorderSide(color: muted),
-                ),
-              ),
+          searchBar(),
+          if (quick == 'Tümü')
+            filters
+          else
+            DisplayControls(
+              filters: filters,
+              columns: discoverColumns,
+              onChange: (n) => setState(() => discoverColumns = n),
             ),
-          ),
-          displayControls(
-            quick,
-            (v) => setState(() => quick = v),
-            displayColumns,
-            (v) => setState(() => displayColumns = v),
-          ),
         ],
       ),
     );
   }
 
-  Widget header(String text) => Container(
-    padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
-    alignment: Alignment.centerLeft,
-    child: title(caps(text), 22),
-  );
   Widget categories() {
-    final rows = catalog.products
-        .where((p) => matchesGender(p['gender'], gender))
-        .toList();
-    final names = {
-      allProducts,
-      ...types,
-      ...catalog.products.map((p) => p['category'] as String),
-    }.toList();
-    return Column(
-      children: [
-        header('Kategoriler'),
-        pills(['Tümü', 'Erkek', 'Kadın', 'Unisex'], gender, selectGender),
-        Expanded(
-          child: ListView.separated(
-            padding: gutter,
-            itemCount: names.length,
-            separatorBuilder: (_, i) => const Divider(),
-            itemBuilder: (_, i) {
-              final name = names[i];
-              final count = i == 0
-                  ? rows.length
-                  : rows.where((p) => p['category'] == name).length;
-              return ListTile(
-                contentPadding: EdgeInsets.zero,
-                minTileHeight: 62,
-                title: Text(
-                  name,
-                  style: TextStyle(
-                    fontWeight: i == 0 ? FontWeight.bold : FontWeight.w500,
-                  ),
-                ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('$count ürün', style: const TextStyle(color: muted)),
-                    const SizedBox(width: 10),
-                    const Icon(Icons.chevron_right, size: 20, color: muted),
-                  ],
-                ),
-                onTap: () => setState(() {
-                  selectedType = name;
-                  sorting = 0;
-                  active = {
-                    if (gender != 'Tümü') 'gender': <dynamic>{gender},
-                  };
-                }),
-              );
-            },
-          ),
-        ),
-      ],
+    final rows = catalog.products.where(
+      (p) => matchesGender(p['gender'], directoryGender),
     );
-  }
-
-  Future<void> sortMenu() async {
-    final next = await showModalBottomSheet<int>(
-      context: context,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            title('Sırala'),
-            gap,
-            for (final entry in [
-              'Önerilen',
-              'Artan Fiyat',
-              'Azalan Fiyat',
-            ].asMap().entries)
-              ListTile(
-                title: Text(entry.value),
-                trailing: sorting == entry.key ? const Icon(Icons.check) : null,
-                onTap: () => Navigator.pop(ctx, entry.key),
-              ),
-          ],
-        ),
-      ),
-    );
-    if (mounted && next != null) setState(() => sorting = next);
-  }
-
-  Widget listing() {
-    final rows = catalog.products
-        .where(
-          (p) => selectedType == allProducts || selectedType == p['category'],
-        )
-        .toList();
-    final result = filtered(rows, active, sorting);
-    final selection = active['brand'] ?? <dynamic>{};
-    final others = {...active}..remove('brand');
-    final ids = filtered(
-      rows,
-      others,
-      0,
-    ).where((p) => p['product_url'] != null).map((p) => p['brand']).toSet();
-    final brands = catalog.brands
-        .where(
-          (b) =>
-              brandMarks.containsKey(b['id']) &&
-              (ids.contains(b['id']) || selection.contains(b['id'])),
-        )
-        .toList();
-
-    final chips = [
-      for (final e in active.entries)
-        for (final v in e.value)
-          Center(
-            child: InputChip(
-              backgroundColor: mist,
-              side: const BorderSide(color: lime),
-              labelStyle: const TextStyle(color: lime),
-              deleteIconColor: lime,
-              shape: const StadiumBorder(),
-              label: Text(label(catalog, e.key, v)),
-              deleteIcon: const Icon(Icons.close, size: 16),
-              onDeleted: () => setState(() => e.value.remove(v)),
+    final categories = <String, int>{},
+        brands = <int, int>{},
+        fits = <String, int>{};
+    var count = 0;
+    for (final p in rows) {
+      count++;
+      categories.update(p['category'], (n) => n + 1, ifAbsent: () => 1);
+      brands.update(p['brand'], (n) => n + 1, ifAbsent: () => 1);
+      fits.update(fitOf(p), (n) => n + 1, ifAbsent: () => 1);
+    }
+    final ordered = catalog.brands.toList()
+      ..sort((a, b) => normalize(a['name']).compareTo(normalize(b['name'])));
+    Widget item(String name, int total, {RowData? brand, bool cut = false}) =>
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          minTileHeight: 62,
+          leading: brand == null
+              ? null
+              : CircleAvatar(backgroundColor: ink, child: brandMark(brand)),
+          title: Text(
+            name,
+            style: TextStyle(
+              fontWeight: name == allProducts
+                  ? FontWeight.bold
+                  : FontWeight.w500,
             ),
           ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('$total ürün', style: const TextStyle(color: muted)),
+              const SizedBox(width: 10),
+              const Icon(Icons.chevron_right, size: 20, color: muted),
+            ],
+          ),
+          onTap: () => setState(() {
+            selectedType = brand == null && !cut ? name : allProducts;
+            initialFilters = {
+              if (directoryGender != 'Tümü') 'gender': {directoryGender},
+              if (brand != null) 'brand': {brand['id']},
+              if (cut) 'cut_type': {name},
+            };
+          }),
+        );
+    final items = [
+      if (directoryTab == 0) ...[
+        item(allProducts, count),
+        for (final name in {
+          ...types,
+          'Takım',
+          'Diğer',
+          ...catalog.products.map((p) => p['category'] as String),
+        })
+          item(name, categories[name] ?? 0),
+      ] else if (directoryTab == 1)
+        for (final b in ordered) item(b['name'], brands[b['id']] ?? 0, brand: b)
+      else
+        for (final name in ['Baggy', 'Boxy', 'Oversize', 'Regular'])
+          item(name, fits[name] ?? 0, cut: true),
     ];
     return Column(
       children: [
-        Row(
-          children: [
-            BackButton(onPressed: () => setState(() => selectedType = null)),
-            Expanded(child: title(selectedType!, 21)),
-            Text('${result.length} ürün', style: const TextStyle(color: muted)),
-            const SizedBox(width: 16),
-          ],
+        searchBar(),
+        pills(
+          ['Tümü', 'Erkek', 'Kadın', 'Unisex'],
+          directoryGender,
+          (v) => setState(() => directoryGender = v),
         ),
-        const Divider(),
-        if (brands.isNotEmpty)
-          BrandRail(
-            brands: brands,
-            selected: selection.length == 1 ? selection.single as int : null,
-            multiple: selection,
-            onChanged: (id) => setState(() {
-              if (id == null) {
-                active.remove('brand');
-              } else {
-                active['brand'] = {id};
-              }
-            }),
-          ),
+        switcher(
+          ['Kategoriler', 'Markalar', 'Kalıplar'],
+          directoryTab,
+          (i) => setState(() => directoryTab = i),
+        ),
         Expanded(
-          child: ScrollControls(
-            resultsKey: '$selectedType-$sorting-$active',
-            controls: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextButton(
-                        onPressed: () async {
-                          final next = await showFilters(
-                            context,
-                            catalog,
-                            rows,
-                            active,
-                          );
-                          if (mounted && next != null)
-                            setState(() => active = next);
-                        },
-                        style: TextButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
-                        ),
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(Icons.tune, size: 19),
-                              const SizedBox(width: 6),
-                              const Text('Filtreler'),
-                              if (chips.isNotEmpty)
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 6),
-                                  child: CircleAvatar(
-                                    backgroundColor: lime,
-                                    radius: 10,
-                                    child: Text(
-                                      '${chips.length}',
-                                      style: const TextStyle(
-                                        color: canvas,
-                                        fontWeight: FontWeight.w800,
-                                        fontSize: 11,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    Container(width: 1, height: 22, color: line),
-                    Expanded(
-                      child: TextButton.icon(
-                        onPressed: sortMenu,
-                        style: TextButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
-                        ),
-                        icon: const Icon(Icons.swap_vert, size: 19),
-                        label: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            ['Sırala', 'Artan Fiyat', 'Azalan Fiyat'][sorting],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const Divider(),
-                if (chips.isNotEmpty) rail(48, chips),
-              ],
-            ),
-            body: grid(result, 'list-$selectedType-$sorting-$active'),
+          child: ListView.separated(
+            key: PageStorageKey('directory-$directoryTab'),
+            padding: gutter,
+            itemCount: items.length,
+            itemBuilder: (_, i) => items[i],
+            separatorBuilder: (_, i) => const Divider(),
           ),
         ),
       ],
     );
   }
 
+  void goSaved() {
+    favoriteTab = 1;
+    navigate(3);
+  }
+
+  Widget emptyState(
+    IconData icon,
+    String message,
+    String action,
+    VoidCallback tap,
+  ) => Center(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 44, color: muted),
+        gap,
+        title(message, 19),
+        gap,
+        FilledButton(onPressed: tap, child: Text(action)),
+      ],
+    ),
+  );
   Widget likedPage() {
     final rows = catalog.products
         .where((p) => favorites.contains(p['id']))
         .toList();
+    final shown = rows
+        .where(
+          (p) => switch (favoriteFilter) {
+            'İndirime Girenler' => discounted.contains(p['id']),
+            'Stoğu Azalanlar' =>
+              signals.fewerSizes.contains(p['id']) || !p['in_stock'],
+            _ => true,
+          },
+        )
+        .toList();
     return Column(
       children: [
-        header('Favoriler (${rows.length})'),
-        Expanded(
-          child: rows.isNotEmpty
-              ? grid(rows, 'liked')
-              : Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.favorite_border, size: 44, color: muted),
-                      gap,
-                      title('Henüz favorin yok', 20),
-                      gap,
-                      FilledButton(
-                        onPressed: () {
-                          search.clear();
-                          query = '';
-                          quick = 'Tümü';
-                          navigate(0);
-                        },
-                        child: const Text("Keşfet'e Git"),
-                      ),
-                    ],
-                  ),
-                ),
+        Padding(
+          padding: gutter,
+          child: Row(
+            children: [
+              Expanded(child: title('FAVORİLER', 21)),
+              profileButton(),
+            ],
+          ),
         ),
+        switcher(
+          ['Ürünler', 'Kombinler'],
+          favoriteTab,
+          (i) => setState(() => favoriteTab = i),
+        ),
+        if (favoriteTab == 0) ...[
+          DisplayControls(
+            filters: pills(
+              ['Tümü', 'İndirime Girenler', 'Stoğu Azalanlar'],
+              favoriteFilter,
+              (v) => setState(() => favoriteFilter = v),
+            ),
+            columns: favoriteColumns,
+            onChange: (n) => setState(() => favoriteColumns = n),
+          ),
+          Expanded(
+            child: rows.isEmpty
+                ? emptyState(
+                    Icons.favorite_border,
+                    'Henüz favorin yok',
+                    "Keşfet'e Git",
+                    () {
+                      quick = 'Tümü';
+                      favoriteFilter = 'Tümü';
+                      navigate(0);
+                    },
+                  )
+                : grid(
+                    shown,
+                    'liked-$favoriteFilter',
+                    favoriteColumns,
+                    empty: favoriteFilter == 'Stoğu Azalanlar'
+                        ? 'Bedeni azalan veya tükenen favori ürünün yok.'
+                        : 'Fiyatı düşen favori ürünün yok.',
+                  ),
+          ),
+        ] else
+          Expanded(
+            child: saved.isEmpty
+                ? emptyState(
+                    Icons.checkroom,
+                    'Henüz kaydedilen kombin yok',
+                    'Kombin Oluştur',
+                    () {
+                      selectStudio(1);
+                      navigate(2);
+                    },
+                  )
+                : ListView.builder(
+                    key: const PageStorageKey('saved'),
+                    padding: const EdgeInsets.all(16),
+                    itemCount: saved.length,
+                    itemBuilder: (_, i) => savedCard(i),
+                  ),
+          ),
       ],
     );
   }
@@ -870,7 +941,7 @@ class _HomeState extends State<Home> {
       MaterialPageRoute<void>(
         builder: (ctx) => StatefulBuilder(
           builder: (ctx, update) {
-            final added = studio.contains(p['id']);
+            final added = currentStudio.contains(p['id']);
             final suggested = size(p);
             return Scaffold(
               key: ValueKey("detail-${p['id']}"),
@@ -964,9 +1035,10 @@ class _HomeState extends State<Home> {
                           onPressed: () {
                             change(() {
                               if (added) {
-                                studio.remove(p['id']);
+                                currentStudio.remove(p['id']);
+                                if (baseId == p['id']) baseId = null;
                               } else {
-                                studio.add(p['id']);
+                                currentStudio.add(p['id']);
                               }
                             });
                             update(() {});
@@ -976,6 +1048,12 @@ class _HomeState extends State<Home> {
                                 ? 'Stüdyodan çıkar'
                                 : 'Kombin Stüdyosuna Ekle',
                           ),
+                        ),
+                        gap,
+                        OutlinedButton.icon(
+                          onPressed: () => combine(p),
+                          icon: const Icon(Icons.layers_outlined, color: lime),
+                          label: const Text('Bu Parçayla Kombinle'),
                         ),
                         if (related.isNotEmpty) ...[
                           gap,
@@ -1029,49 +1107,178 @@ class _HomeState extends State<Home> {
   }
 
   int studioTab = 0;
-  void selectStudio(int index) {
-    if (scroll.hasClients) scroll.jumpTo(0);
-    setState(() => studioTab = index);
-  }
+  String? baseId;
+  List<String>? editing, draft;
+  List<String> get currentStudio => draft ?? studio;
+  void selectStudio(int index) => setState(() => studioTab = index);
 
-  Widget studioTabs() {
-    const labels = ['Hazır Kombinler', 'Kendi Kombinin', 'Kaydedilenler'];
-    return Row(
-      children: [
-        for (var i = 0; i < labels.length; i++)
-          Expanded(
-            child: Semantics(
-              selected: studioTab == i,
-              button: true,
-              child: InkWell(
-                onTap: () => selectStudio(i),
-                child: Container(
-                  height: 46,
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 5),
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(
-                        color: studioTab == i ? lime : line,
-                        width: studioTab == i ? 2 : 1,
+  List<RowData> piecesFor(List<String> ids) => ids
+      .map((id) => catalog.products.where((p) => p['id'] == id).firstOrNull)
+      .whereType<RowData>()
+      .toList();
+
+  Widget savedCard(int index) {
+    final ids = saved[index];
+    final pieces = piecesFor(ids);
+    return block(
+      Column(
+        children: [
+          InkWell(
+            onTap: () {
+              editing = ids;
+              draft = ids.toList();
+              baseId = null;
+              studioTab = 1;
+              navigate(2);
+            },
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: title(
+                        'Kombin ${index + 1} · ${pieces.length} parça',
+                        17,
                       ),
                     ),
-                  ),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      labels[i],
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: studioTab == i ? ink : muted,
-                      ),
-                    ),
-                  ),
+                    const Icon(Icons.chevron_right, color: muted),
+                  ],
                 ),
-              ),
+                gap,
+                if (pieces.isNotEmpty)
+                  Row(
+                    children: [
+                      for (final p in pieces.take(4))
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 3),
+                            child: portrait(p),
+                          ),
+                        ),
+                      if (pieces.length == 1) const Spacer(),
+                    ],
+                  ),
+                if (pieces.length != ids.length)
+                  const Text('Bazı parçalar artık katalogda yok.'),
+                totalPrice(pieces),
+              ],
             ),
           ),
+          const Divider(),
+          TextButton.icon(
+            icon: const Icon(Icons.delete_outline, size: 18),
+            onPressed: () => change(() {
+              if (identical(editing, ids)) {
+                editing = null;
+                draft = null;
+                baseId = null;
+              }
+              saved.remove(ids);
+            }),
+            label: const Text('Kombini sil'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void saveStudio() {
+    change(() {
+      if (editing != null) {
+        editing!
+          ..clear()
+          ..addAll(currentStudio);
+        editing = null;
+        draft = null;
+      } else {
+        saved.add(studio.toList());
+        studio.clear();
+      }
+      baseId = null;
+    });
+    goSaved();
+  }
+
+  void combine(RowData p) {
+    change(() {
+      baseId = p['id'];
+      currentStudio.remove(baseId);
+      currentStudio.insert(0, baseId!);
+      studioTab = 1;
+    });
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    navigate(2);
+  }
+
+  Widget complements() {
+    final selected = baseId!;
+    final pieces = {for (final p in catalog.products) p['id'] as String: p};
+    final base = pieces[selected];
+    if (base == null) return const SizedBox.shrink();
+    // Only offer pairs already published together by the catalog.
+    final suggestions = <String>{};
+    for (final outfit in catalog.outfits) {
+      final options = outfit['options'] as List;
+      for (var side = 0; side < 2; side++) {
+        if ((options[side] as List).contains(selected)) {
+          suggestions.addAll((options[1 - side] as List).cast<String>());
+        }
+      }
+    }
+    suggestions.removeAll(currentStudio);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Baz parça · ${base['title']}',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(color: lime, fontWeight: FontWeight.w700),
+        ),
+        gap,
+        title('Tamamlayıcı parçalar', 17),
+        gap,
+        if (suggestions.isEmpty)
+          const Text(
+            'Bu parça için katalogda başka eşleşme yok. Parça ekleyerek kombinini tamamlayabilirsin.',
+            style: TextStyle(color: muted),
+          )
+        else
+          SizedBox(
+            height: 300,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: suggestions.length,
+              separatorBuilder: (_, i) => const SizedBox(width: 10),
+              itemBuilder: (_, i) {
+                final p = pieces[suggestions.elementAt(i)]!;
+                return SizedBox(
+                  width: 116,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      InkWell(
+                        onTap: () => detail(p),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [portrait(p), pieceInfo(p)],
+                        ),
+                      ),
+                      const Spacer(),
+                      OutlinedButton(
+                        onPressed: () =>
+                            change(() => currentStudio.add(p['id'])),
+                        child: const Text('Ekle'),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        gap,
+        const Divider(),
+        gap,
       ],
     );
   }
@@ -1146,10 +1353,7 @@ class _HomeState extends State<Home> {
   );
 
   Widget look(List<String> ids, {bool editable = false}) {
-    final pieces = ids
-        .map((id) => catalog.products.where((p) => p['id'] == id).firstOrNull)
-        .whereType<RowData>()
-        .toList();
+    final pieces = piecesFor(ids);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1164,7 +1368,10 @@ class _HomeState extends State<Home> {
               icon: Icon(editable ? Icons.close : Icons.swap_horiz),
               onPressed: () {
                 if (editable) {
-                  change(() => ids.remove(p['id']));
+                  change(() {
+                    ids.remove(p['id']);
+                    if (baseId == p['id']) baseId = null;
+                  });
                   return;
                 }
                 final alternatives = catalog.similar(p)
@@ -1197,11 +1404,7 @@ class _HomeState extends State<Home> {
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                     ),
-                    onPressed: () => change(() {
-                      saved.add(studio.toList());
-                      studio.clear();
-                      selectStudio(2);
-                    }),
+                    onPressed: saveStudio,
                     child: const FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text('Kombini Kaydet'),
@@ -1227,16 +1430,27 @@ class _HomeState extends State<Home> {
       gap,
       for (final entry in catalog.outfits.asMap().entries)
         readyLook(entry.key, entry.value),
-    ] else if (studioTab == 1)
+    ] else
       block(
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (studio.isEmpty)
+            if (editing != null)
+              TextButton(
+                onPressed: () {
+                  editing = null;
+                  draft = null;
+                  baseId = null;
+                  goSaved();
+                },
+                child: const Text('Düzenlemeyi iptal et'),
+              ),
+            if (baseId != null) complements(),
+            if (currentStudio.isEmpty)
               const Text(
                 'Ürün ayrıntısından parçalar ekle veya bir hazır kombini düzenle.',
               ),
-            look(studio, editable: true),
+            look(currentStudio, editable: true),
             gap,
             OutlinedButton.icon(
               onPressed: () => navigate(0),
@@ -1245,28 +1459,7 @@ class _HomeState extends State<Home> {
             ),
           ],
         ),
-      )
-    else ...[
-      if (saved.isEmpty)
-        const Center(
-          child: Text(
-            'Henüz kaydedilen kombin yok.',
-            style: TextStyle(color: muted),
-          ),
-        ),
-      for (final ids in saved)
-        block(
-          Column(
-            children: [
-              look(ids),
-              TextButton(
-                onPressed: () => change(() => saved.remove(ids)),
-                child: const Text('Kombini sil'),
-              ),
-            ],
-          ),
-        ),
-    ],
+      ),
   ];
   final expandedParts = <int, int>{};
   Widget readyLook(int index, RowData data) {
@@ -1424,8 +1617,8 @@ class _HomeState extends State<Home> {
                   label: const Text('Stüdyoya ekle'),
                   onPressed: () {
                     change(
-                      () => studio.addAll(
-                        ids.where((id) => !studio.contains(id)),
+                      () => currentStudio.addAll(
+                        ids.where((id) => !currentStudio.contains(id)),
                       ),
                     );
                     selectStudio(1);
@@ -1441,9 +1634,46 @@ class _HomeState extends State<Home> {
     );
   }
 
-  List<Widget> profile() => [
-    title('PROFİL', 22),
-    gap,
+  String typicalSize(String department) {
+    final counts = <String, int>{};
+    for (final p in catalog.products) {
+      if (p['department'] != department ||
+          p['in_stock'] != true ||
+          !matchesGender(p['gender'], gender))
+        continue;
+      final recommended = size(p);
+      if (recommended.isNotEmpty && recommended != 'Belirtilmemiş') {
+        counts.update(recommended, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+    if (counts.isEmpty) return '—';
+    return counts.entries.reduce((a, b) => a.value >= b.value ? a : b).key;
+  }
+
+  Widget sizeSummary() => block(
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        title('Senin İçin Önerilen Beden Özeti', 18),
+        gap,
+        for (final department in ['Üst Giyim', 'Alt Giyim'])
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(
+              children: [
+                Expanded(child: Text(department)),
+                capsule(typicalSize(department), highlight: true),
+              ],
+            ),
+          ),
+        const Text(
+          'Stoktaki ürünlerde en sık önerilen bedenler. Kesim ve markaya göre değişebilir.',
+          style: TextStyle(color: muted, fontSize: 12),
+        ),
+      ],
+    ),
+  );
+  List<Widget> profile(StateSetter refresh) => [
     block(
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1456,7 +1686,7 @@ class _HomeState extends State<Home> {
             max: 215,
             divisions: 75,
             value: height,
-            onChanged: (v) => setState(() => height = v),
+            onChanged: (v) => refresh(() => height = v),
             onChangeEnd: (v) => prefs.setDouble('height', v),
           ),
           title('Kilo • ${weight.round()} kg', 18),
@@ -1465,7 +1695,7 @@ class _HomeState extends State<Home> {
             max: 160,
             divisions: 120,
             value: weight,
-            onChanged: (v) => setState(() => weight = v),
+            onChanged: (v) => refresh(() => weight = v),
             onChangeEnd: (v) => prefs.setDouble('weight', v),
           ),
         ],
@@ -1481,17 +1711,30 @@ class _HomeState extends State<Home> {
             List.generate(
               3,
               (i) => choice(fits[i], fit == i, () {
-                setState(() => fit = i);
+                refresh(() => fit = i);
                 prefs.setInt('fit', i);
               }),
             ),
           ),
-          gap,
-          const Text(
-            'Öneriler örnek ölçülerden tahmin edilir. Satın almadan önce mağazanın beden tablosunu kontrol et.',
-            style: TextStyle(color: muted),
-          ),
         ],
+      ),
+    ),
+    sizeSummary(),
+    ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: const Text('Varsayılan Cinsiyet'),
+      trailing: DropdownButton<String>(
+        value: gender,
+        items: [
+          for (final g in ['Kadın', 'Erkek'])
+            DropdownMenuItem(value: g, child: Text(g)),
+        ],
+        onChanged: (v) {
+          if (v != null) {
+            selectGender(v);
+            refresh(() {});
+          }
+        },
       ),
     ),
   ];

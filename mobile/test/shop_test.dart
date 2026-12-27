@@ -232,10 +232,20 @@ void main() {
   testWidgets('Keşfet ve marka sayfasında düzen sağdan değişir', (t) async {
     await open(t);
     final button = find.byKey(const ValueKey('display-mode'));
+    expect(button, findsNothing);
+    await t.tap(find.text('New Drop'));
+    await t.pumpAndSettle();
+    expect(
+      t
+          .widget<ProductGrid>(find.byType(ProductGrid))
+          .rows
+          .every((p) => p['featured_kind'] == 'New Drop'),
+      isTrue,
+    );
     expect(t.getCenter(button).dx, greaterThan(325));
     expect(
       t.getCenter(button).dy,
-      closeTo(t.getCenter(find.text('Tümü')).dy, 3),
+      closeTo(t.getCenter(find.text('New Drop')).dy, 3),
     );
     Future<void> change(int count, Axis axis) async {
       await t.tap(button);
@@ -260,8 +270,8 @@ void main() {
       );
     }
 
-    for (final n in [1, 2, 4, 8]) {
-      await change(n, Axis.horizontal);
+    for (final n in [4, 8, 1, 2]) {
+      await change(n, Axis.vertical);
       if (n == 4 || n == 8) {
         final favorite = find.byTooltip('Favorilere ekle').first;
         expect(t.getSize(favorite).width, lessThanOrEqualTo(n == 8 ? 24 : 40));
@@ -271,9 +281,12 @@ void main() {
         await t.pumpAndSettle();
       }
     }
+    await t.tap(find.byKey(const ValueKey('brand-all')));
+    await t.pumpAndSettle();
+    expect(button, findsNothing);
     await t.tap(find.byKey(const ValueKey('open-brand-3')));
     await t.pumpAndSettle();
-    for (final n in [1, 2, 4, 8]) {
+    for (final n in [4, 8, 1, 2]) {
       await change(n, Axis.vertical);
     }
     await t.tap(find.text('Pantolon'));
@@ -348,6 +361,9 @@ void main() {
 
   testWidgets('Keşfet, arama, ürün detayı ve kalıcı favoriler', (t) async {
     await open(t);
+    await t.tap(find.byType(TextField));
+    await t.pumpAndSettle();
+    expect(find.text('Popüler aramalar'), findsOneWidget);
     await t.enterText(find.byType(TextField), 'baggy');
     await t.pumpAndSettle();
     expect(
@@ -358,7 +374,8 @@ void main() {
           .rows,
       isNotEmpty,
     );
-    await t.enterText(find.byType(TextField), '');
+    expect(find.text('Sırala'), findsOneWidget);
+    await t.tap(find.byType(BackButton));
     await t.pumpAndSettle();
     final p = t
         .widget<ProductGrid>(
@@ -434,5 +451,105 @@ void main() {
     await t.tap(find.text('Filtreleri Uygula (${rows.length} Ürün)'));
     await t.pumpAndSettle();
     expect(find.byType(InputChip), findsOneWidget);
+  });
+
+  testWidgets('Tercih sonraki açılışta ve menüden değiştirilince korunur', (
+    t,
+  ) async {
+    await open(t);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('defaultGender'), 'Erkek');
+    await t.tap(find.byTooltip('Kategori değiştir'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Kadın'));
+    await t.pumpAndSettle();
+    expect(prefs.getString('defaultGender'), 'Kadın');
+    await t.pumpWidget(const SizedBox.shrink());
+    await t.pumpWidget(
+      MaterialApp(
+        theme: shopTheme,
+        home: Home(initialCatalog: catalog),
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('KADIN'), findsNothing);
+    expect(find.text('Kadın'), findsOneWidget);
+    expect(find.text('KOLEKT'), findsOneWidget);
+  });
+  testWidgets('Dört sekmede kategori konumu ve görünümü korunur', (t) async {
+    await open(t);
+    expect(tabs, ['Keşfet', 'Kategoriler', 'Kombin', 'Favoriler']);
+    Future<void> tab(String label) async {
+      await t.tap(find.byTooltip(label));
+      await t.pumpAndSettle();
+    }
+
+    await tab('Kategoriler');
+    await t.tap(find.text('Kalıplar'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Baggy'));
+    await t.pumpAndSettle();
+    final grid = find.byType(ProductGrid);
+    expect(
+      t.widget<ProductGrid>(grid).rows.every((p) => fitOf(p) == 'Baggy'),
+      isTrue,
+    );
+    await t.tap(find.byKey(const ValueKey('display-mode')));
+    await t.pumpAndSettle();
+    await dragList(t, -240);
+    final scroll = find
+        .descendant(of: grid, matching: find.byType(Scrollable))
+        .first;
+    final offset = t.state<ScrollableState>(scroll).position.pixels;
+    expect(offset, greaterThan(0));
+    await tab('Kombin');
+    await tab('Favoriler');
+    await tab('Keşfet');
+    await tab('Kategoriler');
+    expect(t.widget<ProductGrid>(grid).columns, 4);
+    expect(t.state<ScrollableState>(scroll).position.pixels, offset);
+    await t.tap(find.byType(BackButton));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Markalar'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Flaw Wear'));
+    await t.pumpAndSettle();
+    final rows = t.widget<ProductGrid>(grid).rows;
+    expect(
+      rows,
+      catalog.products
+          .where((p) => p['brand'] == 3 && p['gender'] != 'Kadın')
+          .toList(),
+    );
+  });
+  testWidgets('Arama tüm kataloğu tarar ve geçmiş silinebilir', (t) async {
+    await open(t);
+    await t.tap(find.byTooltip('Kategoriler'));
+    await t.pumpAndSettle();
+    await t.tap(find.byType(TextField));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Pantolon'));
+    await t.pumpAndSettle();
+    final rows = t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
+    expect(rows.any((p) => p['featured_kind'] == null), isTrue);
+    expect(
+      rows,
+      catalog.products
+          .where(
+            (p) => matches(p, catalog.brand(p['brand'])['name'], 'Pantolon'),
+          )
+          .toList(),
+    );
+    await t.tap(find.byType(BackButton));
+    await t.pumpAndSettle();
+    await t.tap(find.byType(TextField));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Aramayı sil'));
+    await t.pumpAndSettle();
+    expect(find.text('Son aramalar'), findsNothing);
+    expect(
+      (await SharedPreferences.getInstance()).getStringList('recentSearches'),
+      isEmpty,
+    );
   });
 }

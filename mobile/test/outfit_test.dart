@@ -28,9 +28,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('ERKEK'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Kombin'));
+    await tester.tap(find.byTooltip('Kombin'));
     await tester.pumpAndSettle();
-    expect(tester.getCenter(find.byType(BackButton)).dx, lessThan(70));
+    expect(find.text('Hazır Kombinler'), findsOneWidget);
     final cover = find.byKey(const ValueKey('outfit-0-0'));
     await tester.ensureVisible(cover);
     await tester.pumpAndSettle();

@@ -12,6 +12,26 @@ const brandMarks = {
   9: '9.webp',
 };
 
+Widget brandMark(RowData brand) {
+  final id = brand['id'];
+  final file = brandMarks[id];
+  return file == null
+      ? Center(
+          child: Text(
+            brand['name'].toString().substring(0, 1).toUpperCase(),
+            style: const TextStyle(fontWeight: FontWeight.w800, color: canvas),
+          ),
+        )
+      : Padding(
+          padding: EdgeInsets.all(id == 3 || id == 9 ? 5 : 9),
+          child: Image.asset(
+            'assets/brands/$file',
+            fit: BoxFit.contain,
+            excludeFromSemantics: true,
+          ),
+        );
+}
+
 class BrandRail extends StatefulWidget {
   const BrandRail({
     super.key,
@@ -94,14 +114,7 @@ class _BrandRailState extends State<BrandRail> {
                                 : Icons.shuffle_rounded,
                             color: ink,
                           )
-                        : Padding(
-                            padding: EdgeInsets.all(id == 3 || id == 9 ? 5 : 9),
-                            child: Image.asset(
-                              'assets/brands/${brandMarks[id]}',
-                              fit: BoxFit.contain,
-                              excludeFromSemantics: true,
-                            ),
-                          ),
+                        : brandMark(brand!),
                   ),
                 ),
               ),

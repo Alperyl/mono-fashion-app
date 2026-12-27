@@ -123,7 +123,7 @@ Widget compactHeart(bool liked, VoidCallback toggle, bool dense) => Tooltip(
 
 class ProductGrid extends StatelessWidget {
   final List<RowData> rows;
-  final Set<String> discounts;
+  final Set<String> discounts, lowStock;
   final Map<String, String> updates;
   final double? shelfWidth;
   final int? columns;
@@ -153,6 +153,7 @@ class ProductGrid extends StatelessWidget {
     super.key,
     required this.rows,
     this.discounts = const {},
+    this.lowStock = const {},
     this.updates = const {},
     this.shelfWidth,
     this.columns,
@@ -192,6 +193,8 @@ class ProductGrid extends StatelessWidget {
               ? 'Tekrar stokta'
               : !p['in_stock']
               ? 'Tükendi'
+              : lowStock.contains(p['id'])
+              ? 'Beden azaldı'
               : null;
           return GestureDetector(
             key: ValueKey(p['id']),
