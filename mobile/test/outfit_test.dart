@@ -20,6 +20,8 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(MaterialApp(home: Home(initialCatalog: catalog)));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Erkek'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Kombin'));
     await tester.pumpAndSettle();
     final cover = find.byKey(const ValueKey('outfit-0-0'));

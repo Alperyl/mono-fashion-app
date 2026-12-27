@@ -48,7 +48,7 @@ void main() {
     }
     expect(priceText({'price': 1234.5}), '1.234,50 ₺');
   });
-  Future<void> open(WidgetTester tester) async {
+  Future<void> open(WidgetTester tester, {bool enter = true}) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
@@ -61,7 +61,60 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    if (!enter) return;
+    await tester.tap(find.text('Erkek'));
+    await tester.pumpAndSettle();
   }
+
+  testWidgets(
+    'Kadın ve erkek panelleri ayrılır, marka ve karma seçimleri çalışır',
+    (t) async {
+      await open(t, enter: false);
+      final women = find.text('Kadın');
+      final men = find.text('Erkek');
+      final top = t.getCenter(women).dy;
+      final bottom = t.getCenter(men).dy;
+      expect(top, lessThan(422));
+      expect(bottom, greaterThan(422));
+      await t.tap(women);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 270));
+      expect(t.getCenter(women.first).dy, lessThan(top));
+      expect(t.getCenter(men).dy, greaterThan(bottom));
+      await t.pumpAndSettle();
+      List<RowData> results() =>
+          t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
+      expect(results(), isNotEmpty);
+      expect(results().every((p) => p['gender'] != 'Erkek'), isTrue);
+      final mixed = results();
+      await t.tap(find.byKey(const ValueKey('brand-9')));
+      await t.pumpAndSettle();
+      expect(
+        results().every((p) => p['brand'] == 9 && p['gender'] != 'Erkek'),
+        isTrue,
+      );
+      await t.tap(find.byKey(const ValueKey('brand-all')));
+      await t.pumpAndSettle();
+      expect(results(), mixed);
+      await t.tap(find.byTooltip('Profil'));
+      await t.pumpAndSettle();
+      expect(find.text('Markalara göre öneriler'), findsNothing);
+      expect(find.byType(Slider), findsNWidgets(2));
+    },
+  );
+
+  testWidgets('Marka şeridi sağdaki amblemlere kaydırılır', (t) async {
+    await open(t);
+    await t.fling(find.byType(PageView), const Offset(-260, 0), 900);
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('brand-9')));
+    await t.pumpAndSettle();
+    final rows = t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
+    expect(
+      rows.every((p) => p['brand'] == 9 && p['gender'] != 'Kadın'),
+      isTrue,
+    );
+  });
 
   testWidgets('Keşfet, arama, ürün detayı ve kalıcı favoriler', (t) async {
     await open(t);
@@ -70,7 +123,7 @@ void main() {
     expect(t.widget<ProductGrid>(find.byType(ProductGrid)).rows, isNotEmpty);
     await t.enterText(find.byType(TextField), '');
     await t.pumpAndSettle();
-    final p = catalog.featured.first;
+    final p = t.widget<ProductGrid>(find.byType(ProductGrid)).rows.first;
     await t.tap(find.byKey(ValueKey(p['id'])));
     await t.pumpAndSettle();
     expect(find.text('Mağazada Gör'), findsOneWidget);

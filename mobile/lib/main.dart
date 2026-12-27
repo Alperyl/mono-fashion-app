@@ -1,3 +1,5 @@
+import 'brand_rail.dart';
+import 'entry.dart';
 import 'categories.dart';
 import 'dart:convert';
 import 'shop.dart';
@@ -120,6 +122,19 @@ class _HomeState extends State<Home> {
 
   String? selectedType;
   String gender = 'Tümü', quick = 'Tümü';
+  bool entering = true;
+  int? brandFilter;
+
+  void selectGender(String value) {
+    setState(() {
+      gender = value;
+      brandFilter = null;
+      query = '';
+      search.clear();
+      quick = 'Tümü';
+    });
+  }
+
   Selection active = {};
   int sorting = 0;
 
@@ -216,7 +231,23 @@ class _HomeState extends State<Home> {
         );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      if (!entering || gender != 'Tümü')
+        ExcludeSemantics(
+          excluding: entering,
+          child: IgnorePointer(ignoring: entering, child: storefront()),
+        ),
+      if (entering)
+        EntryPanels(
+          onPick: selectGender,
+          onOpened: () => setState(() => entering = false),
+        ),
+    ],
+  );
+
+  Widget storefront() {
     if (!ready)
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     return PopScope(
@@ -302,12 +333,24 @@ class _HomeState extends State<Home> {
   }
 
   Widget discover() {
-    final browsing = query.trim().isEmpty && quick == 'Tümü';
+    final available = catalog.products.where(
+      (p) => p['product_url'] != null && matchesGender(p['gender'], gender),
+    );
+    final ids = available.map((p) => p['brand']).toSet();
+    final brands = catalog.brands
+        .where((b) => brandMarks.containsKey(b['id']) && ids.contains(b['id']))
+        .toList();
+    final selected = ids.contains(brandFilter) ? brandFilter : null;
+    final browsing =
+        query.trim().isEmpty && quick == 'Tümü' && selected == null;
     final rows = browsing
         ? catalog.featured
-        : catalog.products
+              .where((p) => matchesGender(p['gender'], gender))
+              .toList()
+        : available
               .where(
                 (p) =>
+                    (selected == null || p['brand'] == selected) &&
                     (quick == 'Tümü' ||
                         p['category'] == quick ||
                         fitOf(p).contains(quick)) &&
@@ -328,7 +371,29 @@ class _HomeState extends State<Home> {
                   letterSpacing: 1.6,
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: 6),
+              Flexible(
+                child: PopupMenuButton<String>(
+                  tooltip: 'Kategori değiştir',
+                  initialValue: gender,
+                  onSelected: selectGender,
+                  itemBuilder: (_) => [
+                    for (final value in ['Kadın', 'Erkek', 'Unisex', 'Tümü'])
+                      PopupMenuItem(value: value, child: Text(value)),
+                  ],
+                  child: SizedBox(
+                    height: 46,
+                    child: Row(
+                      children: [
+                        Flexible(
+                          child: Text(gender, overflow: TextOverflow.ellipsis),
+                        ),
+                        const Icon(Icons.expand_more, size: 16),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
               if (offline)
                 const Icon(Icons.cloud_off_outlined, size: 18, color: muted),
               TextButton.icon(
@@ -343,6 +408,12 @@ class _HomeState extends State<Home> {
               ),
             ],
           ),
+        ),
+        BrandRail(
+          key: ValueKey(gender),
+          brands: brands,
+          selected: selected,
+          onChanged: (value) => setState(() => brandFilter = value),
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
@@ -388,7 +459,7 @@ class _HomeState extends State<Home> {
           quick,
           (v) => setState(() => quick = v),
         ),
-        Expanded(child: grid(rows, 'discover-$quick-$query')),
+        Expanded(child: grid(rows, 'discover-$gender-$selected-$quick-$query')),
       ],
     );
   }
@@ -410,11 +481,7 @@ class _HomeState extends State<Home> {
     return Column(
       children: [
         header('Kategoriler'),
-        pills(
-          ['Tümü', 'Erkek', 'Kadın', 'Unisex'],
-          gender,
-          (v) => setState(() => gender = v),
-        ),
+        pills(['Tümü', 'Erkek', 'Kadın', 'Unisex'], gender, selectGender),
         Expanded(
           child: ListView.separated(
             padding: gutter,
@@ -1125,26 +1192,5 @@ class _HomeState extends State<Home> {
         ],
       ),
     ),
-    title('Markalara göre öneriler', 21),
-    gap,
-    for (final b in catalog.brands)
-      block(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            title(b['name'], 18),
-            gap,
-            flow(
-              catalog.products
-                  .where(
-                    (p) =>
-                        p['brand'] == b['id'] &&
-                        cuts.containsKey(p['cut_type']),
-                  )
-                  .map((p) => Text("${cuts[p['cut_type']]} · ${size(p)}  ")),
-            ),
-          ],
-        ),
-      ),
   ];
 }

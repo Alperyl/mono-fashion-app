@@ -1,0 +1,100 @@
+import 'package:material_ui/material_ui.dart';
+import 'catalog.dart';
+import 'shop.dart';
+
+const brandMarks = {
+  3: '3.png',
+  4: '4.png',
+  5: '5.png',
+  6: '6.jpeg',
+  7: '7.png',
+  8: '8.png',
+  9: '9.webp',
+};
+
+class BrandRail extends StatefulWidget {
+  const BrandRail({
+    super.key,
+    required this.brands,
+    required this.selected,
+    required this.onChanged,
+  });
+  final List<RowData> brands;
+  final int? selected;
+  final ValueChanged<int?> onChanged;
+
+  @override
+  State<BrandRail> createState() => _BrandRailState();
+}
+
+class _BrandRailState extends State<BrandRail> {
+  final controller = PageController(viewportFraction: .19, keepPage: false);
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 74,
+    child: Padding(
+      padding: const EdgeInsets.only(left: 10),
+      child: PageView.builder(
+        controller: controller,
+        padEnds: false,
+        itemCount: widget.brands.length + 1,
+        itemBuilder: (context, index) {
+          final brand = index == 0 ? null : widget.brands[index - 1];
+          final id = brand?['id'] as int?;
+          final name = brand?['name'] as String? ?? 'Karma';
+          final selected = widget.selected == id;
+          return Center(
+            child: Semantics(
+              button: true,
+              selected: selected,
+              label: name,
+              child: InkWell(
+                key: ValueKey('brand-${id ?? "all"}'),
+                customBorder: const CircleBorder(),
+                onTap: () => widget.onChanged(selected ? null : id),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  width: 62,
+                  height: 62,
+                  padding: const EdgeInsets.all(3),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: selected ? ink : line,
+                      width: selected ? 2 : 1,
+                    ),
+                  ),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: id == null && selected ? ink : Colors.white,
+                    ),
+                    child: id == null
+                        ? Icon(
+                            Icons.shuffle_rounded,
+                            color: selected ? Colors.white : ink,
+                          )
+                        : Padding(
+                            padding: EdgeInsets.all(id == 3 || id == 9 ? 5 : 9),
+                            child: Image.asset(
+                              'assets/brands/${brandMarks[id]}',
+                              fit: BoxFit.contain,
+                              excludeFromSemantics: true,
+                            ),
+                          ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    ),
+  );
+}
