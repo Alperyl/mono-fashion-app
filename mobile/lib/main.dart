@@ -1256,7 +1256,7 @@ class _HomeState extends State<Home> {
           )
         else
           SizedBox(
-            height: 300,
+            height: 222 + MediaQuery.textScalerOf(context).scale(88),
             child: ListView.separated(
               key: PageStorageKey("complements-$selected"),
               scrollDirection: Axis.horizontal,
@@ -1307,7 +1307,10 @@ class _HomeState extends State<Home> {
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
       ),
-      Text(displayPrice(p), style: priceStyle),
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(displayPrice(p), maxLines: 1, style: priceStyle),
+      ),
     ],
   );
 
