@@ -1,0 +1,13 @@
+name: Aksesuarix TRY check
+on:
+  push:
+    branches: [aksesuarix-try]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -r scraper/requirements.txt
+      - run: python scraper/check_try.py
