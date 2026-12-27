@@ -256,9 +256,7 @@ class ProductGrid extends StatelessWidget {
                 if (!dense) ...[
                   const SizedBox(height: 9),
                   if (!compact)
-                    brandLabel(
-                      "${catalog.brand(p['brand'])['name']}${p['product_url'] == null ? ' · Örnek' : ''}",
-                    ),
+                    brandLabel(catalog.brand(p['brand'])['name']),
                   const SizedBox(height: 3),
                   Text(
                     p['title'],

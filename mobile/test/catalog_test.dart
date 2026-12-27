@@ -27,10 +27,13 @@ void main() {
     final c = await Catalog.load();
     expect(c.brand(9)['name'], 'VOIDTR');
     expect(c.products.any((p) => p['brand'] == 9), isTrue);
-    expect(
-      c.products.map((p) => p['cut_type']).toSet(),
-      containsAll(cuts.keys.where((key) => !['Regular', 'Boxy'].contains(key))),
-    );
+    expect(c.brands.map((b) => b['id']).toSet(),
+        c.products.map((p) => p['brand']).toSet());
+    for (final p in c.products) {
+      expect(p['product_url'], startsWith('https://'));
+      expect(p['image_url'], startsWith('https://'));
+      expect(p['cut_type'], anyOf('', isIn(cuts.keys)));
+    }
     final dates = c.products.map((p) => p['added_at']).toList();
     expect(
       dates,
@@ -63,6 +66,14 @@ void main() {
         }
       }
     }
+  });
+  test('Ürünsüz mağaza dizine ve vitrine girmez', () async {
+    final c = await Catalog.load();
+    final first = c.featured.first;
+    final small = Catalog(c.brands, [first], []);
+    expect(small.brands.single['id'], first['brand']);
+    expect(small.featured, [first]);
+    expect(Catalog(c.brands, [], []).brands, isEmpty);
   });
   test('Kalıp tercihi beden önerisini değiştirir', () {
     final p = {

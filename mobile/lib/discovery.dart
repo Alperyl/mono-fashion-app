@@ -41,7 +41,8 @@ class _DiscoveryState extends State<Discovery> {
   @override
   void didUpdateWidget(Discovery oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.filters != widget.filters) {
+    if (oldWidget.filters != widget.filters ||
+        !widget.rows.any((p) => p['brand'] == highlighted)) {
       highlighted = null;
     }
   }
@@ -94,6 +95,7 @@ class _DiscoveryState extends State<Discovery> {
                 final index = id == null
                     ? 0
                     : brands.indexWhere((b) => b['id'] == id);
+                if (index < 0) return;
                 setState(() => highlighted = id);
                 void jump() {
                   if (!mounted || !scroll.hasClients) return;

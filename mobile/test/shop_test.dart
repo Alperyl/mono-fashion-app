@@ -453,6 +453,25 @@ void main() {
     expect(find.byType(InputChip), findsOneWidget);
   });
 
+  testWidgets('Cinsiyet değişince açık kategori eski filtreyle kalmaz', (t) async {
+    await open(t);
+    Future<void> tap(Finder target) async {
+      await t.tap(target);
+      await t.pumpAndSettle();
+    }
+
+    await tap(find.byTooltip('Kategoriler'));
+    await tap(find.text('Tüm Ürünler'));
+    await tap(find.byTooltip('Keşfet'));
+    await tap(find.byTooltip('Kategori değiştir'));
+    await tap(find.text('Kadın'));
+    await tap(find.byTooltip('Kategoriler'));
+    await tap(find.text('Tüm Ürünler'));
+    final rows = t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
+    expect(rows, isNotEmpty);
+    expect(rows.every((p) => p['gender'] != 'Erkek'), isTrue);
+  });
+
   testWidgets('Tercih sonraki açılışta ve menüden değiştirilince korunur', (
     t,
   ) async {

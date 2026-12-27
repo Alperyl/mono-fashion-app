@@ -148,6 +148,7 @@ class _HomeState extends State<Home> {
   void selectGender(String value) {
     prefs.setString('defaultGender', value);
     setState(() {
+      if (gender != value || directoryGender != value) selectedType = null;
       gender = value;
       directoryGender = value;
       quick = 'Tümü';
@@ -964,10 +965,7 @@ class _HomeState extends State<Home> {
                     onPressed: () async {
                       try {
                         if (await launchUrl(
-                          Uri.parse(
-                            p['product_url'] ??
-                                catalog.brand(p['brand'])['url'],
-                          ),
+                          Uri.parse(p['product_url']),
                           mode: LaunchMode.externalApplication,
                         ))
                           return;
@@ -978,9 +976,7 @@ class _HomeState extends State<Home> {
                         );
                     },
                     icon: const Icon(Icons.open_in_new, size: 17),
-                    label: Text(
-                      p['product_url'] == null ? 'MAĞAZAYI AÇ' : 'MAĞAZADA GÖR',
-                    ),
+                    label: const Text('MAĞAZADA GÖR'),
                   ),
                 ),
               ),

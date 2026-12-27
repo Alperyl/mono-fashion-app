@@ -42,6 +42,10 @@ class _ResultsState extends State<Results> {
   @override
   void didUpdateWidget(Results oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.catalog != widget.catalog) {
+      final activeIds = widget.catalog.brands.map((b) => b['id']).toSet();
+      active['brand']?.removeWhere((id) => !activeIds.contains(id));
+    }
     if (widget.onBack == null && widget.category != oldWidget.category)
       active = {};
   }

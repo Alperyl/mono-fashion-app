@@ -104,7 +104,14 @@ String compareProduct(RowData old, RowData current) {
 
 class Catalog {
   final List<RowData> brands, products, outfits;
-  Catalog(this.brands, this.products, this.outfits);
+  Catalog(List<RowData> stores, this.products, this.outfits)
+      : brands = _activeStores(stores, products);
+
+  static List<RowData> _activeStores(List<RowData> stores, List<RowData> rows) {
+    final ids = rows.map((p) => p['brand']).toSet();
+    return stores.where((b) => ids.contains(b['id'])).toList();
+  }
+
   List<RowData> get featured {
     final groups = <int, List<RowData>>{};
     for (final p in products) {
@@ -146,7 +153,7 @@ class Catalog {
   static Future<Catalog> load({bool online = false}) async {
     Future<List<RowData>> read(String name) async {
       String body;
-      if (online && name != 'brands') {
+      if (online) {
         final response = await http
             .get(
               Uri.parse(
@@ -167,7 +174,10 @@ class Catalog {
     final lists = await Future.wait(
       ['brands', 'products', 'outfits'].map(read),
     );
-    final c = Catalog(lists[0], lists[1], lists[2]);
+    final products = lists[1].where((p) =>
+        p['product_url'] != null && p['image_url'] != null).toList();
+    if (products.isEmpty) throw const FormatException();
+    final c = Catalog(lists[0], products, lists[2]);
     for (final b in c.brands) {
       if (b['id'] is! int ||
           b['name'] is! String ||
@@ -195,7 +205,7 @@ class Catalog {
           [
             'product_url',
             'image_url',
-          ].any((key) => p[key] != null && Uri.parse(p[key]).scheme != 'https'))
+          ].any((key) => Uri.parse(p[key]).scheme != 'https'))
         throw const FormatException();
     }
     for (final o in c.outfits) {

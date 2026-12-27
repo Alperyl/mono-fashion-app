@@ -34,7 +34,7 @@ flutter build apk --release
 
 - `data/` ana kaynaktır. Düzenledikten sonra kökte `python3 scraper/catalog.py --bundle` ile doğrula ve `mobile/assets/` yedeğini yenile. Actions bunu her derlemede yapar.
 - Uygulama önce paketli veriyi açar. Ürün listesini [GitHub üzerinden](https://raw.githubusercontent.com/Alperyl/mono-fashion-app/main/data/products.json) yeniler. İndirme veya doğrulama başarısız olursa paketli veriyi korur. GitHub Pages gerekmez.
-- Doğrulanmış fotoğraflı ürünlerde **Mağazada Gör** bağlantısı harici tarayıcıda açılır. Örnek etiketli kartlar temsili ürünlerdir ve mağaza ana sayfasını açar. İnternet yoksa görsel yerine ürün çizimi gösterilir. Beden önerileri yaklaşık değerlerdir.
+- Doğrulanmış fotoğraflı ürünlerde **Mağazada Gör** bağlantısı harici tarayıcıda açılır. Uygulama yalnızca ürün ve fotoğraf bağlantısı bulunan kayıtları gösterir. Beden önerileri yaklaşık değerlerdir.
 - **Kategoriler** içinde ürün tipini veya Tüm Ürünler seçeneğini aç. Aynı gruptaki seçimlerden birinin, farklı gruplardaki seçimlerin hepsinin eşleşmesi gerekir. Sıralama TL fiyatını kullanır. Dolar fiyatlarında yaklaşık TL karşılığı Frankfurter kuruyla hesaplanır.
 - Ara sekmesinde “baggy”, “geniş paça” veya “half zip” dene. Ürüne dokunarak muadilleri gör ve stüdyoya ekle. Hazır kombinlerde fotoğrafa dokunarak aynı tür, kalıp, yaka ve detay grubunun stoktaki alternatiflerini aç. Kapaklar Türkçe ürün adına göre sıralanır. Belirtilmemiş özellikler yalnızca diğer belirtilmemiş değerlerle eşleşir.
 - Favoriler, kombinler ve beden profili cihazda kalır. Ürün kimliklerini güncellemelerde koru. Fiyat ve stok karşılaştırması başarılı çevrimiçi yenilemede yapılır. Arka plan bildirimleri henüz yoktur.

@@ -1,26 +1,5 @@
 [
   {
-    "id": 0,
-    "name": "Zara",
-    "url": "https://www.zara.com/tr/",
-    "theme": "editorial",
-    "size_offset": 0
-  },
-  {
-    "id": 1,
-    "name": "Bershka",
-    "url": "https://www.bershka.com/tr/",
-    "theme": "poster",
-    "size_offset": 2
-  },
-  {
-    "id": 2,
-    "name": "Pull&Bear",
-    "url": "https://www.pullandbear.com/tr/",
-    "theme": "poster",
-    "size_offset": 1
-  },
-  {
     "id": 3,
     "name": "Flaw Wear",
     "url": "https://www.flawwears.com/",
