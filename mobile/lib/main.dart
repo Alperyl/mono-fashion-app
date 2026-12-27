@@ -513,7 +513,9 @@ class _HomeState extends State<Home> {
         ),
         Expanded(
           child: ListView(
-            key: PageStorageKey('studio-$studioTab'),
+            key: PageStorageKey(
+              'studio-$studioTab-$baseId-${editing == null ? -1 : saved.indexOf(editing!)}',
+            ),
             padding: const EdgeInsets.all(16),
             children: outfits(),
           ),
@@ -1226,6 +1228,7 @@ class _HomeState extends State<Home> {
       }
     }
     suggestions.removeAll(currentStudio);
+    final options = suggestions.toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1251,7 +1254,7 @@ class _HomeState extends State<Home> {
               itemCount: suggestions.length,
               separatorBuilder: (_, i) => const SizedBox(width: 10),
               itemBuilder: (_, i) {
-                final p = pieces[suggestions.elementAt(i)]!;
+                final p = pieces[options[i]]!;
                 return SizedBox(
                   width: 116,
                   child: Column(
@@ -1352,7 +1355,7 @@ class _HomeState extends State<Home> {
     ),
   );
 
-  Widget look(List<String> ids, {bool editable = false}) {
+  Widget look(List<String> ids) {
     final pieces = piecesFor(ids);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1363,32 +1366,41 @@ class _HomeState extends State<Home> {
             leading: SizedBox(width: 44, child: portrait(p)),
             title: pieceInfo(p),
             onTap: () => detail(p),
-            trailing: IconButton(
-              tooltip: editable ? 'Çıkar' : 'Başka markayla değiştir',
-              icon: Icon(editable ? Icons.close : Icons.swap_horiz),
-              onPressed: () {
-                if (editable) {
-                  change(() {
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: 'Başka markayla değiştir',
+                  icon: const Icon(Icons.swap_horiz),
+                  onPressed: () {
+                    final alternatives = catalog.similar(p)
+                      ..sort((a, b) => a['brand'].compareTo(b['brand']));
+                    if (alternatives.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Stokta eşleşme yok.')),
+                      );
+                      return;
+                    }
+                    final next =
+                        alternatives
+                            .where((q) => q['brand'] > p['brand'])
+                            .firstOrNull ??
+                        alternatives.first;
+                    change(() {
+                      if (baseId == p['id']) baseId = next['id'];
+                      ids[ids.indexOf(p['id'])] = next['id'];
+                    });
+                  },
+                ),
+                IconButton(
+                  tooltip: 'Çıkar',
+                  icon: const Icon(Icons.close),
+                  onPressed: () => change(() {
                     ids.remove(p['id']);
                     if (baseId == p['id']) baseId = null;
-                  });
-                  return;
-                }
-                final alternatives = catalog.similar(p)
-                  ..sort((a, b) => a['brand'].compareTo(b['brand']));
-                if (alternatives.isEmpty) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Stokta eşleşme yok.')),
-                  );
-                  return;
-                }
-                final next =
-                    alternatives
-                        .where((q) => q['brand'] > p['brand'])
-                        .firstOrNull ??
-                    alternatives.first;
-                setState(() => ids[ids.indexOf(p['id'])] = next['id']);
-              },
+                  }),
+                ),
+              ],
             ),
           ),
         if (pieces.length != ids.length)
@@ -1398,21 +1410,19 @@ class _HomeState extends State<Home> {
           totalPrice(pieces),
           Row(
             children: [
-              if (editable) ...[
-                Expanded(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                    ),
-                    onPressed: saveStudio,
-                    child: const FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text('Kombini Kaydet'),
-                    ),
+              Expanded(
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                  ),
+                  onPressed: saveStudio,
+                  child: const FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text('Kombini Kaydet'),
                   ),
                 ),
-                const SizedBox(width: 8),
-              ],
+              ),
+              const SizedBox(width: 8),
               Expanded(child: storeList(pieces)),
             ],
           ),
@@ -1450,7 +1460,7 @@ class _HomeState extends State<Home> {
               const Text(
                 'Ürün ayrıntısından parçalar ekle veya bir hazır kombini düzenle.',
               ),
-            look(currentStudio, editable: true),
+            look(currentStudio),
             gap,
             OutlinedButton.icon(
               onPressed: () => navigate(0),
