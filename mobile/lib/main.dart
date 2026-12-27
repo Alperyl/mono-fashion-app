@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'catalog.dart';
+import 'catalog_repository.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -82,8 +83,10 @@ class _HomeState extends State<Home> {
   Future<void> init() async {
     prefs = await SharedPreferences.getInstance();
     final initial = widget.initialCatalog;
+    late final CatalogRepository repository;
     if (initial == null) {
-      catalog = await Catalog.load(
+      repository = await CatalogRepository.open();
+      catalog = await repository.initial(
         previousSignals: prefs.getString(CatalogSignals.key),
       );
       if (!mounted) return;
@@ -110,11 +113,10 @@ class _HomeState extends State<Home> {
     setState(() => ready = true);
     if (widget.initialCatalog != null) return;
     try {
-      final fresh = await Catalog.load(
-        online: true,
+      final fresh = await repository.refresh(
         previousSignals: prefs.getString(CatalogSignals.key),
       );
-      if (!mounted) return;
+      if (!mounted || fresh == null) return;
       setState(() {
         signals = fresh.signals..persist(prefs);
         for (final id in favorites) {

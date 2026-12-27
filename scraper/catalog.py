@@ -1,6 +1,7 @@
 """Validate and bundle the MONO feed."""
 
 import argparse
+from distribution import publish
 import json
 from normalize import COLORS, TYPES
 from pathlib import Path
@@ -87,6 +88,8 @@ def main():
     files = [DATA / f"{key}.json" for key in ("brands", "products", "outfits")]
     validate(*(json.loads(path.read_text(encoding="utf8")) for path in files))
     if args.bundle:
+        # Validation computes traits in memory. Preserve the original product fields.
+        publish(DATA, json.loads(files[1].read_bytes()))
         destination = ROOT / "mobile/assets"
         destination.mkdir(exist_ok=True)
         for path in files:

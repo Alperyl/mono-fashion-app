@@ -225,8 +225,7 @@ if __name__ == "__main__":
             json.dumps(
                 rows,
                 ensure_ascii=False,
-                separators=(",", ":") if len(products) > 1000 else None,
-                indent=None if len(products) > 1000 else 2,
+                separators=(",", ":"),
             )
             + "\n"
         )

@@ -33,7 +33,8 @@ flutter build apk --release
 - Erkek ve Kadın filtreleri Unisex ürünleri de gösterir. Unisex tek başına seçildiğinde sadece bu ürünler listelenir.
 
 - `data/` ana kaynaktır. Düzenledikten sonra kökte `python3 scraper/catalog.py --bundle` ile doğrula ve `mobile/assets/` yedeğini yenile. Actions bunu her derlemede yapar.
-- Uygulama önce paketli veriyi açar. Ürün listesini [GitHub üzerinden](https://raw.githubusercontent.com/Alperyl/mono-fashion-app/main/data/products.json) yeniler. İndirme veya doğrulama başarısız olursa paketli veriyi korur. GitHub Pages gerekmez.
+- KOLEKT 1.1.2 açılışta son doğrulanmış kataloğu, yoksa paketli yedeği gösterir. Arka planda `data/manifest.json` dosyasını kontrol eder. SHA-256 aynıysa tekrar katalog indirmez. Değiştiyse `products.json.gz` ile marka ve kombin listelerini indirir. Gzip kullanılamazsa `products.json` dosyasını dener. Doğrulanamayan güncelleme yerel kataloğun üzerine yazılmaz.
+- `python3 scraper/catalog.py --bundle` doğrulamadan sonra sıkıştırılmış dosyayı ve manifesti de üretir. Güncellemelerde üç ürün dosyasını ve ilgili marka/kombin listelerini birlikte yayımla.
 - Doğrulanmış fotoğraflı ürünlerde **Mağazada Gör** bağlantısı harici tarayıcıda açılır. Uygulama yalnızca ürün ve fotoğraf bağlantısı bulunan kayıtları gösterir. Beden önerileri yaklaşık değerlerdir.
 - **Kategoriler** içinde ürün tipini veya Tüm Ürünler seçeneğini aç. Aynı gruptaki seçimlerden birinin, farklı gruplardaki seçimlerin hepsinin eşleşmesi gerekir. Sıralama TL fiyatını kullanır. Dolar fiyatlarında yaklaşık TL karşılığı Frankfurter kuruyla hesaplanır.
 - Ara sekmesinde “baggy”, “geniş paça” veya “half zip” dene. Ürüne dokunarak muadilleri gör ve stüdyoya ekle. Hazır kombinlerde fotoğrafa dokunarak aynı tür, kalıp, yaka ve detay grubunun stoktaki alternatiflerini aç. Kapaklar Türkçe ürün adına göre sıralanır. Belirtilmemiş özellikler yalnızca diğer belirtilmemiş değerlerle eşleşir.

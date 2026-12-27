@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/products.json mobile/assets/products.json data/outfits.json mobile/assets/outfits.json
+          git add data/products.json data/products.json.gz data/manifest.json mobile/assets/products.json data/outfits.json mobile/assets/outfits.json
           git diff --cached --quiet && exit 0
           git commit -m 'Mağaza kataloğunu güncelle'
           git push origin HEAD:main

@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:isolate';
 import 'catalog_signals.dart';
 import 'package:flutter/services.dart';
-import 'package:http/http.dart' as http;
 
 typedef RowData = Map<String, dynamic>;
 const cuts = {
@@ -177,43 +176,41 @@ class Catalog {
       .toList();
 
   static Future<Catalog> load({
-    bool online = false,
     String? previousSignals,
   }) async {
     Future<TransferableTypedData> read(String name) async {
-      if (!online) {
-        final data = await rootBundle.load('assets/$name.json');
-        return TransferableTypedData.fromList([data]);
-      }
-      final response = await http
-          .get(Uri.parse(
-            'https://raw.githubusercontent.com/Alperyl/mono-fashion-app/main/data/$name.json',
-          ))
-          .timeout(const Duration(seconds: 6));
-      if (response.statusCode != 200) throw const FormatException();
-      return TransferableTypedData.fromList([response.bodyBytes]);
+      final data = await rootBundle.load('assets/$name.json');
+      return TransferableTypedData.fromList([data]);
     }
 
     final files = await Future.wait(
       ['brands', 'products', 'outfits'].map(read),
     );
     return Isolate.run(
-      () => _parse(files, previousSignals, online),
-      debugName: 'KOLEKT catalog',
+      () => fromBytes(
+        files.map((f) => f.materialize().asUint8List()).toList(),
+        previousSignals,
+        false,
+      ),
+      debugName: 'KOLEKT bundled catalog',
     );
   }
 
-  static Catalog _parse(
-    List<TransferableTypedData> files,
+  // Called only inside the catalog worker, for bundled, cached and remote feeds.
+  static Catalog fromBytes(
+    List<List<int>> files,
     String? previousSignals,
-    bool online,
-  ) {
+    bool online, {
+    int? expectedCount,
+  }) {
     final lists = files.map((file) {
-      final body = utf8.decode(file.materialize().asUint8List());
-      final rows = (jsonDecode(body) as List).cast<RowData>().toList();
+      final rows = (jsonDecode(utf8.decode(file)) as List).cast<RowData>().toList();
       if (rows.isEmpty) throw const FormatException();
       return rows;
     }).toList();
+    if (expectedCount != null && lists[1].length != expectedCount) {
+      throw const FormatException('Ürün sayısı eşleşmiyor');
+    }
     final products = lists[1].where((p) =>
         p['product_url'] != null && p['image_url'] != null).toList();
     if (products.isEmpty) throw const FormatException();

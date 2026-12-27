@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'catalog.dart';
+import 'image_url_optimizer.dart';
 
 import 'kolekt_theme.dart';
 export 'kolekt_theme.dart';
@@ -56,42 +57,54 @@ int decodeWidth(double logicalWidth, double pixelRatio, {required bool large}) {
   return large ? pixels.clamp(600, 1440) : pixels.clamp(160, 1080);
 }
 
-Widget portrait(RowData p, {bool large = false}) {
+Widget portrait(RowData p, {bool large = false, int? columns}) {
   final url = p['image_url'];
   const fallback = Center(
     child: Icon(Icons.image_not_supported_outlined, size: 28, color: muted),
   );
+  final detailed = large && columns == null;
+  final sharp = large || columns == 1 || columns == 2;
+  final optimized = url == null
+      ? null
+      : optimizedImageUrl(url, columns: columns, detail: detailed);
+
   return AspectRatio(
     aspectRatio: 3 / 4,
     child: ClipRRect(
       borderRadius: round,
       child: ColoredBox(
         color: mist,
-        child: url == null
+        child: optimized == null
             ? fallback
             : LayoutBuilder(
-                builder: (context, bounds) => Image.network(
-                  url,
-                  fit: BoxFit.cover,
-                  cacheWidth: decodeWidth(
+                builder: (context, bounds) {
+                  final width = decodeWidth(
                     bounds.maxWidth,
                     MediaQuery.devicePixelRatioOf(context),
-                    large: large,
-                  ),
-                  filterQuality: large ? FilterQuality.medium : FilterQuality.low,
-                  headers: const {
-                    'User-Agent':
-                        'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36',
-                  },
-                  frameBuilder: (_, child, frame, sync) => sync
-                      ? child
-                      : AnimatedOpacity(
-                          opacity: frame == null ? 0 : 1,
-                          duration: const Duration(milliseconds: 135),
-                          child: child,
-                        ),
-                  errorBuilder: (_, error, stack) => fallback,
-                ),
+                    large: sharp,
+                  );
+                  Widget request(String source) => Image.network(
+                    source,
+                    fit: BoxFit.cover,
+                    cacheWidth: width,
+                    filterQuality: sharp ? FilterQuality.medium : FilterQuality.low,
+                    headers: const {
+                      'Accept-Encoding': 'gzip',
+                      'User-Agent':
+                          'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36',
+                    },
+                    frameBuilder: (_, child, frame, sync) => sync
+                        ? child
+                        : AnimatedOpacity(
+                            opacity: frame == null ? 0 : 1,
+                            duration: const Duration(milliseconds: 135),
+                            child: child,
+                          ),
+                    errorBuilder: (_, error, stack) =>
+                        source == url ? fallback : request(url),
+                  );
+                  return request(optimized);
+                },
               ),
       ),
     ),
@@ -226,7 +239,7 @@ class ProductGrid extends StatelessWidget {
                   children: [
                     Semantics(
                       label: dense ? "${p['title']}, ${priceText(p)}" : null,
-                      child: portrait(p, large: !compact),
+                      child: portrait(p, columns: columns ?? 2),
                     ),
                     Positioned(
                       top: compact ? 0 : 5,
