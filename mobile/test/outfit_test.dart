@@ -67,5 +67,64 @@ void main() {
     await tester.tap(find.text('Kombini Kaydet'));
     await tester.pumpAndSettle();
     expect(find.text('Kombini sil'), findsOneWidget);
+
+    await tester.tap(find.text('Kombin 1 · 2 parça'));
+    await tester.pumpAndSettle();
+    expect(find.text('Düzenlemeyi iptal et'), findsOneWidget);
+    await tester.tap(find.byTooltip('Çıkar').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kombini Kaydet'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kombin 1 · 1 parça'), findsOneWidget);
+    expect(
+      (await SharedPreferences.getInstance()).getStringList('looks')!.length,
+      1,
+    );
+    await tester.tap(find.text('Kombini sil'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kombin Oluştur'), findsOneWidget);
+  });
+
+  testWidgets('Ürün detayı baz parçayı ve katalogdaki karşı parçaları açar', (
+    t,
+  ) async {
+    final id = catalog.outfits.first['items'][0] as String;
+    SharedPreferences.setMockInitialValues({
+      'defaultGender': 'Erkek',
+      'favorites': <String>[id],
+    });
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    await t.pumpWidget(
+      MaterialApp(
+        theme: shopTheme,
+        home: Home(initialCatalog: catalog),
+      ),
+    );
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Favoriler'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(ValueKey(id)));
+    await t.pumpAndSettle();
+    final action = find.text('Bu Parçayla Kombinle');
+    await t.scrollUntilVisible(
+      action,
+      220,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.pumpAndSettle();
+    await t.tap(action);
+    await t.pumpAndSettle();
+    expect(find.text('Tamamlayıcı parçalar'), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList('studio'), [id]);
+    await t.tap(find.text('Ekle').first);
+    await t.pumpAndSettle();
+    expect(prefs.getStringList('studio'), [
+      id,
+      catalog.outfits.first['items'][1],
+    ]);
   });
 }
