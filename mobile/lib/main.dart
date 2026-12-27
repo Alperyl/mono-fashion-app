@@ -494,13 +494,20 @@ class _HomeState extends State<Home> {
           child: Row(
             children: [
               title('KOMBİN', 20),
-              const Spacer(),
-              TextButton.icon(
-                onPressed: goSaved,
-                icon: const Icon(Icons.favorite_border, size: 17),
-                label: const Text(
-                  'Kaydedilen Kombinlere Git',
-                  style: TextStyle(fontSize: 12),
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    onPressed: goSaved,
+                    icon: const Icon(Icons.favorite_border, size: 17),
+                    label: const FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        'Kaydedilen Kombinlere Git',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ],
