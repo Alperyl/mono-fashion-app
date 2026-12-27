@@ -308,9 +308,10 @@ class _HomeState extends State<Home> {
     );
   }
 
-  Widget rail(double height, List<Widget> cards) => SizedBox(
+  Widget rail(double height, List<Widget> cards, {Key? key}) => SizedBox(
     height: height,
     child: ListView.separated(
+      key: key,
       padding: gutter,
       scrollDirection: Axis.horizontal,
       itemCount: cards.length,
@@ -1257,6 +1258,7 @@ class _HomeState extends State<Home> {
           SizedBox(
             height: 300,
             child: ListView.separated(
+              key: PageStorageKey("complements-$selected"),
               scrollDirection: Axis.horizontal,
               itemCount: suggestions.length,
               separatorBuilder: (_, i) => const SizedBox(width: 10),
@@ -1608,13 +1610,14 @@ class _HomeState extends State<Home> {
                             ],
                           ),
                         ),
-                    ]),
+                    ], key: PageStorageKey("alternatives-$index-$part")),
                   ],
                 );
               },
             ),
           ],
           ExpansionTile(
+            key: PageStorageKey("note-$index"),
             tilePadding: EdgeInsets.zero,
             shape: const Border(),
             title: const Text(
