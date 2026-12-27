@@ -106,7 +106,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byTooltip('Favoriler'));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(ValueKey(id)));
+    await t.tap(find.text(catalog.item(id)['title']));
     await t.pumpAndSettle();
     final action = find.text('Bu Parçayla Kombinle');
     await t.scrollUntilVisible(
