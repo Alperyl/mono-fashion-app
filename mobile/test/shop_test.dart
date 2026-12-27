@@ -82,16 +82,27 @@ void main() {
       expect(t.getCenter(women.first).dy, lessThan(top));
       expect(t.getCenter(men).dy, greaterThan(bottom));
       await t.pumpAndSettle();
-      List<RowData> results() =>
-          t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
+      List<RowData> results() => t
+          .widget<ProductGrid>(
+            find.byType(ProductGrid).hitTestable(at: Alignment.topLeft).first,
+          )
+          .rows;
       expect(results(), isNotEmpty);
       expect(results().every((p) => p['gender'] != 'Erkek'), isTrue);
       final mixed = results();
+      expect(mixed.every((p) => p['featured_kind'] != null), isTrue);
+      final firstTop = t
+          .getTopLeft(find.byKey(ValueKey("section-${mixed.first['brand']}")))
+          .dy;
       await t.tap(find.byKey(const ValueKey('brand-9')));
       await t.pumpAndSettle();
       expect(
         results().every((p) => p['brand'] == 9 && p['gender'] != 'Erkek'),
         isTrue,
+      );
+      expect(
+        t.getTopLeft(find.byKey(const ValueKey('section-9'))).dy,
+        closeTo(firstTop, 1),
       );
       await t.tap(find.byKey(const ValueKey('brand-all')));
       await t.pumpAndSettle();
@@ -110,21 +121,99 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const ValueKey('brand-9')));
     await t.pumpAndSettle();
-    final rows = t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
+    final rows = t
+        .widget<ProductGrid>(
+          find.byType(ProductGrid).hitTestable(at: Alignment.topLeft).first,
+        )
+        .rows;
     expect(
       rows.every((p) => p['brand'] == 9 && p['gender'] != 'Kadın'),
       isTrue,
     );
   });
 
+  testWidgets('Vitrin üç sıra halinde yatay kayar', (t) async {
+    await open(t);
+    final grid = find.byType(GridView).first;
+    final view = t.widget<GridView>(grid);
+    expect(view.scrollDirection, Axis.horizontal);
+    expect(
+      (view.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
+          .crossAxisCount,
+      3,
+    );
+    final rows = t
+        .widget<ProductGrid>(
+          find.byType(ProductGrid).hitTestable(at: Alignment.topLeft).first,
+        )
+        .rows;
+    final item = find.byKey(ValueKey(rows[3]['id']));
+    final before = t.getTopLeft(item).dx;
+    await t.drag(find.byKey(ValueKey(rows.first['id'])), const Offset(-130, 0));
+    await t.pumpAndSettle();
+    expect(t.getTopLeft(item).dx, lessThan(before));
+  });
+
+  testWidgets('Benzer üründen önceki ürünün aynı konumuna dönülür', (t) async {
+    SharedPreferences.setMockInitialValues({});
+    final first = catalog.featured.firstWhere((p) => p['gender'] != 'Kadın');
+    final second = <String, dynamic>{
+      ...first,
+      'id': 'related',
+      'title': 'Alternatif',
+      'brand': first['brand'] == 3 ? 4 : 3,
+      'featured_source': null,
+    };
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    final sample = Catalog(catalog.brands, [first, second], []);
+    await t.pumpWidget(MaterialApp(home: Home(initialCatalog: sample)));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Erkek'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(ValueKey(first['id'])));
+    await t.pumpAndSettle();
+    final link = find.byKey(const ValueKey('similar-related'));
+    await t.scrollUntilVisible(
+      link,
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.pumpAndSettle();
+    final position = t.getTopLeft(link);
+    await t.tap(link);
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('detail-related')), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(t.getTopLeft(link), position);
+    await t.tap(find.byTooltip('Geri'));
+    await t.pumpAndSettle();
+    expect(find.byType(ProductGrid), findsOneWidget);
+  });
+
   testWidgets('Keşfet, arama, ürün detayı ve kalıcı favoriler', (t) async {
     await open(t);
     await t.enterText(find.byType(TextField), 'baggy');
     await t.pumpAndSettle();
-    expect(t.widget<ProductGrid>(find.byType(ProductGrid)).rows, isNotEmpty);
+    expect(
+      t
+          .widget<ProductGrid>(
+            find.byType(ProductGrid).hitTestable(at: Alignment.topLeft).first,
+          )
+          .rows,
+      isNotEmpty,
+    );
     await t.enterText(find.byType(TextField), '');
     await t.pumpAndSettle();
-    final p = t.widget<ProductGrid>(find.byType(ProductGrid)).rows.first;
+    final p = t
+        .widget<ProductGrid>(
+          find.byType(ProductGrid).hitTestable(at: Alignment.topLeft).first,
+        )
+        .rows
+        .first;
     await t.tap(find.byKey(ValueKey(p['id'])));
     await t.pumpAndSettle();
     expect(find.text('Mağazada Gör'), findsOneWidget);
@@ -159,15 +248,35 @@ void main() {
       await t.tap(find.text(name));
       await t.pumpAndSettle();
     }
-    final rows = t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
+    final rows = t
+        .widget<ProductGrid>(
+          find.byType(ProductGrid).hitTestable(at: Alignment.topLeft).first,
+        )
+        .rows;
     expect(t.getCenter(find.byType(BackButton)).dx, lessThan(70));
     expect(rows.any((p) => p['gender'] == 'Kadın'), isFalse);
     expect(rows.any((p) => p['gender'] == 'Unisex'), isTrue);
     expect(rows.first['price'], lessThanOrEqualTo(rows.last['price']));
+    await t.tap(find.byKey(const ValueKey('brand-3')));
+    await t.pumpAndSettle();
+    final narrowed = t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
+    expect(narrowed, isNotEmpty);
+    expect(
+      narrowed.every((p) => p['brand'] == 3 && p['gender'] != 'Kadın'),
+      isTrue,
+    );
+    await t.tap(find.byKey(const ValueKey('brand-all')));
+    await t.pumpAndSettle();
+    expect(t.widget<ProductGrid>(find.byType(ProductGrid)).rows, rows);
     await t.tap(find.byIcon(Icons.close));
     await t.pumpAndSettle();
     expect(
-      t.widget<ProductGrid>(find.byType(ProductGrid)).rows.length,
+      t
+          .widget<ProductGrid>(
+            find.byType(ProductGrid).hitTestable(at: Alignment.topLeft).first,
+          )
+          .rows
+          .length,
       catalog.products.length,
     );
     await t.tap(find.text('Filtreler'));

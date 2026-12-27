@@ -18,9 +18,13 @@ class BrandRail extends StatefulWidget {
     required this.brands,
     required this.selected,
     required this.onChanged,
+    this.jumpMode = false,
+    this.multiple = const {},
   });
   final List<RowData> brands;
   final int? selected;
+  final bool jumpMode;
+  final Set<dynamic> multiple;
   final ValueChanged<int?> onChanged;
 
   @override
@@ -47,8 +51,12 @@ class _BrandRailState extends State<BrandRail> {
         itemBuilder: (context, index) {
           final brand = index == 0 ? null : widget.brands[index - 1];
           final id = brand?['id'] as int?;
-          final name = brand?['name'] as String? ?? 'Karma';
-          final selected = widget.selected == id;
+          final name =
+              brand?['name'] as String? ??
+              (widget.jumpMode ? 'Başa dön' : 'Tüm markalar');
+          final selected = widget.multiple.isEmpty
+              ? widget.selected == id
+              : widget.multiple.contains(id);
           return Center(
             child: Semantics(
               button: true,
@@ -57,7 +65,11 @@ class _BrandRailState extends State<BrandRail> {
               child: InkWell(
                 key: ValueKey('brand-${id ?? "all"}'),
                 customBorder: const CircleBorder(),
-                onTap: () => widget.onChanged(selected ? null : id),
+                onTap: () => widget.onChanged(
+                  selected && !widget.jumpMode && widget.multiple.length <= 1
+                      ? null
+                      : id,
+                ),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
                   width: 62,
@@ -77,7 +89,9 @@ class _BrandRailState extends State<BrandRail> {
                     ),
                     child: id == null
                         ? Icon(
-                            Icons.shuffle_rounded,
+                            widget.jumpMode
+                                ? Icons.vertical_align_top
+                                : Icons.shuffle_rounded,
                             color: selected ? Colors.white : ink,
                           )
                         : Padding(

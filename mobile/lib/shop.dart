@@ -108,12 +108,24 @@ Widget heart(bool liked, VoidCallback toggle) => IconButton(
 
 class ProductGrid extends StatelessWidget {
   final List<RowData> rows;
+  final double? shelfWidth;
+
+  static double cardHeight(BuildContext context, double width) {
+    final scale = MediaQuery.textScalerOf(context);
+    return width * 4 / 3 +
+        24 +
+        scale.scale(11) * 1.5 +
+        scale.scale(14) * 2.6 +
+        scale.scale(15) * 1.5;
+  }
+
   final Catalog catalog;
   final Set<String> favorites;
   final ValueChanged<RowData> onOpen, onFavorite;
   const ProductGrid({
     super.key,
     required this.rows,
+    this.shelfWidth,
     required this.catalog,
     required this.favorites,
     required this.onOpen,
@@ -122,22 +134,20 @@ class ProductGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      final width = (constraints.maxWidth - 44) / 2;
-      final scale = MediaQuery.textScalerOf(context);
+      final horizontal = shelfWidth != null;
+      final width = shelfWidth ?? (constraints.maxWidth - 44) / 2;
       return GridView.builder(
         key: key,
+        scrollDirection: horizontal ? Axis.horizontal : Axis.vertical,
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 30),
+        padding: horizontal
+            ? gutter
+            : const EdgeInsets.fromLTRB(16, 12, 16, 30),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 12,
-          mainAxisSpacing: 16,
-          mainAxisExtent:
-              width * 4 / 3 +
-              24 +
-              scale.scale(11) * 1.5 +
-              scale.scale(14) * 2.6 +
-              scale.scale(15) * 1.5,
+          crossAxisCount: horizontal ? 3 : 2,
+          crossAxisSpacing: horizontal ? 16 : 12,
+          mainAxisSpacing: horizontal ? 12 : 16,
+          mainAxisExtent: horizontal ? width : cardHeight(context, width),
         ),
         itemCount: rows.length,
         itemBuilder: (context, i) {

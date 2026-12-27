@@ -27,7 +27,7 @@ def collect(brand, candidates, parse, featured):
             continue
         placement = featured.get(key(item["product_url"]))
         if placement:
-            item["featured_source"] = placement
+            item["featured_source"], item["featured_kind"] = placement
         rows[item["id"]] = item
     if not total or invalid == total:
         raise ValueError("Ürün kaynağı okunamadı")
@@ -41,7 +41,7 @@ def collect(brand, candidates, parse, featured):
 
 def scan(brand):
     try:
-        featured = inspect(brand) if brand != 8 else {}
+        featured = inspect(brand)
     except OSError:
         featured = {}
     if brand in (3, 8, 9):

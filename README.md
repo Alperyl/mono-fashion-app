@@ -61,6 +61,6 @@ Stok bilgisi kesin olmayan ürünler listede kalır. Fiyat, görsel ve stok mağ
 
 ## Keşfet ve kombin kaynakları
 
-Keşfet yalnızca mağazanın ana sayfasında veya yeni koleksiyon sayfasında bulunan stoktaki gerçek ürünleri gösterir. Kaynak her kaydın `featured_source` alanındadır. Örnek taramada Flaw Wear New Drop, Manch Yeni Gelenler, Atestudios Çok Satanlar, Giesto ve Fakemood vitrinleri doğrulandı. Aksesuarix kategori listesinden gelen ürünler kendiliğinden vitrine girmez.
+Keşfet, mağazanın New Drop, yeni sezon ve popüler ürün koleksiyonlarından eşleşen ürünleri gösterir. Her ürünün kaynak bağlantısı `featured_source`, bölüm türü `featured_kind` alanındadır. Keşfet'te markaya dokunarak ilgili bölüme gidebilir, üç sıralı ürün listesini yatay kaydırabilirsin. Kategorilerde aynı amblemler marka filtresini değiştirir.
 
 Kombinler MONO önerileridir. Manch'in Complete the Look bölümü ve sweatshirt-pantolon takımları gibi mağaza örneklerinden ilham alır. Satıcıların hazır paketleri olarak sunulmaz. `styling.py` stoktaki ürünleri başlıkta belirtilen detaylarla eşleştirir ve her kapak için en az bir seçenek gerektirir. Günlük iş akışı ürünlerle kombinleri aynı commit içinde yayımlar.

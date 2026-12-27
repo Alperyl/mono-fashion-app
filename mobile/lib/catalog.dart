@@ -111,11 +111,18 @@ class Catalog {
       if (p['in_stock'] != true ||
           p['product_url'] == null ||
           p['image_url'] == null ||
+          !const {
+            'New Drop',
+            'Yeni sezon',
+            'Popüler',
+          }.contains(p['featured_kind']) ||
           p['featured_source'] == null)
         continue;
       final source = Uri.tryParse(p['featured_source']);
-      if (source?.scheme != 'https' ||
-          source?.host != Uri.parse(brand(p['brand'])['url']).host)
+      if (source == null ||
+          source.scheme != 'https' ||
+          source.pathSegments.where((s) => s.isNotEmpty).isEmpty ||
+          source.host != Uri.parse(brand(p['brand'])['url']).host)
         continue;
       (groups[p['brand']] ??= []).add(p);
     }

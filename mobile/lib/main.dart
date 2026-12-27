@@ -1,3 +1,4 @@
+import 'discovery.dart';
 import 'brand_rail.dart';
 import 'entry.dart';
 import 'categories.dart';
@@ -123,12 +124,11 @@ class _HomeState extends State<Home> {
   String? selectedType;
   String gender = 'Tümü', quick = 'Tümü';
   bool entering = true;
-  int? brandFilter;
 
   void selectGender(String value) {
     setState(() {
       gender = value;
-      brandFilter = null;
+
       query = '';
       search.clear();
       quick = 'Tümü';
@@ -333,30 +333,16 @@ class _HomeState extends State<Home> {
   }
 
   Widget discover() {
-    final available = catalog.products.where(
-      (p) => p['product_url'] != null && matchesGender(p['gender'], gender),
-    );
-    final ids = available.map((p) => p['brand']).toSet();
-    final brands = catalog.brands
-        .where((b) => brandMarks.containsKey(b['id']) && ids.contains(b['id']))
+    final rows = catalog.featured
+        .where(
+          (p) =>
+              matchesGender(p['gender'], gender) &&
+              (quick == 'Tümü' ||
+                  p['category'] == quick ||
+                  fitOf(p).contains(quick)) &&
+              (query.trim().isEmpty || matches(p, brandName(p), query)),
+        )
         .toList();
-    final selected = ids.contains(brandFilter) ? brandFilter : null;
-    final browsing =
-        query.trim().isEmpty && quick == 'Tümü' && selected == null;
-    final rows = browsing
-        ? catalog.featured
-              .where((p) => matchesGender(p['gender'], gender))
-              .toList()
-        : available
-              .where(
-                (p) =>
-                    (selected == null || p['brand'] == selected) &&
-                    (quick == 'Tümü' ||
-                        p['category'] == quick ||
-                        fitOf(p).contains(quick)) &&
-                    (query.trim().isEmpty || matches(p, brandName(p), query)),
-              )
-              .toList();
     return Column(
       children: [
         Padding(
@@ -409,57 +395,66 @@ class _HomeState extends State<Home> {
             ],
           ),
         ),
-        BrandRail(
-          key: ValueKey(gender),
-          brands: brands,
-          selected: selected,
-          onChanged: (value) => setState(() => brandFilter = value),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-          child: TextField(
-            controller: search,
-            onChanged: (v) => setState(() => query = v),
-            textInputAction: TextInputAction.search,
-            style: const TextStyle(fontSize: 14),
-            decoration: InputDecoration(
-              hintText: 'Ürün, marka veya kalıp ara...',
-              hintStyle: const TextStyle(color: muted),
-              prefixIcon: const Icon(Icons.search, color: muted),
-              suffixIcon: query.isEmpty
-                  ? null
-                  : IconButton(
-                      onPressed: () => setState(() {
-                        search.clear();
-                        query = '';
-                      }),
-                      icon: const Icon(Icons.close),
+        Expanded(
+          child: Discovery(
+            key: ValueKey(gender),
+            filters: '$quick-$query',
+            catalog: catalog,
+            rows: rows,
+            favorites: favorites,
+            onOpen: detail,
+            onFavorite: toggle,
+            controls: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+                  child: TextField(
+                    controller: search,
+                    onChanged: (v) => setState(() => query = v),
+                    textInputAction: TextInputAction.search,
+                    style: const TextStyle(fontSize: 14),
+                    decoration: InputDecoration(
+                      hintText: 'Ürün, marka veya kalıp ara...',
+                      hintStyle: const TextStyle(color: muted),
+                      prefixIcon: const Icon(Icons.search, color: muted),
+                      suffixIcon: query.isEmpty
+                          ? null
+                          : IconButton(
+                              onPressed: () => setState(() {
+                                search.clear();
+                                query = '';
+                              }),
+                              icon: const Icon(Icons.close),
+                            ),
+                      filled: true,
+                      fillColor: mist,
+                      border: OutlineInputBorder(
+                        borderRadius: round,
+                        borderSide: BorderSide.none,
+                      ),
                     ),
-              filled: true,
-              fillColor: mist,
-              border: OutlineInputBorder(
-                borderRadius: round,
-                borderSide: BorderSide.none,
-              ),
+                  ),
+                ),
+                pills(
+                  [
+                    'Tümü',
+                    'Pantolon',
+                    'Sweatshirt',
+                    'Tişört',
+                    'Baggy',
+                    'Boxy',
+                    'Oversize',
+                    'Gömlek',
+                    'Regular',
+                  ],
+                  quick,
+                  (v) => setState(() => quick = v),
+                ),
+              ],
             ),
           ),
         ),
-        pills(
-          [
-            'Tümü',
-            'Pantolon',
-            'Sweatshirt',
-            'Tişört',
-            'Baggy',
-            'Boxy',
-            'Oversize',
-            'Gömlek',
-            'Regular',
-          ],
-          quick,
-          (v) => setState(() => quick = v),
-        ),
-        Expanded(child: grid(rows, 'discover-$gender-$selected-$quick-$query')),
       ],
     );
   }
@@ -558,6 +553,21 @@ class _HomeState extends State<Home> {
         )
         .toList();
     final result = filtered(rows, active, sorting);
+    final selection = active['brand'] ?? <dynamic>{};
+    final others = {...active}..remove('brand');
+    final ids = filtered(
+      rows,
+      others,
+      0,
+    ).where((p) => p['product_url'] != null).map((p) => p['brand']).toSet();
+    final brands = catalog.brands
+        .where(
+          (b) =>
+              brandMarks.containsKey(b['id']) &&
+              (ids.contains(b['id']) || selection.contains(b['id'])),
+        )
+        .toList();
+
     final chips = [
       for (final e in active.entries)
         for (final v in e.value)
@@ -583,6 +593,19 @@ class _HomeState extends State<Home> {
           ],
         ),
         const Divider(),
+        if (brands.isNotEmpty)
+          BrandRail(
+            brands: brands,
+            selected: selection.length == 1 ? selection.single as int : null,
+            multiple: selection,
+            onChanged: (id) => setState(() {
+              if (id == null) {
+                active.remove('brand');
+              } else {
+                active['brand'] = {id};
+              }
+            }),
+          ),
         Row(
           children: [
             Expanded(
@@ -688,16 +711,17 @@ class _HomeState extends State<Home> {
     );
   }
 
-  void detail(RowData p) {
+  Future<void> detail(RowData p) async {
     String? selected;
     final related = catalog.similar(p);
-    Navigator.push(
+    await Navigator.push(
       context,
       MaterialPageRoute<void>(
         builder: (ctx) => StatefulBuilder(
           builder: (ctx, update) {
             final added = studio.contains(p['id']);
             return Scaffold(
+              key: ValueKey("detail-${p['id']}"),
               backgroundColor: Colors.white,
               bottomNavigationBar: SafeArea(
                 top: false,
@@ -814,9 +838,10 @@ class _HomeState extends State<Home> {
                               title: Text(brandName(q)),
                               subtitle: Text(q['title']),
                               trailing: Text(displayPrice(q)),
-                              onTap: () {
-                                Navigator.pop(ctx);
-                                detail(q);
+                              key: ValueKey("similar-${q['id']}"),
+                              onTap: () async {
+                                await detail(q);
+                                if (ctx.mounted) update(() {});
                               },
                             ),
                         ],
