@@ -20,4 +20,9 @@ with storefront() as client:
  for i in (0,4):
   time.sleep(6)
   p=BeautifulSoup(client.get(rows[i]["product_url"],timeout=25).content,'html.parser',from_encoding='utf8')
-  print("::notice::",rows[i]['title'],str(p.select_one('.price'))[:500],prices(p.select_one('.price')))
+  amounts=prices(p.select_one('.price'))
+  print("::notice::",rows[i]['title'],amounts)
+  assert amounts==details[rows[i]['product_url']]
+ time.sleep(4)
+ page=listing(client,ROOT+'kadin?sayfa=1',country)
+ print('::notice::',len([prices(c) for c in page.select('.product-item[data-id] .price')]),'TRY kadin')
