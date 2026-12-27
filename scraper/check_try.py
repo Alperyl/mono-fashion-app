@@ -10,12 +10,13 @@ def read(url):
  log((url,r.status_code,list(session.cookies.keys())))
  return BeautifulSoup(r.content,'html.parser',from_encoding="utf8")
 s=read(root)
-log([a['src'].split('?')[0] for a in s.select('script[src]') if not a['src'].startswith("http") or "aksesuarix" in a["src"]])
-log(str(s.select_one('.price')))
-for a in s.find_all(string=re.compile(r'BÖLGE SEÇ|Bölge Seç|Türkiye$')):
- if len(a.strip())<60:log(str(a.parent.parent)[:650])
-log(re.findall(r'.{0,40}(?:currency|region|country|bolge|paraBirimi).{0,65}',str(s),re.I)[:18])
-time.sleep(8)
-p=read(urljoin(root,s.select_one('a.image-inner[href*="/u/"]')['href']))
+for name in ['theme-home.min.js','js.demeti.min.js']:
+ js=session.get(root+'themes/aksesuarix/js/'+name).text
+ log((name,len(js)))
+ for term in ['UlkeSec','ParaBirimiSec','BolgeDegistir','ParaBirimiDegistir','GecerliBolge']:
+  hits=list(re.finditer(term,js,re.I))
+  if hits:log([js[m.start()-90:m.end()+220] for m in hits[:5]])
+time.sleep(6)
+p=read(root+'u/89748/black-grey-chaos-contrast-sweatpant-siyah-erkek-esofmanalti')
 log(str(p.select_one('.price')))
 log(re.findall(r'.{0,32}(?:priceCurrency|price["\x27]|TRY\b|USD\b|₺).{0,55}',str(p))[:20])
