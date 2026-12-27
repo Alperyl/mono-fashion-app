@@ -27,7 +27,17 @@ jobs:
       - name: Kataloğu doğrula ve paketle
         run: python3 ../scraper/catalog.py --bundle
       - run: flutter pub get
-      - run: flutter analyze
+      - name: Flutter analizi
+        shell: bash
+        run: |
+          if ! flutter analyze > "$RUNNER_TEMP/analyze.log" 2>&1; then
+            cat "$RUNNER_TEMP/analyze.log"
+            head -40 "$RUNNER_TEMP/analyze.log" | while IFS= read -r line; do
+              echo "::error::${line:0:320}"
+            done
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/analyze.log"
       - name: Flutter testleri
         shell: bash
         run: |
