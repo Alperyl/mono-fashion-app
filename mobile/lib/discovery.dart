@@ -17,6 +17,7 @@ class Discovery extends StatefulWidget {
     required this.onOpen,
     required this.onFavorite,
     required this.controls,
+    required this.header,
   });
   final String filters;
   final int? columns;
@@ -25,7 +26,7 @@ class Discovery extends StatefulWidget {
   final List<RowData> rows;
   final Set<String> favorites;
   final ValueChanged<RowData> onOpen, onFavorite;
-  final Widget controls;
+  final Widget header, controls;
 
   @override
   State<Discovery> createState() => _DiscoveryState();
@@ -67,7 +68,8 @@ class _DiscoveryState extends State<Discovery> {
               .toDouble();
     final depth = columns ?? 3;
     final height =
-        depth * ProductGrid.cardHeight(context, width) + (depth - 1) * 16;
+        depth * ProductGrid.cardHeight(context, width, columns) +
+        (depth - 1) * ProductGrid.rowGap(columns);
     final extent = height + 76;
     if (lastExtent != 0 && extent != lastExtent && scroll.hasClients) {
       final offset = scroll.offset / lastExtent * extent;
@@ -80,136 +82,130 @@ class _DiscoveryState extends State<Discovery> {
       });
     }
     lastExtent = extent;
-    return Column(
-      children: [
-        if (brands.isNotEmpty)
-          BrandRail(
-            brands: brands,
-            selected: highlighted,
-            jumpMode: true,
-            onChanged: (id) {
-              FocusScope.of(context).unfocus();
-              final index = id == null
-                  ? 0
-                  : brands.indexWhere((b) => b['id'] == id);
-              setState(() => highlighted = id);
-              scroll.animateTo(
-                (index * extent)
-                    .clamp(0.0, scroll.position.maxScrollExtent)
-                    .toDouble(),
-                duration: const Duration(milliseconds: 400),
-                curve: Curves.easeOutCubic,
-              );
-            },
-          ),
-        Expanded(
-          child: ScrollControls(
-            controls: widget.controls,
-            resultsKey: widget.filters,
-            body: brands.isEmpty
-                ? const Center(
-                    child: Text(
-                      'Eşleşen vitrin ürünü bulunamadı.',
-                      style: TextStyle(color: muted),
-                    ),
-                  )
-                : NotificationListener<ScrollStartNotification>(
-                    onNotification: (event) {
-                      if (event.depth == 0 &&
-                          event.dragDetails != null &&
-                          highlighted != null) {
-                        setState(() => highlighted = null);
-                      }
-                      return false;
-                    },
-                    child: ListView.builder(
-                      key: PageStorageKey(
-                        'shelves-${widget.key}-${widget.filters}',
-                      ),
-                      controller: scroll,
-                      keyboardDismissBehavior:
-                          ScrollViewKeyboardDismissBehavior.onDrag,
-                      itemCount: brands.length,
-                      itemExtent: extent,
-                      itemBuilder: (context, i) {
-                        final brand = brands[i];
-                        final id = brand['id'];
-                        final products = groups[id]!;
-                        final labels = products
-                            .map((p) => p['featured_kind'])
-                            .toSet()
-                            .join(' · ');
-                        return Column(
-                          children: [
-                            SizedBox(
-                              height: 60,
-                              child: Padding(
-                                padding: gutter,
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: Text(
-                                        brand['name'],
-                                        key: ValueKey('section-$id'),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.w700,
-                                          letterSpacing: -.5,
-                                        ),
-                                      ),
-                                    ),
-                                    Flexible(
-                                      child: Text(
-                                        labels,
-                                        style: const TextStyle(
-                                          fontSize: 12,
-                                          color: muted,
-                                        ),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    IconButton(
-                                      key: ValueKey('open-brand-$id'),
-                                      tooltip: "${brand['name']} öne çıkanları",
-                                      onPressed: () => widget.onBrand(brand),
-                                      icon: const Icon(Icons.east, size: 21),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              height: height,
-                              child: GridSlide(
-                                columns: columns,
-                                child: ProductGrid(
-                                  columns: columns,
-                                  key: PageStorageKey(
-                                    'shelf-${widget.key}-${widget.filters}-$id-$columns',
+    return ScrollControls(
+      header: widget.header,
+      pinned: brands.isEmpty
+          ? null
+          : BrandRail(
+              brands: brands,
+              selected: highlighted,
+              jumpMode: true,
+              onChanged: (id) {
+                FocusScope.of(context).unfocus();
+                final index = id == null
+                    ? 0
+                    : brands.indexWhere((b) => b['id'] == id);
+                setState(() => highlighted = id);
+                scroll.animateTo(
+                  (index * extent)
+                      .clamp(0.0, scroll.position.maxScrollExtent)
+                      .toDouble(),
+                  duration: const Duration(milliseconds: 400),
+                  curve: Curves.easeOutCubic,
+                );
+              },
+            ),
+      controls: widget.controls,
+      resultsKey: widget.filters,
+      body: brands.isEmpty
+          ? const Center(
+              child: Text(
+                'Eşleşen vitrin ürünü bulunamadı.',
+                style: TextStyle(color: muted),
+              ),
+            )
+          : NotificationListener<ScrollStartNotification>(
+              onNotification: (event) {
+                if (event.depth == 0 &&
+                    event.dragDetails != null &&
+                    highlighted != null) {
+                  setState(() => highlighted = null);
+                }
+                return false;
+              },
+              child: ListView.builder(
+                key: PageStorageKey('shelves-${widget.key}-${widget.filters}'),
+                controller: scroll,
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                itemCount: brands.length,
+                itemExtent: extent,
+                itemBuilder: (context, i) {
+                  final brand = brands[i];
+                  final id = brand['id'];
+                  final products = groups[id]!;
+                  final labels = products
+                      .map((p) => p['featured_kind'])
+                      .toSet()
+                      .join(' · ');
+                  return Column(
+                    children: [
+                      SizedBox(
+                        height: 60,
+                        child: Padding(
+                          padding: gutter,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  brand['name'],
+                                  key: ValueKey('section-$id'),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: -.5,
                                   ),
-                                  shelfWidth: width,
-                                  rows: products,
-                                  catalog: widget.catalog,
-                                  favorites: widget.favorites,
-                                  onOpen: widget.onOpen,
-                                  onFavorite: widget.onFavorite,
                                 ),
                               ),
+                              Flexible(
+                                child: Text(
+                                  labels,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: muted,
+                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              IconButton(
+                                key: ValueKey('open-brand-$id'),
+                                tooltip: "${brand['name']} öne çıkanları",
+                                onPressed: () => widget.onBrand(brand),
+                                icon: const Icon(Icons.east, size: 21),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        height: height,
+                        child: GridSlide(
+                          columns: columns,
+                          child: ProductGrid(
+                            columns: columns,
+                            key: PageStorageKey(
+                              'shelf-${widget.key}-${widget.filters}-$id-$columns',
                             ),
-                            const SizedBox(height: 15),
-                            const Divider(height: 1),
-                          ],
-                        );
-                      },
-                    ),
-                  ),
-          ),
-        ),
-      ],
+                            shelfWidth: width,
+                            rows: products,
+                            catalog: widget.catalog,
+                            favorites: widget.favorites,
+                            onOpen: widget.onOpen,
+                            onFavorite: widget.onFavorite,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 15),
+                      const Divider(height: 1),
+                    ],
+                  );
+                },
+              ),
+            ),
     );
   }
 }

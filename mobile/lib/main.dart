@@ -298,30 +298,18 @@ class _HomeState extends State<Home> {
               children: [
                 for (int i = 0; i < 3; i++)
                   Expanded(
-                    child: InkWell(
-                      onTap: () => navigate(i),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              tab == i ? icons[i] : outlines[i],
-                              size: 23,
-                              color: tab == i ? ink : muted,
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              tabs[i],
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: tab == i
-                                    ? FontWeight.w600
-                                    : FontWeight.normal,
-                                color: tab == i ? ink : muted,
-                              ),
-                            ),
-                          ],
+                    child: Semantics(
+                      selected: tab == i,
+                      child: SizedBox(
+                        height: 48,
+                        child: IconButton(
+                          tooltip: tabs[i],
+                          onPressed: () => navigate(i),
+                          icon: Icon(
+                            tab == i ? icons[i] : outlines[i],
+                            size: 23,
+                            color: tab == i ? ink : muted,
+                          ),
                         ),
                       ),
                     ),
@@ -452,112 +440,106 @@ class _HomeState extends State<Home> {
               (query.trim().isEmpty || matches(p, brandName(p), query)),
         )
         .toList();
-    return Column(
-      children: [
-        Padding(
-          padding: gutter,
-          child: Row(
-            children: [
-              const Text(
-                'MONO',
-                style: TextStyle(
-                  fontSize: 29,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1.6,
-                ),
+    return Discovery(
+      header: Padding(
+        padding: gutter,
+        child: Row(
+          children: [
+            const Text(
+              'MONO',
+              style: TextStyle(
+                fontSize: 29,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1.6,
               ),
-              const SizedBox(width: 6),
-              Flexible(
-                child: PopupMenuButton<String>(
-                  tooltip: 'Kategori değiştir',
-                  initialValue: gender,
-                  onSelected: selectGender,
-                  itemBuilder: (_) => [
-                    for (final value in ['Kadın', 'Erkek', 'Unisex', 'Tümü'])
-                      PopupMenuItem(value: value, child: Text(value)),
-                  ],
-                  child: SizedBox(
-                    height: 46,
-                    child: Row(
-                      children: [
-                        Flexible(
-                          child: Text(gender, overflow: TextOverflow.ellipsis),
-                        ),
-                        const Icon(Icons.expand_more, size: 16),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              if (offline)
-                const Icon(Icons.cloud_off_outlined, size: 18, color: muted),
-              TextButton.icon(
-                onPressed: () => navigate(3),
-                icon: const Icon(Icons.layers_outlined, size: 18),
-                label: const Text('Kombin'),
-              ),
-              IconButton(
-                tooltip: 'Profil',
-                onPressed: () => navigate(4),
-                icon: const Icon(Icons.person_outline),
-              ),
-            ],
-          ),
-        ),
-        Expanded(
-          child: Discovery(
-            key: ValueKey(gender),
-            filters: '$quick-$query',
-            columns: displayColumns,
-            onBrand: openBrand,
-            catalog: catalog,
-            rows: rows,
-            favorites: favorites,
-            onOpen: detail,
-            onFavorite: toggle,
-            controls: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-                  child: TextField(
-                    controller: search,
-                    onChanged: (v) => setState(() => query = v),
-                    textInputAction: TextInputAction.search,
-                    style: const TextStyle(fontSize: 14),
-                    decoration: InputDecoration(
-                      hintText: 'Ürün, marka veya kalıp ara...',
-                      hintStyle: const TextStyle(color: muted),
-                      prefixIcon: const Icon(Icons.search, color: muted),
-                      suffixIcon: query.isEmpty
-                          ? null
-                          : IconButton(
-                              onPressed: () => setState(() {
-                                search.clear();
-                                query = '';
-                              }),
-                              icon: const Icon(Icons.close),
-                            ),
-                      filled: true,
-                      fillColor: mist,
-                      border: OutlineInputBorder(
-                        borderRadius: round,
-                        borderSide: BorderSide.none,
+            ),
+            const SizedBox(width: 6),
+            Flexible(
+              child: PopupMenuButton<String>(
+                tooltip: 'Kategori değiştir',
+                initialValue: gender,
+                onSelected: selectGender,
+                itemBuilder: (_) => [
+                  for (final value in ['Kadın', 'Erkek', 'Unisex', 'Tümü'])
+                    PopupMenuItem(value: value, child: Text(value)),
+                ],
+                child: SizedBox(
+                  height: 46,
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: Text(gender, overflow: TextOverflow.ellipsis),
                       ),
-                    ),
+                      const Icon(Icons.expand_more, size: 16),
+                    ],
                   ),
                 ),
-                displayControls(
-                  quick,
-                  (v) => setState(() => quick = v),
-                  displayColumns,
-                  (v) => setState(() => displayColumns = v),
+              ),
+            ),
+            if (offline)
+              const Icon(Icons.cloud_off_outlined, size: 18, color: muted),
+            TextButton.icon(
+              onPressed: () => navigate(3),
+              icon: const Icon(Icons.layers_outlined, size: 18),
+              label: const Text('Kombin'),
+            ),
+            IconButton(
+              tooltip: 'Profil',
+              onPressed: () => navigate(4),
+              icon: const Icon(Icons.person_outline),
+            ),
+          ],
+        ),
+      ),
+      key: ValueKey(gender),
+      filters: '$quick-$query',
+      columns: displayColumns,
+      onBrand: openBrand,
+      catalog: catalog,
+      rows: rows,
+      favorites: favorites,
+      onOpen: detail,
+      onFavorite: toggle,
+      controls: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+            child: TextField(
+              controller: search,
+              onChanged: (v) => setState(() => query = v),
+              textInputAction: TextInputAction.search,
+              style: const TextStyle(fontSize: 14),
+              decoration: InputDecoration(
+                hintText: 'Ürün, marka veya kalıp ara...',
+                hintStyle: const TextStyle(color: muted),
+                prefixIcon: const Icon(Icons.search, color: muted),
+                suffixIcon: query.isEmpty
+                    ? null
+                    : IconButton(
+                        onPressed: () => setState(() {
+                          search.clear();
+                          query = '';
+                        }),
+                        icon: const Icon(Icons.close),
+                      ),
+                filled: true,
+                fillColor: mist,
+                border: OutlineInputBorder(
+                  borderRadius: round,
+                  borderSide: BorderSide.none,
                 ),
-              ],
+              ),
             ),
           ),
-        ),
-      ],
+          displayControls(
+            quick,
+            (v) => setState(() => quick = v),
+            displayColumns,
+            (v) => setState(() => displayColumns = v),
+          ),
+        ],
+      ),
     );
   }
 

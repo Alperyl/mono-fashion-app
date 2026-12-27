@@ -81,6 +81,10 @@ void main() {
       await open(t);
       final mark = find.byKey(const ValueKey('brand-all'));
       final start = t.getCenter(mark);
+      for (final tab in tabs) {
+        expect(find.text(tab), findsNothing);
+        expect(t.getSize(find.byTooltip(tab)).height, 48);
+      }
       final field = find.byType(TextField).hitTestable();
       final quick = find.text('Tümü').hitTestable();
       expect(field, findsOneWidget);
@@ -90,12 +94,14 @@ void main() {
       await dragList(t, -180);
       expect(field, findsNothing);
       expect(quick, findsNothing);
-      expect(t.getCenter(mark), start);
+      expect(t.getCenter(mark).dy, lessThan(start.dy));
+      expect(find.text('MONO').hitTestable(), findsNothing);
       await dragList(t, 30);
       expect(field, findsNothing);
       await dragList(t, 80);
       expect(field, findsOneWidget);
       expect(quick, findsOneWidget);
+      expect(find.text('MONO').hitTestable(), findsOneWidget);
       expect(t.getCenter(mark), start);
     },
   );
@@ -104,10 +110,10 @@ void main() {
     t,
   ) async {
     await open(t);
-    for (final text in ['Kategoriler', 'Tüm Ürünler']) {
-      await t.tap(find.text(text));
-      await t.pumpAndSettle();
-    }
+    await t.tap(find.byTooltip('Kategoriler'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Tüm Ürünler'));
+    await t.pumpAndSettle();
     final mark = find.byKey(const ValueKey('brand-all'));
     final start = t.getCenter(mark);
     final filters = find.text('Filtreler').hitTestable();
@@ -254,12 +260,20 @@ void main() {
       );
     }
 
-    for (final n in [1, 2, 4]) {
+    for (final n in [1, 2, 4, 8]) {
       await change(n, Axis.horizontal);
+      if (n == 4 || n == 8) {
+        final favorite = find.byTooltip('Favorilere ekle').first;
+        expect(t.getSize(favorite).width, lessThanOrEqualTo(n == 8 ? 24 : 40));
+        await t.tap(favorite);
+        await t.pumpAndSettle();
+        await t.tap(find.byTooltip('Favorilerden çıkar').first);
+        await t.pumpAndSettle();
+      }
     }
     await t.tap(find.byKey(const ValueKey('open-brand-3')));
     await t.pumpAndSettle();
-    for (final n in [1, 2, 4]) {
+    for (final n in [1, 2, 4, 8]) {
       await change(n, Axis.vertical);
     }
     await t.tap(find.text('Pantolon'));
@@ -365,7 +379,7 @@ void main() {
     );
     await t.tap(find.byTooltip('Geri'));
     await t.pumpAndSettle();
-    await t.tap(find.text('Favoriler'));
+    await t.tap(find.byTooltip('Favoriler'));
     await t.pumpAndSettle();
     expect(find.text(p['title']), findsOneWidget);
     await t.tap(find.byTooltip('Favorilerden çıkar'));
@@ -376,13 +390,9 @@ void main() {
   });
   testWidgets('Kategori, aktif etiket ve sıralama', (t) async {
     await open(t);
-    for (final name in [
-      'Kategoriler',
-      'Erkek',
-      'Tüm Ürünler',
-      'Sırala',
-      'Artan Fiyat',
-    ]) {
+    await t.tap(find.byTooltip('Kategoriler'));
+    await t.pumpAndSettle();
+    for (final name in ['Erkek', 'Tüm Ürünler', 'Sırala', 'Artan Fiyat']) {
       await t.tap(find.text(name));
       await t.pumpAndSettle();
     }

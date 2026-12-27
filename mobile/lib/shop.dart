@@ -106,15 +106,50 @@ Widget heart(bool liked, VoidCallback toggle) => IconButton(
   onPressed: toggle,
 );
 
+Widget compactHeart(bool liked, VoidCallback toggle, bool dense) => Tooltip(
+  message: liked ? 'Favorilerden çıkar' : 'Favorilere ekle',
+  child: Semantics(
+    button: true,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: toggle,
+      child: SizedBox.square(
+        dimension: dense ? 24 : 40,
+        child: Align(
+          alignment: Alignment.topRight,
+          child: Padding(
+            padding: EdgeInsets.all(dense ? 2 : 4),
+            child: CircleAvatar(
+              backgroundColor: const Color(0xd9ffffff),
+              radius: dense ? 8 : 12,
+              child: Icon(
+                liked ? Icons.favorite : Icons.favorite_border,
+                color: ink,
+                size: dense ? 11 : 15,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  ),
+);
+
 class ProductGrid extends StatelessWidget {
   final List<RowData> rows;
   final double? shelfWidth;
   final int? columns;
-  static double spacing(int? columns) => columns == 4 ? 6 : 12;
+  static double spacing(int? columns) => columns == 8
+      ? 3
+      : columns == 4
+      ? 6
+      : 12;
+  static double rowGap(int? columns) => columns == 8 ? 3 : 16;
   static double tileWidth(double width, int columns) =>
       (width - 32 - (columns - 1) * spacing(columns)) / columns;
 
-  static double cardHeight(BuildContext context, double width) {
+  static double cardHeight(BuildContext context, double width, int? columns) {
+    if (columns == 8) return width * 4 / 3;
     final scale = MediaQuery.textScalerOf(context);
     return width * 4 / 3 +
         24 +
@@ -141,7 +176,8 @@ class ProductGrid extends StatelessWidget {
     builder: (context, constraints) {
       final horizontal = shelfWidth != null;
       final width = shelfWidth ?? tileWidth(constraints.maxWidth, columns ?? 2);
-      final compact = columns == 4;
+      final dense = columns == 8;
+      final compact = columns == 4 || dense;
       return GridView.builder(
         key: key,
         scrollDirection: horizontal ? Axis.horizontal : Axis.vertical,
@@ -151,9 +187,11 @@ class ProductGrid extends StatelessWidget {
             : const EdgeInsets.fromLTRB(16, 12, 16, 30),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: columns ?? (horizontal ? 3 : 2),
-          crossAxisSpacing: horizontal ? 16 : spacing(columns),
-          mainAxisSpacing: horizontal ? spacing(columns) : 16,
-          mainAxisExtent: horizontal ? width : cardHeight(context, width),
+          crossAxisSpacing: horizontal ? rowGap(columns) : spacing(columns),
+          mainAxisSpacing: horizontal ? spacing(columns) : rowGap(columns),
+          mainAxisExtent: horizontal
+              ? width
+              : cardHeight(context, width, columns),
         ),
         itemCount: rows.length,
         itemBuilder: (context, i) {
@@ -168,14 +206,23 @@ class ProductGrid extends StatelessWidget {
               children: [
                 Stack(
                   children: [
-                    portrait(p),
+                    Semantics(
+                      label: dense ? "${p['title']}, ${priceText(p)}" : null,
+                      child: portrait(p),
+                    ),
                     Positioned(
                       top: compact ? 0 : 5,
                       right: compact ? 0 : 5,
-                      child: heart(
-                        favorites.contains(p['id']),
-                        () => onFavorite(p),
-                      ),
+                      child: compact
+                          ? compactHeart(
+                              favorites.contains(p['id']),
+                              () => onFavorite(p),
+                              dense,
+                            )
+                          : heart(
+                              favorites.contains(p['id']),
+                              () => onFavorite(p),
+                            ),
                     ),
                     if (!compact && (fit.isNotEmpty || !p['in_stock']))
                       Positioned(
@@ -201,31 +248,33 @@ class ProductGrid extends StatelessWidget {
                       ),
                   ],
                 ),
-                const SizedBox(height: 9),
-                if (!compact)
-                  brandLabel(
-                    "${catalog.brand(p['brand'])['name']}${p['product_url'] == null ? ' · Örnek' : ''}",
-                  ),
-                const SizedBox(height: 3),
-                Text(
-                  p['title'],
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: compact ? 11 : 14, height: 1.25),
-                ),
-                const SizedBox(height: 5),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    priceText(p),
-                    maxLines: 1,
+                if (!dense) ...[
+                  const SizedBox(height: 9),
+                  if (!compact)
+                    brandLabel(
+                      "${catalog.brand(p['brand'])['name']}${p['product_url'] == null ? ' · Örnek' : ''}",
+                    ),
+                  const SizedBox(height: 3),
+                  Text(
+                    p['title'],
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: compact ? 12 : 15,
-                      fontWeight: FontWeight.bold,
+                    style: TextStyle(fontSize: compact ? 11 : 14, height: 1.25),
+                  ),
+                  const SizedBox(height: 5),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      priceText(p),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: compact ? 12 : 15,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
-                ),
+                ],
               ],
             ),
           );

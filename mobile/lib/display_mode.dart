@@ -28,6 +28,7 @@ class DisplayControls extends StatelessWidget {
     final next = switch (columns) {
       1 => 2,
       2 => 4,
+      4 => 8,
       _ => 1,
     };
     return Row(
@@ -49,6 +50,7 @@ class DisplayControls extends StatelessWidget {
                 1 => Icons.crop_square,
                 2 => Icons.grid_view_rounded,
                 4 => Icons.grid_on_rounded,
+                8 => Icons.apps_rounded,
                 _ => Icons.view_module_outlined,
               }, key: ValueKey(columns)),
             ),
