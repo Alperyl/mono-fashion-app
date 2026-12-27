@@ -824,6 +824,7 @@ class _HomeState extends State<Home> {
                     ),
                     Positioned(
                       top: 16,
+                      left: 22,
                       right: 22,
                       child: Row(
                         children: [
@@ -835,7 +836,7 @@ class _HomeState extends State<Home> {
                             icon: const Icon(Icons.arrow_back),
                             onPressed: () => Navigator.pop(ctx),
                           ),
-                          const SizedBox(width: 6),
+                          const Spacer(),
                           heart(favorites.contains(p['id']), () {
                             toggle(p);
                             update(() {});

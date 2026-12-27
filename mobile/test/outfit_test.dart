@@ -24,6 +24,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Kombin'));
     await tester.pumpAndSettle();
+    expect(tester.getCenter(find.byType(BackButton)).dx, lessThan(70));
     final cover = find.byKey(const ValueKey('outfit-0-0'));
     await tester.ensureVisible(cover);
     await tester.pumpAndSettle();

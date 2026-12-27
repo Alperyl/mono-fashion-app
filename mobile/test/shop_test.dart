@@ -98,6 +98,7 @@ void main() {
       expect(results(), mixed);
       await t.tap(find.byTooltip('Profil'));
       await t.pumpAndSettle();
+      expect(t.getCenter(find.byType(BackButton)).dx, lessThan(70));
       expect(find.text('Markalara göre öneriler'), findsNothing);
       expect(find.byType(Slider), findsNWidgets(2));
     },
@@ -127,6 +128,8 @@ void main() {
     await t.tap(find.byKey(ValueKey(p['id'])));
     await t.pumpAndSettle();
     expect(find.text('Mağazada Gör'), findsOneWidget);
+    expect(t.getCenter(find.byTooltip('Geri')).dx, lessThan(70));
+    expect(t.getCenter(find.byTooltip('Favorilere ekle')).dx, greaterThan(320));
     await t.tap(find.byTooltip('Favorilere ekle'));
     await t.pumpAndSettle();
     expect(
@@ -157,6 +160,7 @@ void main() {
       await t.pumpAndSettle();
     }
     final rows = t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
+    expect(t.getCenter(find.byType(BackButton)).dx, lessThan(70));
     expect(rows.any((p) => p['gender'] == 'Kadın'), isFalse);
     expect(rows.any((p) => p['gender'] == 'Unisex'), isTrue);
     expect(rows.first['price'], lessThanOrEqualTo(rows.last['price']));
