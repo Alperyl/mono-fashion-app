@@ -1,3 +1,4 @@
+import 'scroll_controls.dart';
 import 'package:material_ui/material_ui.dart';
 import 'brand_rail.dart';
 import 'catalog.dart';
@@ -79,100 +80,103 @@ class _DiscoveryState extends State<Discovery> {
               );
             },
           ),
-        widget.controls,
         Expanded(
-          child: brands.isEmpty
-              ? const Center(
-                  child: Text(
-                    'Eşleşen vitrin ürünü bulunamadı.',
-                    style: TextStyle(color: muted),
-                  ),
-                )
-              : NotificationListener<ScrollStartNotification>(
-                  onNotification: (event) {
-                    if (event.depth == 0 &&
-                        event.dragDetails != null &&
-                        highlighted != null) {
-                      setState(() => highlighted = null);
-                    }
-                    return false;
-                  },
-                  child: ListView.builder(
-                    key: PageStorageKey(
-                      'shelves-${widget.key}-${widget.filters}',
+          child: ScrollControls(
+            controls: widget.controls,
+            resultsKey: widget.filters,
+            body: brands.isEmpty
+                ? const Center(
+                    child: Text(
+                      'Eşleşen vitrin ürünü bulunamadı.',
+                      style: TextStyle(color: muted),
                     ),
-                    controller: scroll,
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    itemCount: brands.length,
-                    itemExtent: extent,
-                    itemBuilder: (context, i) {
-                      final brand = brands[i];
-                      final id = brand['id'];
-                      final products = groups[id]!;
-                      final labels = products
-                          .map((p) => p['featured_kind'])
-                          .toSet()
-                          .join(' · ');
-                      return Column(
-                        children: [
-                          SizedBox(
-                            height: 60,
-                            child: Padding(
-                              padding: gutter,
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      brand['name'],
-                                      key: ValueKey('section-$id'),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.w700,
-                                        letterSpacing: -.5,
-                                      ),
-                                    ),
-                                  ),
-                                  Flexible(
-                                    child: Text(
-                                      labels,
-                                      style: const TextStyle(
-                                        fontSize: 12,
-                                        color: muted,
-                                      ),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 6),
-                                  const Icon(Icons.east, size: 17),
-                                ],
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            height: height,
-                            child: ProductGrid(
-                              key: PageStorageKey(
-                                'shelf-${widget.key}-${widget.filters}-$id',
-                              ),
-                              shelfWidth: width,
-                              rows: products,
-                              catalog: widget.catalog,
-                              favorites: widget.favorites,
-                              onOpen: widget.onOpen,
-                              onFavorite: widget.onFavorite,
-                            ),
-                          ),
-                          const SizedBox(height: 15),
-                          const Divider(height: 1),
-                        ],
-                      );
+                  )
+                : NotificationListener<ScrollStartNotification>(
+                    onNotification: (event) {
+                      if (event.depth == 0 &&
+                          event.dragDetails != null &&
+                          highlighted != null) {
+                        setState(() => highlighted = null);
+                      }
+                      return false;
                     },
+                    child: ListView.builder(
+                      key: PageStorageKey(
+                        'shelves-${widget.key}-${widget.filters}',
+                      ),
+                      controller: scroll,
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      itemCount: brands.length,
+                      itemExtent: extent,
+                      itemBuilder: (context, i) {
+                        final brand = brands[i];
+                        final id = brand['id'];
+                        final products = groups[id]!;
+                        final labels = products
+                            .map((p) => p['featured_kind'])
+                            .toSet()
+                            .join(' · ');
+                        return Column(
+                          children: [
+                            SizedBox(
+                              height: 60,
+                              child: Padding(
+                                padding: gutter,
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        brand['name'],
+                                        key: ValueKey('section-$id'),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: -.5,
+                                        ),
+                                      ),
+                                    ),
+                                    Flexible(
+                                      child: Text(
+                                        labels,
+                                        style: const TextStyle(
+                                          fontSize: 12,
+                                          color: muted,
+                                        ),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    const Icon(Icons.east, size: 17),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              height: height,
+                              child: ProductGrid(
+                                key: PageStorageKey(
+                                  'shelf-${widget.key}-${widget.filters}-$id',
+                                ),
+                                shelfWidth: width,
+                                rows: products,
+                                catalog: widget.catalog,
+                                favorites: widget.favorites,
+                                onOpen: widget.onOpen,
+                                onFavorite: widget.onFavorite,
+                              ),
+                            ),
+                            const SizedBox(height: 15),
+                            const Divider(height: 1),
+                          ],
+                        );
+                      },
+                    ),
                   ),
-                ),
+          ),
         ),
       ],
     );

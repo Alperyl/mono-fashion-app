@@ -66,6 +66,64 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> dragList(WidgetTester t, double dy) async {
+    await t.timedDragFrom(
+      const Offset(190, 510),
+      Offset(0, dy),
+      const Duration(milliseconds: 600),
+    );
+    await t.pumpAndSettle();
+  }
+
+  testWidgets(
+    'Keşfet araması ve hapları dikey kaydırmaya birlikte yanıt verir',
+    (t) async {
+      await open(t);
+      final mark = find.byKey(const ValueKey('brand-all'));
+      final start = t.getCenter(mark);
+      final field = find.byType(TextField).hitTestable();
+      final quick = find.text('Tümü').hitTestable();
+      expect(field, findsOneWidget);
+      await t.dragFrom(const Offset(240, 510), const Offset(-110, 0));
+      await t.pumpAndSettle();
+      expect(field, findsOneWidget);
+      await dragList(t, -180);
+      expect(field, findsNothing);
+      expect(quick, findsNothing);
+      expect(t.getCenter(mark), start);
+      await dragList(t, 30);
+      expect(field, findsNothing);
+      await dragList(t, 80);
+      expect(field, findsOneWidget);
+      expect(quick, findsOneWidget);
+      expect(t.getCenter(mark), start);
+    },
+  );
+
+  testWidgets('Kategori filtre çubuğu ve aktif etiketler geri gelir', (
+    t,
+  ) async {
+    await open(t);
+    for (final text in ['Kategoriler', 'Tüm Ürünler']) {
+      await t.tap(find.text(text));
+      await t.pumpAndSettle();
+    }
+    final mark = find.byKey(const ValueKey('brand-all'));
+    final start = t.getCenter(mark);
+    final filters = find.text('Filtreler').hitTestable();
+    final chip = find.byType(InputChip).hitTestable();
+    expect(chip, findsOneWidget);
+    await dragList(t, -200);
+    expect(filters, findsNothing);
+    expect(chip, findsNothing);
+    expect(t.getCenter(mark), start);
+    expect(find.byType(BackButton).hitTestable(), findsOneWidget);
+    await dragList(t, 85);
+    expect(filters, findsOneWidget);
+    expect(chip, findsOneWidget);
+    expect(t.getCenter(mark), start);
+  });
+
   testWidgets(
     'Kadın ve erkek panelleri ayrılır, marka ve karma seçimleri çalışır',
     (t) async {

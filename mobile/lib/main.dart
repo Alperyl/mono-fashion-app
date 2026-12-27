@@ -1,3 +1,4 @@
+import 'scroll_controls.dart';
 import 'discovery.dart';
 import 'brand_rail.dart';
 import 'entry.dart';
@@ -606,72 +607,83 @@ class _HomeState extends State<Home> {
               }
             }),
           ),
-        Row(
-          children: [
-            Expanded(
-              child: TextButton(
-                onPressed: () async {
-                  final next = await showFilters(
-                    context,
-                    catalog,
-                    rows,
-                    active,
-                  );
-                  if (mounted && next != null) setState(() => active = next);
-                },
-                style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                ),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.tune, size: 19),
-                      const SizedBox(width: 6),
-                      const Text('Filtreler'),
-                      if (chips.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(left: 6),
-                          child: CircleAvatar(
-                            backgroundColor: ink,
-                            radius: 10,
-                            child: Text(
-                              '${chips.length}',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 11,
-                              ),
-                            ),
+        Expanded(
+          child: ScrollControls(
+            resultsKey: '$selectedType-$sorting-$active',
+            controls: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextButton(
+                        onPressed: () async {
+                          final next = await showFilters(
+                            context,
+                            catalog,
+                            rows,
+                            active,
+                          );
+                          if (mounted && next != null)
+                            setState(() => active = next);
+                        },
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                        ),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.tune, size: 19),
+                              const SizedBox(width: 6),
+                              const Text('Filtreler'),
+                              if (chips.isNotEmpty)
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 6),
+                                  child: CircleAvatar(
+                                    backgroundColor: ink,
+                                    radius: 10,
+                                    child: Text(
+                                      '${chips.length}',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 11,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
-                    ],
-                  ),
+                      ),
+                    ),
+                    Container(width: 1, height: 22, color: line),
+                    Expanded(
+                      child: TextButton.icon(
+                        onPressed: sortMenu,
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                        ),
+                        icon: const Icon(Icons.swap_vert, size: 19),
+                        label: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            ['Sırala', 'Artan Fiyat', 'Azalan Fiyat'][sorting],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
+                const Divider(),
+                if (chips.isNotEmpty) rail(48, chips),
+              ],
             ),
-            Container(width: 1, height: 22, color: line),
-            Expanded(
-              child: TextButton.icon(
-                onPressed: sortMenu,
-                style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                ),
-                icon: const Icon(Icons.swap_vert, size: 19),
-                label: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    ['Sırala', 'Artan Fiyat', 'Azalan Fiyat'][sorting],
-                  ),
-                ),
-              ),
-            ),
-          ],
+            body: grid(result, 'list-$selectedType-$sorting-$active'),
+          ),
         ),
-        const Divider(),
-        if (chips.isNotEmpty) rail(48, chips),
-        Expanded(child: grid(result, 'list-$selectedType-$sorting-$active')),
       ],
     );
   }
