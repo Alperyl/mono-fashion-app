@@ -186,19 +186,24 @@ def decode(result):
 
 
 def accessories():
-    from bs4 import BeautifulSoup
+    from aksesuarix import storefront, select_turkey, listing
+
+    with storefront() as client:
+        country = select_turkey(client)
+        yield from _accessory_pages(lambda url: listing(client, url, country))
+
+
+def _accessory_pages(read):
+    from aksesuarix import prices
     from urllib.parse import parse_qs
 
     root = "https://www.aksesuarix.com"
-    rates = {}
     seen = set()
     for category in ("erkek", "kadin"):
         page = last = 1
         while page <= last:
             url = f"{root}/{category}?sayfa={page}"
-            soup = BeautifulSoup(
-                fetch(url).content, "html.parser", from_encoding="utf-8"
-            )
+            soup = read(url)
             cards = soup.select(".product-item[data-id]")
             if not cards:
                 raise ValueError("Liste boş: " + url)
@@ -220,35 +225,10 @@ def accessories():
                 seen.add(target)
                 img = link.select_one("img")
                 price_box = card.select_one(".price") or card
-                price = re.search(
-                    r"([0-9.,]+[.,]\d{2})\s*(₺|TL|TRY|USD|EUR|GBP|[$€£])",
-                    price_box.get_text(" ", strip=True),
-                    re.I,
-                )
-                if not price or not img:
-                    if page == 1 and card is cards[0]:
-                        print(
-                            "::warning::Eksik fiyat veya fotoğraf",
-                            price_box.get_text(" ", strip=True)[:120],
-                        )
+                amount, _ = prices(price_box)
+                if not img:
                     yield None
                     continue
-                digits = price[1]
-                amount = float(re.sub("[.,]", "", digits[:-3]) + "." + digits[-2:])
-                currency = {
-                    "$": "USD",
-                    "€": "EUR",
-                    "£": "GBP",
-                    "₺": "TRY",
-                    "TL": "TRY",
-                }.get(price[2].upper(), price[2].upper())
-                original = amount
-                if currency != "TRY":
-                    if currency not in rates:
-                        rates[currency] = fetch(
-                            f"https://api.frankfurter.dev/v1/latest?base={currency}&symbols=TRY"
-                        ).json()["rates"]["TRY"]
-                    amount = round(amount * rates[currency], 2)
                 sizes = [
                     s.get_text(strip=True)
                     for s in card.select("option:not([disabled])")
@@ -264,7 +244,5 @@ def accessories():
                 )
                 if p:
                     normalize(p, category)
-                    if currency == "USD":
-                        p["price_usd"] = original
                 yield p
             page += 1

@@ -9,15 +9,15 @@ def read(url):
  r=session.get(url, timeout=25)
  log((url,r.status_code,list(session.cookies.keys())))
  return BeautifulSoup(r.content,'html.parser',from_encoding="utf8")
-from aksesuarix import storefront,select_turkey,prices
+from aksesuarix import storefront,select_turkey,prices,listing
 session=storefront()
 def status(r,*args,**kwargs):
  log((r.status_code,r.request.method,list(r.cookies.keys()),re.findall(r'"(?:GecerliUlke|GecerliBolge|ParaBirimi)":[^,]{1,12}',r.text)[:4]))
  if 'ajax.php' in r.url:log(r.text[:250])
 session.hooks['response'].append(status)
-log(select_turkey(session))
+country=select_turkey(session)
 time.sleep(5)
-s=read(root+'erkek?sayfa=1')
+s=listing(session,root+'erkek?sayfa=1',country)
 log(str(s.select_one('.product-item .price')))
 for card in s.select('.product-item[data-id]')[:5]:
  a=card.select_one('a.image-inner')
@@ -25,3 +25,8 @@ for card in s.select('.product-item[data-id]')[:5]:
 time.sleep(5)
 p=read(root+'u/89748/black-grey-chaos-contrast-sweatpant-siyah-erkek-esofmanalti')
 log(str(p.select_one('.price')))
+log(prices(p.select_one('.price')))
+from sitemap import _accessory_pages
+from itertools import islice
+for item in islice(_accessory_pages(lambda url:s),5):
+ log((item['title'],item['product_url'],item['price']))
