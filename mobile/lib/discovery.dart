@@ -1,3 +1,4 @@
+import 'display_mode.dart';
 import 'scroll_controls.dart';
 import 'package:material_ui/material_ui.dart';
 import 'brand_rail.dart';
@@ -8,6 +9,8 @@ class Discovery extends StatefulWidget {
   const Discovery({
     super.key,
     required this.filters,
+    required this.columns,
+    required this.onBrand,
     required this.catalog,
     required this.rows,
     required this.favorites,
@@ -16,6 +19,8 @@ class Discovery extends StatefulWidget {
     required this.controls,
   });
   final String filters;
+  final int? columns;
+  final ValueChanged<RowData> onBrand;
   final Catalog catalog;
   final List<RowData> rows;
   final Set<String> favorites;
@@ -29,6 +34,7 @@ class Discovery extends StatefulWidget {
 class _DiscoveryState extends State<Discovery> {
   final scroll = ScrollController();
   int? highlighted;
+  double lastExtent = 0;
 
   @override
   void didUpdateWidget(Discovery oldWidget) {
@@ -53,11 +59,27 @@ class _DiscoveryState extends State<Discovery> {
     final brands = widget.catalog.brands
         .where((b) => groups.containsKey(b['id']))
         .toList();
-    final width = ((MediaQuery.sizeOf(context).width - 40) / 2.25)
-        .clamp(126.0, 205.0)
-        .toDouble();
-    final height = 3 * ProductGrid.cardHeight(context, width) + 32;
+    final columns = widget.columns;
+    final width = columns != null
+        ? ProductGrid.tileWidth(MediaQuery.sizeOf(context).width, columns)
+        : ((MediaQuery.sizeOf(context).width - 40) / 2.25)
+              .clamp(126.0, 205.0)
+              .toDouble();
+    final depth = columns ?? 3;
+    final height =
+        depth * ProductGrid.cardHeight(context, width) + (depth - 1) * 16;
     final extent = height + 76;
+    if (lastExtent != 0 && extent != lastExtent && scroll.hasClients) {
+      final offset = scroll.offset / lastExtent * extent;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && scroll.hasClients) {
+          scroll.jumpTo(
+            offset.clamp(0.0, scroll.position.maxScrollExtent).toDouble(),
+          );
+        }
+      });
+    }
+    lastExtent = extent;
     return Column(
       children: [
         if (brands.isNotEmpty)
@@ -150,23 +172,32 @@ class _DiscoveryState extends State<Discovery> {
                                       ),
                                     ),
                                     const SizedBox(width: 6),
-                                    const Icon(Icons.east, size: 17),
+                                    IconButton(
+                                      key: ValueKey('open-brand-$id'),
+                                      tooltip: "${brand['name']} öne çıkanları",
+                                      onPressed: () => widget.onBrand(brand),
+                                      icon: const Icon(Icons.east, size: 21),
+                                    ),
                                   ],
                                 ),
                               ),
                             ),
                             SizedBox(
                               height: height,
-                              child: ProductGrid(
-                                key: PageStorageKey(
-                                  'shelf-${widget.key}-${widget.filters}-$id',
+                              child: GridSlide(
+                                columns: columns,
+                                child: ProductGrid(
+                                  columns: columns,
+                                  key: PageStorageKey(
+                                    'shelf-${widget.key}-${widget.filters}-$id-$columns',
+                                  ),
+                                  shelfWidth: width,
+                                  rows: products,
+                                  catalog: widget.catalog,
+                                  favorites: widget.favorites,
+                                  onOpen: widget.onOpen,
+                                  onFavorite: widget.onFavorite,
                                 ),
-                                shelfWidth: width,
-                                rows: products,
-                                catalog: widget.catalog,
-                                favorites: widget.favorites,
-                                onOpen: widget.onOpen,
-                                onFavorite: widget.onFavorite,
                               ),
                             ),
                             const SizedBox(height: 15),

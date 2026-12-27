@@ -109,6 +109,10 @@ Widget heart(bool liked, VoidCallback toggle) => IconButton(
 class ProductGrid extends StatelessWidget {
   final List<RowData> rows;
   final double? shelfWidth;
+  final int? columns;
+  static double spacing(int? columns) => columns == 4 ? 6 : 12;
+  static double tileWidth(double width, int columns) =>
+      (width - 32 - (columns - 1) * spacing(columns)) / columns;
 
   static double cardHeight(BuildContext context, double width) {
     final scale = MediaQuery.textScalerOf(context);
@@ -126,6 +130,7 @@ class ProductGrid extends StatelessWidget {
     super.key,
     required this.rows,
     this.shelfWidth,
+    this.columns,
     required this.catalog,
     required this.favorites,
     required this.onOpen,
@@ -135,7 +140,8 @@ class ProductGrid extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final horizontal = shelfWidth != null;
-      final width = shelfWidth ?? (constraints.maxWidth - 44) / 2;
+      final width = shelfWidth ?? tileWidth(constraints.maxWidth, columns ?? 2);
+      final compact = columns == 4;
       return GridView.builder(
         key: key,
         scrollDirection: horizontal ? Axis.horizontal : Axis.vertical,
@@ -144,9 +150,9 @@ class ProductGrid extends StatelessWidget {
             ? gutter
             : const EdgeInsets.fromLTRB(16, 12, 16, 30),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: horizontal ? 3 : 2,
-          crossAxisSpacing: horizontal ? 16 : 12,
-          mainAxisSpacing: horizontal ? 12 : 16,
+          crossAxisCount: columns ?? (horizontal ? 3 : 2),
+          crossAxisSpacing: horizontal ? 16 : spacing(columns),
+          mainAxisSpacing: horizontal ? spacing(columns) : 16,
           mainAxisExtent: horizontal ? width : cardHeight(context, width),
         ),
         itemCount: rows.length,
@@ -164,14 +170,14 @@ class ProductGrid extends StatelessWidget {
                   children: [
                     portrait(p),
                     Positioned(
-                      top: 5,
-                      right: 5,
+                      top: compact ? 0 : 5,
+                      right: compact ? 0 : 5,
                       child: heart(
                         favorites.contains(p['id']),
                         () => onFavorite(p),
                       ),
                     ),
-                    if (fit.isNotEmpty || !p['in_stock'])
+                    if (!compact && (fit.isNotEmpty || !p['in_stock']))
                       Positioned(
                         bottom: 8,
                         left: 8,
@@ -196,24 +202,28 @@ class ProductGrid extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 9),
-                brandLabel(
-                  "${catalog.brand(p['brand'])['name']}${p['product_url'] == null ? ' · Örnek' : ''}",
-                ),
+                if (!compact)
+                  brandLabel(
+                    "${catalog.brand(p['brand'])['name']}${p['product_url'] == null ? ' · Örnek' : ''}",
+                  ),
                 const SizedBox(height: 3),
                 Text(
                   p['title'],
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 14, height: 1.25),
+                  style: TextStyle(fontSize: compact ? 11 : 14, height: 1.25),
                 ),
                 const SizedBox(height: 5),
-                Text(
-                  priceText(p),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    priceText(p),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: compact ? 12 : 15,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],

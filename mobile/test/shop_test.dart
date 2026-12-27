@@ -190,6 +190,86 @@ void main() {
     );
   });
 
+  testWidgets('Vitrin oku sadece markanın seçkisini açar ve geri döner', (
+    t,
+  ) async {
+    await open(t);
+    final arrow = find.byKey(const ValueKey('open-brand-3'));
+    final start = t.getCenter(arrow);
+    await t.tap(arrow);
+    await t.pumpAndSettle();
+    expect(find.text('Öne çıkanlar'), findsOneWidget);
+    final rows = t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
+    expect(rows, isNotEmpty);
+    expect(
+      rows,
+      catalog.featured
+          .where((p) => p['brand'] == 3 && p['gender'] != 'Kadın')
+          .toList(),
+    );
+    final item = find.byKey(ValueKey(rows.first['id']));
+    await t.tap(item);
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Favorilere ekle'));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Geri'));
+    await t.pumpAndSettle();
+    expect(
+      find.descendant(of: item, matching: find.byTooltip('Favorilerden çıkar')),
+      findsOneWidget,
+    );
+    await t.tap(find.byType(BackButton));
+    await t.pumpAndSettle();
+    expect(t.getCenter(arrow), start);
+  });
+
+  testWidgets('Keşfet ve marka sayfasında düzen sağdan değişir', (t) async {
+    await open(t);
+    final button = find.byKey(const ValueKey('display-mode'));
+    expect(t.getCenter(button).dx, greaterThan(325));
+    expect(
+      t.getCenter(button).dy,
+      closeTo(t.getCenter(find.text('Tümü')).dy, 3),
+    );
+    Future<void> change(int count, Axis axis) async {
+      await t.tap(button);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 90));
+      final slide = t.widget<FractionalTranslation>(
+        find
+            .ancestor(
+              of: find.byType(ProductGrid).first,
+              matching: find.byType(FractionalTranslation),
+            )
+            .first,
+      );
+      expect(slide.translation.dx, greaterThan(0));
+      await t.pumpAndSettle();
+      final view = t.widget<GridView>(find.byType(GridView).first);
+      expect(view.scrollDirection, axis);
+      expect(
+        (view.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
+            .crossAxisCount,
+        count,
+      );
+    }
+
+    for (final n in [1, 2, 4]) {
+      await change(n, Axis.horizontal);
+    }
+    await t.tap(find.byKey(const ValueKey('open-brand-3')));
+    await t.pumpAndSettle();
+    for (final n in [1, 2, 4]) {
+      await change(n, Axis.vertical);
+    }
+    await t.tap(find.text('Pantolon'));
+    await t.pumpAndSettle();
+    final items = t.widget<ProductGrid>(find.byType(ProductGrid)).rows;
+    expect(
+      items.every((p) => p['category'] == 'Pantolon' && p['brand'] == 3),
+      isTrue,
+    );
+  });
   testWidgets('Vitrin üç sıra halinde yatay kayar', (t) async {
     await open(t);
     final grid = find.byType(GridView).first;

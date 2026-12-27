@@ -1,3 +1,4 @@
+import 'display_mode.dart';
 import 'scroll_controls.dart';
 import 'discovery.dart';
 import 'brand_rail.dart';
@@ -333,14 +334,121 @@ class _HomeState extends State<Home> {
     );
   }
 
+  int? displayColumns;
+
+  bool quickMatch(RowData p, String filter) =>
+      filter == 'Tümü' || p['category'] == filter || fitOf(p).contains(filter);
+
+  Widget displayControls(
+    String filter,
+    ValueChanged<String> pick,
+    int? columns,
+    ValueChanged<int> changeLayout,
+  ) => DisplayControls(
+    filters: pills(quickFilters, filter, pick),
+    columns: columns,
+    onChange: changeLayout,
+  );
+
+  void openBrand(RowData brand) {
+    FocusScope.of(context).unfocus();
+    final products = catalog.featured
+        .where(
+          (p) =>
+              p['brand'] == brand['id'] && matchesGender(p['gender'], gender),
+        )
+        .toList();
+    var filter = 'Tümü';
+    var columns = displayColumns ?? 2;
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => StatefulBuilder(
+          builder: (context, update) {
+            final items = products.where((p) => quickMatch(p, filter)).toList();
+            return Scaffold(
+              appBar: AppBar(
+                leading: const BackButton(),
+                title: Text(
+                  brand['name'],
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                centerTitle: false,
+                backgroundColor: Colors.white,
+                surfaceTintColor: Colors.transparent,
+              ),
+              body: SafeArea(
+                top: false,
+                child: ScrollControls(
+                  resultsKey: filter,
+                  controls: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Padding(
+                        padding: gutter,
+                        child: Row(
+                          children: [
+                            const Expanded(
+                              child: Text(
+                                'Öne çıkanlar',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              '${items.length} ürün',
+                              style: const TextStyle(color: muted),
+                            ),
+                          ],
+                        ),
+                      ),
+                      displayControls(
+                        filter,
+                        (v) => update(() => filter = v),
+                        columns,
+                        (v) => update(() => columns = v),
+                      ),
+                    ],
+                  ),
+                  body: items.isEmpty
+                      ? const Center(child: Text('Eşleşen ürün bulunamadı.'))
+                      : GridSlide(
+                          columns: columns,
+                          child: ProductGrid(
+                            key: PageStorageKey(
+                              'featured-${brand['id']}-$filter-$columns',
+                            ),
+                            columns: columns,
+                            rows: items,
+                            catalog: catalog,
+                            favorites: favorites,
+                            onOpen: (p) async {
+                              await detail(p);
+                              if (context.mounted) update(() {});
+                            },
+                            onFavorite: (p) {
+                              toggle(p);
+                              update(() {});
+                            },
+                          ),
+                        ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
   Widget discover() {
     final rows = catalog.featured
         .where(
           (p) =>
               matchesGender(p['gender'], gender) &&
-              (quick == 'Tümü' ||
-                  p['category'] == quick ||
-                  fitOf(p).contains(quick)) &&
+              quickMatch(p, quick) &&
               (query.trim().isEmpty || matches(p, brandName(p), query)),
         )
         .toList();
@@ -400,6 +508,8 @@ class _HomeState extends State<Home> {
           child: Discovery(
             key: ValueKey(gender),
             filters: '$quick-$query',
+            columns: displayColumns,
+            onBrand: openBrand,
             catalog: catalog,
             rows: rows,
             favorites: favorites,
@@ -437,20 +547,11 @@ class _HomeState extends State<Home> {
                     ),
                   ),
                 ),
-                pills(
-                  [
-                    'Tümü',
-                    'Pantolon',
-                    'Sweatshirt',
-                    'Tişört',
-                    'Baggy',
-                    'Boxy',
-                    'Oversize',
-                    'Gömlek',
-                    'Regular',
-                  ],
+                displayControls(
                   quick,
                   (v) => setState(() => quick = v),
+                  displayColumns,
+                  (v) => setState(() => displayColumns = v),
                 ),
               ],
             ),
