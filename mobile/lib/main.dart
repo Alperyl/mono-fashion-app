@@ -1,3 +1,4 @@
+import 'widgets/editorial_splash_overlay.dart';
 import 'services/app_icon_service.dart';
 import 'display_mode.dart';
 import 'scroll_controls.dart';
@@ -182,6 +183,7 @@ class _HomeState extends State<Home> {
 
   int directoryTab = 0, favoriteTab = 0;
   int discoverColumns = 2, favoriteColumns = 2;
+  bool useDiscoveryGrid = false;
   String directoryGender = 'Tümü', favoriteFilter = 'Tümü';
   final visited = {0};
   Selection initialFilters = {};
@@ -447,23 +449,26 @@ class _HomeState extends State<Home> {
           ),
         );
   @override
-  Widget build(BuildContext context) => !ready
-      ? const Scaffold(body: Center(child: CircularProgressIndicator()))
-      : Stack(
-          fit: StackFit.expand,
-          children: [
-            if (!entering || gender != 'Tümü')
-              ExcludeSemantics(
-                excluding: entering,
-                child: IgnorePointer(ignoring: entering, child: storefront()),
-              ),
-            if (entering)
-              EntryPanels(
-                onPick: selectGender,
-                onOpened: () => setState(() => entering = false),
-              ),
-          ],
-        );
+  Widget build(BuildContext context) => EditorialLaunch(
+    ready: ready,
+    child: !ready
+        ? const SizedBox.expand()
+        : Stack(
+            fit: StackFit.expand,
+            children: [
+              if (!entering || gender != 'Tümü')
+                ExcludeSemantics(
+                  excluding: entering,
+                  child: IgnorePointer(ignoring: entering, child: storefront()),
+                ),
+              if (entering)
+                EntryPanels(
+                  onPick: selectGender,
+                  onOpened: () => setState(() => entering = false),
+                ),
+            ],
+          ),
+  );
 
   Widget storefront() {
     return PopScope(
@@ -713,7 +718,7 @@ class _HomeState extends State<Home> {
         .where((p) => matchesGender(p['gender'], gender))
         .toList();
     final items = switch (quick) {
-      'Tümü' => <RowData>[],
+      'Tümü' => rows,
       'New Drop' =>
         rows.where((p) => p['featured_kind'] == 'New Drop').toList(),
       _ =>
@@ -796,8 +801,11 @@ class _HomeState extends State<Home> {
       ),
       key: ValueKey(gender),
       filters: quick,
-      showShelves: () => setState(() => quick = 'Tümü'),
-      filteredGrid: quick == 'Tümü'
+      showShelves: () => setState(() {
+        quick = 'Tümü';
+        useDiscoveryGrid = false;
+      }),
+      filteredGrid: quick == 'Tümü' && !useDiscoveryGrid
           ? null
           : (topInset) => grid(
               items,
@@ -814,13 +822,14 @@ class _HomeState extends State<Home> {
       favorites: favorites,
       onOpen: detail,
       onFavorite: toggle,
-      controls: quick == 'Tümü'
-          ? filters
-          : DisplayControls(
-              filters: filters,
-              columns: discoverColumns,
-              onChange: (n) => setState(() => discoverColumns = n),
-            ),
+      controls: DisplayControls(
+        filters: filters,
+        columns: discoverColumns,
+        onChange: (n) => setState(() {
+          discoverColumns = n;
+          useDiscoveryGrid = true;
+        }),
+      ),
     );
   }
 

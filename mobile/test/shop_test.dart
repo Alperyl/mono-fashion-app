@@ -96,37 +96,38 @@ void main() {
     await t.pumpAndSettle();
   }
 
-  testWidgets(
-    'Keşfet aramasız açılır, yalnızca dikey hareket başlığı gizler',
-    (t) async {
-      await open(t);
-      final mark = find.byKey(const ValueKey('brand-all'));
-      final start = t.getCenter(mark);
-      for (final tab in tabs) {
-        expect(find.text(tab), findsNothing);
-        expect(t.getSize(find.byTooltip(tab)).height, 48);
-      }
-      expect(find.byType(TextField), findsNothing);
-      final quick = find.text('Tümü').hitTestable();
-      expect(quick, findsOneWidget);
-      await t.dragFrom(const Offset(240, 510), const Offset(-110, 0));
-      await t.pumpAndSettle();
-      expect(quick, findsOneWidget);
-      await dragList(t, -180);
-      expect(quick, findsNothing);
-      expect(t.getCenter(mark).dy, lessThan(start.dy));
-      expect(find.text('KOLEKT').hitTestable(), findsNothing);
-      await dragList(t, 30);
-      expect(quick, findsNothing);
-      await dragList(t, 80);
-      expect(quick, findsOneWidget);
-      expect(find.text('KOLEKT').hitTestable(), findsOneWidget);
-      expect(t.getCenter(mark), start);
-    },
-  );
+  testWidgets('Keşfet aramasız açılır, yalnızca dikey hareket başlığı gizler', (
+    t,
+  ) async {
+    await open(t);
+    final mark = find.byKey(const ValueKey('brand-all'));
+    final start = t.getCenter(mark);
+    for (final tab in tabs) {
+      expect(find.text(tab), findsNothing);
+      expect(t.getSize(find.byTooltip(tab)).height, 48);
+    }
+    expect(find.byType(TextField), findsNothing);
+    final quick = find.text('Tümü').hitTestable();
+    expect(quick, findsOneWidget);
+    await t.dragFrom(const Offset(240, 510), const Offset(-110, 0));
+    await t.pumpAndSettle();
+    expect(quick, findsOneWidget);
+    await dragList(t, -180);
+    expect(quick, findsNothing);
+    expect(t.getCenter(mark).dy, lessThan(start.dy));
+    expect(find.text('KOLEKT').hitTestable(), findsNothing);
+    await dragList(t, 30);
+    expect(quick, findsNothing);
+    await dragList(t, 80);
+    expect(quick, findsOneWidget);
+    expect(find.text('KOLEKT').hitTestable(), findsOneWidget);
+    expect(t.getCenter(mark), start);
+  });
 
   for (final category in [false, true]) {
-    testWidgets('Üst bar animasyonu ürünü itmez (kategori=$category)', (t) async {
+    testWidgets('Üst bar animasyonu ürünü itmez (kategori=$category)', (
+      t,
+    ) async {
       await open(t);
       if (category) {
         await t.tap(find.byTooltip('Kategoriler'));
@@ -156,7 +157,9 @@ void main() {
     });
   }
 
-  testWidgets('Gizli başlıkta marka hedefi amblemlerin altında kalır', (t) async {
+  testWidgets('Gizli başlıkta marka hedefi amblemlerin altında kalır', (
+    t,
+  ) async {
     await open(t);
     await dragList(t, -200);
     final railWidget = t.widget<BrandRail>(find.byType(BrandRail));
@@ -292,10 +295,44 @@ void main() {
     expect(t.getCenter(arrow), start);
   });
 
+  testWidgets('Tümü vitrinleri ızgaraya geçer ve filtreler yoğunluğu korur', (
+    t,
+  ) async {
+    await open(t);
+    final button = find.byKey(const ValueKey('display-mode'));
+    expect(
+      t.widget<GridView>(find.byType(GridView).first).scrollDirection,
+      Axis.horizontal,
+    );
+    ProductGrid grid() => t.widget<ProductGrid>(find.byType(ProductGrid));
+    for (final columns in [4, 8, 1, 2]) {
+      await t.tap(button);
+      await t.pumpAndSettle();
+      expect(grid().columns, columns);
+      expect(
+        grid().rows,
+        orderedEquals(catalog.featured.where((p) => p['gender'] != 'Kadın')),
+      );
+      await t.tap(find.text('New Drop'));
+      await t.pumpAndSettle();
+      expect(grid().columns, columns);
+      await t.tap(find.text('Tümü'));
+      await t.pumpAndSettle();
+      expect(grid().columns, columns);
+    }
+    await t.tap(find.byKey(const ValueKey('brand-all')));
+    await t.pumpAndSettle();
+    expect(
+      t.widget<GridView>(find.byType(GridView).first).scrollDirection,
+      Axis.horizontal,
+    );
+    expect(button.hitTestable(), findsOneWidget);
+  });
+
   testWidgets('Keşfet ve marka sayfasında düzen sağdan değişir', (t) async {
     await open(t);
     final button = find.byKey(const ValueKey('display-mode'));
-    expect(button, findsNothing);
+    expect(button.hitTestable(), findsOneWidget);
     await t.tap(find.text('New Drop'));
     await t.pumpAndSettle();
     expect(
@@ -346,7 +383,7 @@ void main() {
     }
     await t.tap(find.byKey(const ValueKey('brand-all')));
     await t.pumpAndSettle();
-    expect(button, findsNothing);
+    expect(button.hitTestable(), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('open-brand-3')));
     await t.pumpAndSettle();
     for (final n in [4, 8, 1, 2]) {
@@ -437,11 +474,7 @@ void main() {
     await t.pump(const Duration(milliseconds: 1));
     await t.pumpAndSettle();
     expect(
-      t
-          .widget<ProductGrid>(
-            find.byType(ProductGrid).first,
-          )
-          .rows,
+      t.widget<ProductGrid>(find.byType(ProductGrid).first).rows,
       isNotEmpty,
     );
     expect(find.text('Sırala'), findsOneWidget);
@@ -486,11 +519,7 @@ void main() {
       await t.tap(find.text(name));
       await t.pumpAndSettle();
     }
-    final rows = t
-        .widget<ProductGrid>(
-          find.byType(ProductGrid).first,
-        )
-        .rows;
+    final rows = t.widget<ProductGrid>(find.byType(ProductGrid).first).rows;
     expect(t.getCenter(find.byType(BackButton)).dx, lessThan(70));
     expect(rows.any((p) => p['gender'] == 'Kadın'), isFalse);
     expect(rows.any((p) => p['gender'] == 'Unisex'), isTrue);
@@ -509,12 +538,7 @@ void main() {
     await t.tap(find.byIcon(Icons.close));
     await t.pumpAndSettle();
     expect(
-      t
-          .widget<ProductGrid>(
-            find.byType(ProductGrid).first,
-          )
-          .rows
-          .length,
+      t.widget<ProductGrid>(find.byType(ProductGrid).first).rows.length,
       catalog.products.length,
     );
     await t.tap(find.text('Filtreler'));
@@ -526,7 +550,9 @@ void main() {
     expect(find.byType(InputChip), findsOneWidget);
   });
 
-  testWidgets('Cinsiyet değişince açık kategori eski filtreyle kalmaz', (t) async {
+  testWidgets('Cinsiyet değişince açık kategori eski filtreyle kalmaz', (
+    t,
+  ) async {
     await open(t);
     Future<void> tap(Finder target) async {
       await t.tap(target);

@@ -45,6 +45,7 @@ class DisplayControls extends StatelessWidget {
             style: IconButton.styleFrom(
               backgroundColor: context.kolektColors.surface,
               foregroundColor: context.kolektColors.textPrimary,
+              overlayColor: context.kolektColors.accent,
               shape: context.kolektColors.tileShape,
             ),
             tooltip: '$next×$next görünüme geç',

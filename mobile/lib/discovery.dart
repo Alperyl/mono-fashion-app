@@ -42,6 +42,7 @@ class _DiscoveryState extends State<Discovery> {
   void didUpdateWidget(Discovery oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.filters != widget.filters ||
+        (oldWidget.filteredGrid == null && widget.filteredGrid != null) ||
         (highlighted.value != null &&
             !widget.rows.any((p) => p['brand'] == highlighted.value))) {
       highlighted.value = null;
