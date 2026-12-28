@@ -51,6 +51,10 @@ void main() {
     'Kanal hatasından sonra aynı seçim tekrar denenebilir',
     (t) async {
       final service = AppIconService();
+      messenger.setMockMethodCallHandler(
+        channel,
+        (_) async => throw MissingPluginException(),
+      );
       await service.syncAppIcon(isLight: true);
       var attempts = 0;
       messenger.setMockMethodCallHandler(channel, (_) async {
