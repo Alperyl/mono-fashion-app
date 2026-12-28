@@ -1,3 +1,4 @@
+import 'services/app_icon_service.dart';
 import 'display_mode.dart';
 import 'scroll_controls.dart';
 import 'discovery.dart';
@@ -45,7 +46,7 @@ class Kolekt extends StatelessWidget {
       themeAnimationDuration: Duration.zero,
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: KolektTheme.bars(Theme.of(context).brightness),
-        child: child!,
+        child: AppIconSync(child: child!),
       ),
       debugShowCheckedModeBanner: false,
       title: 'KOLEKT',
