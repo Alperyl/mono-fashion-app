@@ -155,6 +155,7 @@ class ProductGrid extends StatelessWidget {
   final Set<String> discounts, lowStock;
   final Map<String, String> updates;
   final double? shelfWidth;
+  final double topInset;
   final int? columns;
   static double spacing(int? columns) => columns == 8
       ? 3
@@ -185,6 +186,7 @@ class ProductGrid extends StatelessWidget {
     this.lowStock = const {},
     this.updates = const {},
     this.shelfWidth,
+    this.topInset = 0,
     this.columns,
     required this.catalog,
     required this.favorites,
@@ -207,7 +209,7 @@ class ProductGrid extends StatelessWidget {
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: horizontal
             ? gutter
-            : const EdgeInsets.fromLTRB(16, 12, 16, 30),
+            : EdgeInsets.fromLTRB(16, topInset + 12, 16, 30),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: columns ?? (horizontal ? 3 : 2),
           crossAxisSpacing: horizontal ? rowGap(columns) : spacing(columns),

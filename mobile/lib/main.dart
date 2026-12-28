@@ -380,6 +380,7 @@ class _HomeState extends State<Home> {
     List<RowData> rows,
     String id,
     int columns, {
+    double topInset = 0,
     String empty = 'Eşleşen ürün bulunamadı.',
   }) => rows.isEmpty
       ? Center(
@@ -396,6 +397,7 @@ class _HomeState extends State<Home> {
           columns: columns,
           child: ProductGrid(
             key: PageStorageKey('$id-$columns'),
+            topInset: topInset,
             columns: columns,
             discounts: discounted,
             updates: changes,
@@ -600,6 +602,7 @@ class _HomeState extends State<Home> {
                 top: false,
                 child: ScrollControls(
                   resultsKey: filter,
+                  controlsHeight: 50 + MediaQuery.textScalerOf(context).scale(18) * 1.6,
                   controls: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -631,11 +634,12 @@ class _HomeState extends State<Home> {
                       ),
                     ],
                   ),
-                  body: items.isEmpty
+                  body: (topInset) => items.isEmpty
                       ? const Center(child: Text('Eşleşen ürün bulunamadı.'))
                       : GridSlide(
                           columns: columns,
                           child: ProductGrid(
+                            topInset: topInset,
                             key: PageStorageKey(
                               'featured-${brand['id']}-$filter-$columns',
                             ),
@@ -738,10 +742,11 @@ class _HomeState extends State<Home> {
       showShelves: () => setState(() => quick = 'Tümü'),
       filteredGrid: quick == 'Tümü'
           ? null
-          : grid(
+          : (topInset) => grid(
               items,
               'discover-$gender-$quick',
               discoverColumns,
+              topInset: topInset,
               empty: quick == 'İndirimdekiler'
                   ? 'Henüz fiyatı düşen ürün gözlenmedi.'
                   : 'Eşleşen ürün bulunamadı.',
@@ -752,20 +757,13 @@ class _HomeState extends State<Home> {
       favorites: favorites,
       onOpen: detail,
       onFavorite: toggle,
-      controls: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          searchBar(),
-          if (quick == 'Tümü')
-            filters
-          else
-            DisplayControls(
+      controls: quick == 'Tümü'
+          ? filters
+          : DisplayControls(
               filters: filters,
               columns: discoverColumns,
               onChange: (n) => setState(() => discoverColumns = n),
             ),
-        ],
-      ),
     );
   }
 

@@ -20,7 +20,7 @@ class Discovery extends StatefulWidget {
     required this.header,
   });
   final String filters;
-  final Widget? filteredGrid;
+  final Widget Function(double topInset)? filteredGrid;
   final VoidCallback showShelves;
   final ValueChanged<RowData> onBrand;
   final Catalog catalog;
@@ -88,7 +88,7 @@ class _DiscoveryState extends State<Discovery> {
       header: widget.header,
       pinned: brands.isEmpty
           ? null
-          : ValueListenableBuilder<int?>(
+          : (hiddenHeight) => ValueListenableBuilder<int?>(
               valueListenable: highlighted,
               builder: (_, selected, _) => BrandRail(
                 brands: brands,
@@ -104,7 +104,7 @@ class _DiscoveryState extends State<Discovery> {
                   void jump() {
                     if (!mounted || !scroll.hasClients) return;
                     scroll.animateTo(
-                      (index * extent)
+                      (id == null ? 0.0 : index * extent + hiddenHeight)
                           .clamp(0.0, scroll.position.maxScrollExtent)
                           .toDouble(),
                       duration: const Duration(milliseconds: 400),
@@ -128,8 +128,8 @@ class _DiscoveryState extends State<Discovery> {
             ),
       controls: widget.controls,
       resultsKey: widget.filters,
-      body:
-          widget.filteredGrid ??
+      body: (topInset) =>
+          widget.filteredGrid?.call(topInset) ??
           (brands.isEmpty
               ? const Center(
                   child: Text(
@@ -147,6 +147,7 @@ class _DiscoveryState extends State<Discovery> {
                     return false;
                   },
                   child: ListView.builder(
+                    padding: EdgeInsets.only(top: topInset),
                     scrollCacheExtent: productCacheExtent,
                     // One RepaintBoundary per shelf, provided by the delegate.
                     addRepaintBoundaries: true,

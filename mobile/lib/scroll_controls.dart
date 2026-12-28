@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'kolekt_theme.dart';
+
 /// The pinned store selector stays between two sliding rows. Only the vertical list
 /// drives the controls, never a horizontal shelf or a programmatic brand jump.
 class ScrollControls extends StatefulWidget {
@@ -7,14 +9,18 @@ class ScrollControls extends StatefulWidget {
     super.key,
     this.header,
     this.pinned,
+    this.controlsHeight = 50,
     required this.controls,
     required this.body,
     required this.resultsKey,
   });
 
-  final Widget? header, pinned;
+  final Widget? header;
+  // A jump past the expanded inset only needs to clear the visible rows.
+  final Widget Function(double hiddenHeight)? pinned;
+  final double controlsHeight;
   final Widget controls;
-  final Widget body;
+  final Widget Function(double topInset) body;
   final Object resultsKey;
 
   @override
@@ -24,8 +30,8 @@ class ScrollControls extends StatefulWidget {
 class _ScrollControlsState extends State<ScrollControls> {
   static const hideDistance = 48.0;
   static const revealDistance = 24.0;
-  final headerKey = GlobalKey();
-  final controlsKey = GlobalKey();
+  static const titleHeight = 48.0;
+  static const railHeight = 74.0;
   final visible = ValueNotifier<bool>(true);
   double travel = 0;
 
@@ -55,12 +61,7 @@ class _ScrollControlsState extends State<ScrollControls> {
     if (delta == 0) return false;
     if (travel.sign != delta.sign) travel = 0;
     travel += delta;
-    // Short lists must remain scrollable after the viewport grows.
-    if (visible.value &&
-        travel >= hideDistance &&
-        metrics.maxScrollExtent >
-            (controlsKey.currentContext?.size?.height ?? 0) +
-                (headerKey.currentContext?.size?.height ?? 0)) {
+    if (visible.value && travel >= hideDistance) {
       travel = 0;
       visible.value = false;
     } else if (!visible.value && travel <= -revealDistance) {
@@ -76,9 +77,9 @@ class _ScrollControlsState extends State<ScrollControls> {
     super.dispose();
   }
 
-  Widget sliding(Widget content, GlobalKey key) => ValueListenableBuilder<bool>(
+  Widget sliding(Widget content, double height) => ValueListenableBuilder<bool>(
     valueListenable: visible,
-    child: content,
+    child: SizedBox(height: height, child: content),
     builder: (context, shown, child) => TweenAnimationBuilder<double>(
       tween: Tween(end: shown ? 1.0 : 0.0),
       duration: MediaQuery.disableAnimationsOf(context)
@@ -93,7 +94,6 @@ class _ScrollControlsState extends State<ScrollControls> {
         ),
       ),
       child: ExcludeSemantics(
-        key: key,
         excluding: !shown,
         child: IgnorePointer(ignoring: !shown, child: child),
       ),
@@ -101,17 +101,45 @@ class _ScrollControlsState extends State<ScrollControls> {
   );
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      if (widget.header != null) sliding(widget.header!, headerKey),
-      ?widget.pinned,
-      sliding(widget.controls, controlsKey),
-      Expanded(
-        child: NotificationListener<ScrollNotification>(
+  Widget build(BuildContext context) {
+    final slidingHeight =
+        (widget.header == null ? 0.0 : titleHeight) + widget.controlsHeight;
+    // This is scrollable padding, never a function of the animation progress.
+    final totalExpandedHeaderHeight =
+        slidingHeight + (widget.pinned == null ? 0.0 : railHeight) + 1;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        NotificationListener<ScrollNotification>(
           onNotification: onScroll,
-          child: widget.body,
+          child: widget.body(totalExpandedHeaderHeight),
         ),
-      ),
-    ],
-  );
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: ColoredBox(
+            color: canvas,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (widget.header != null) sliding(widget.header!, titleHeight),
+                if (widget.pinned != null)
+                  SizedBox(
+                    height: railHeight,
+                    child: ValueListenableBuilder<bool>(
+                      valueListenable: visible,
+                      builder: (_, shown, _) =>
+                          widget.pinned!(shown ? 0 : slidingHeight),
+                    ),
+                  ),
+                sliding(widget.controls, widget.controlsHeight),
+                const Divider(height: 1, thickness: 1, color: line),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }

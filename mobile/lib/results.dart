@@ -163,6 +163,7 @@ class _ResultsState extends State<Results> {
         Expanded(
           child: ScrollControls(
             resultsKey: key,
+            controlsHeight: chips.isEmpty ? 48 : 97,
             controls: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -233,7 +234,7 @@ class _ResultsState extends State<Results> {
                     ],
                   ),
                 ),
-                const Divider(),
+                if (chips.isNotEmpty) const Divider(),
                 if (chips.isNotEmpty)
                   SizedBox(
                     height: 48,
@@ -247,7 +248,7 @@ class _ResultsState extends State<Results> {
                   ),
               ],
             ),
-            body: result.isEmpty
+            body: (topInset) => result.isEmpty
                 ? const Center(
                     child: Text(
                       'Eşleşen ürün bulunamadı.',
@@ -257,6 +258,7 @@ class _ResultsState extends State<Results> {
                 : GridSlide(
                     columns: columns,
                     child: ProductGrid(
+                      topInset: topInset,
                       key: PageStorageKey('list-$key-$columns'),
                       columns: columns,
                       rows: result,
