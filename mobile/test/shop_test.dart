@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart' hide matches;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:mono_fashion/brand_rail.dart';
 import 'package:mono_fashion/catalog.dart';
 import 'package:mono_fashion/main.dart';
 import 'package:mono_fashion/categories.dart';
@@ -158,9 +159,11 @@ void main() {
   testWidgets('Gizli başlıkta marka hedefi amblemlerin altında kalır', (t) async {
     await open(t);
     await dragList(t, -200);
-    await t.tap(find.byKey(const ValueKey('brand-9')));
+    final railWidget = t.widget<BrandRail>(find.byType(BrandRail));
+    final id = railWidget.brands[1]['id'];
+    await t.tap(find.byKey(ValueKey('brand-$id')));
     await t.pumpAndSettle();
-    final target = find.byKey(const ValueKey('section-9'));
+    final target = find.byKey(ValueKey('section-$id'));
     expect(target.hitTestable(), findsOneWidget);
     final rail = find.byKey(const ValueKey('brand-all'));
     expect(t.getCenter(target).dy - t.getCenter(rail).dy, closeTo(68, 1));
