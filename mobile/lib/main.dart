@@ -16,26 +16,44 @@ import 'package:url_launcher/url_launcher.dart';
 import 'catalog.dart';
 import 'catalog_repository.dart';
 
-void main() {
+import 'theme_controller.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
+
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   gestures.GestureBinding.instance.resamplingEnabled = true;
   painting.PaintingBinding.instance.imageCache
     ..maximumSizeBytes = 150 * 1024 * 1024
     ..maximumSize = 250;
-  runApp(const Kolekt());
+  runApp(
+    Kolekt(controller: ThemeController(await SharedPreferences.getInstance())),
+  );
 }
 
 class Kolekt extends StatelessWidget {
-  const Kolekt({super.key});
+  const Kolekt({super.key, required this.controller, this.initialCatalog});
+  final ThemeController controller;
+  final Catalog? initialCatalog;
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    theme: shopTheme,
-    debugShowCheckedModeBanner: false,
-    title: 'KOLEKT',
-    locale: const Locale('tr'),
-    supportedLocales: const [Locale('tr')],
-    localizationsDelegates: GlobalMaterialLocalizations.delegates,
-    home: const Home(),
+  Widget build(BuildContext context) => ValueListenableBuilder<ThemeMode>(
+    valueListenable: controller,
+    child: Home(initialCatalog: initialCatalog, themeController: controller),
+    builder: (_, mode, home) => MaterialApp(
+      theme: KolektTheme.light(),
+      darkTheme: KolektTheme.dark(),
+      themeMode: mode,
+      themeAnimationDuration: Duration.zero,
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: KolektTheme.bars(Theme.of(context).brightness),
+        child: child!,
+      ),
+      debugShowCheckedModeBanner: false,
+      title: 'KOLEKT',
+      locale: const Locale('tr'),
+      supportedLocales: const [Locale('tr')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      home: home,
+    ),
   );
 }
 
@@ -55,7 +73,8 @@ const outlines = [
 
 class Home extends StatefulWidget {
   final Catalog? initialCatalog;
-  const Home({super.key, this.initialCatalog});
+  final ThemeController? themeController;
+  const Home({super.key, this.initialCatalog, this.themeController});
   @override
   State<Home> createState() => _HomeState();
 }
@@ -201,7 +220,9 @@ class _HomeState extends State<Home> {
                     decoration: BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
-                          color: index == i ? lime : line,
+                          color: index == i
+                              ? context.kolektColors.accent
+                              : context.kolektColors.border,
                           width: index == i ? 2 : 1,
                         ),
                       ),
@@ -213,7 +234,9 @@ class _HomeState extends State<Home> {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: index == i ? ink : muted,
+                          color: index == i
+                              ? context.kolektColors.textPrimary
+                              : context.kolektColors.textSecondary,
                         ),
                       ),
                     ),
@@ -231,12 +254,12 @@ class _HomeState extends State<Home> {
       context,
       MaterialPageRoute<void>(
         builder: (_) => StatefulBuilder(
-          builder: (_, update) => Scaffold(
+          builder: (profileContext, update) => Scaffold(
             appBar: AppBar(title: title('PROFİL', 20), centerTitle: false),
             body: SafeArea(
               child: ListView(
                 padding: const EdgeInsets.all(16),
-                children: profile((fn) {
+                children: profile(profileContext, (fn) {
                   setState(fn);
                   update(() {});
                 }),
@@ -268,14 +291,17 @@ class _HomeState extends State<Home> {
         ),
       ),
       style: const TextStyle(fontSize: 14),
-      decoration: const InputDecoration(
+      decoration: InputDecoration(
         hintText: searchHint,
-        hintStyle: TextStyle(color: muted),
-        prefixIcon: Icon(Icons.search, color: muted),
+        hintStyle: TextStyle(color: context.kolektColors.textSecondary),
+        prefixIcon: Icon(
+          Icons.search,
+          color: context.kolektColors.textSecondary,
+        ),
         filled: true,
-        fillColor: mist,
-        border: searchBorder,
-        enabledBorder: searchBorder,
+        fillColor: context.kolektColors.surface,
+        border: context.kolektColors.searchBorder,
+        enabledBorder: context.kolektColors.searchBorder,
       ),
     ),
   );
@@ -291,8 +317,8 @@ class _HomeState extends State<Home> {
   Widget block(Widget child) => Padding(
     padding: const EdgeInsets.only(bottom: 14),
     child: Material(
-      color: mist,
-      shape: tileShape,
+      color: context.kolektColors.surface,
+      shape: context.kolektColors.tileShape,
       child: Padding(padding: const EdgeInsets.all(14), child: child),
     ),
   );
@@ -305,22 +331,32 @@ class _HomeState extends State<Home> {
     bool recommended = false,
     bool solid = true,
   }) {
-    final filled = selected && solid;
+    final filled =
+        selected &&
+        (solid || context.isGallery) &&
+        !(recommended && context.isGallery);
     final highlighted = selected || recommended;
     return ChoiceChip(
       shape: const StadiumBorder(),
-      side: highlighted ? const BorderSide(color: lime) : outline,
+      side: highlighted
+          ? BorderSide(
+              color: context.kolektColors.accent,
+              width: recommended && context.isGallery ? 1.5 : 1,
+            )
+          : context.kolektColors.outline,
       showCheckmark: false,
-      backgroundColor: mist,
-      selectedColor: filled ? lime : mist,
+      backgroundColor: context.kolektColors.surface,
+      selectedColor: filled
+          ? context.kolektColors.accent
+          : context.kolektColors.surface,
       label: Text(
         recommended ? '$label · Önerilen' : label,
         style: TextStyle(
           color: filled
-              ? canvas
+              ? context.kolektColors.onAccent
               : highlighted
-              ? lime
-              : ink,
+              ? context.kolektColors.accent
+              : context.kolektColors.textPrimary,
           fontSize: 13,
           fontWeight: highlighted ? FontWeight.w700 : FontWeight.w500,
         ),
@@ -389,7 +425,7 @@ class _HomeState extends State<Home> {
             child: Text(
               empty,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: muted),
+              style: TextStyle(color: context.kolektColors.textSecondary),
             ),
           ),
         )
@@ -442,7 +478,7 @@ class _HomeState extends State<Home> {
       },
       child: Scaffold(
         resizeToAvoidBottomInset: false,
-        backgroundColor: canvas,
+        backgroundColor: context.kolektColors.background,
         body: SafeArea(
           bottom: false,
           child: IndexedStack(
@@ -459,9 +495,9 @@ class _HomeState extends State<Home> {
           ),
         ),
         bottomNavigationBar: DecoratedBox(
-          decoration: const BoxDecoration(
-            color: canvas,
-            border: Border(top: BorderSide(color: line)),
+          decoration: BoxDecoration(
+            color: context.kolektColors.background,
+            border: Border(top: BorderSide(color: context.kolektColors.border)),
           ),
           child: SafeArea(
             top: false,
@@ -479,7 +515,9 @@ class _HomeState extends State<Home> {
                           icon: Icon(
                             tab == i ? icons[i] : outlines[i],
                             size: 23,
-                            color: tab == i ? lime : muted,
+                            color: tab == i
+                                ? context.kolektColors.accent
+                                : context.kolektColors.textSecondary,
                           ),
                         ),
                       ),
@@ -595,14 +633,15 @@ class _HomeState extends State<Home> {
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 centerTitle: false,
-                backgroundColor: canvas,
+                backgroundColor: context.kolektColors.background,
                 surfaceTintColor: Colors.transparent,
               ),
               body: SafeArea(
                 top: false,
                 child: ScrollControls(
                   resultsKey: filter,
-                  controlsHeight: 50 + MediaQuery.textScalerOf(context).scale(18) * 1.6,
+                  controlsHeight:
+                      50 + MediaQuery.textScalerOf(context).scale(18) * 1.6,
                   controls: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -621,7 +660,9 @@ class _HomeState extends State<Home> {
                             ),
                             Text(
                               '${items.length} ürün',
-                              style: const TextStyle(color: muted),
+                              style: TextStyle(
+                                color: context.kolektColors.textSecondary,
+                              ),
                             ),
                           ],
                         ),
@@ -703,7 +744,7 @@ class _HomeState extends State<Home> {
         padding: gutter,
         child: Row(
           children: [
-            const Text('KOLEKT', style: wordmark),
+            Text('KOLEKT', style: context.kolektColors.wordmark),
             const SizedBox(width: 6),
             Flexible(
               child: PopupMenuButton<String>(
@@ -721,18 +762,33 @@ class _HomeState extends State<Home> {
                       Flexible(
                         child: Text(
                           gender,
-                          style: const TextStyle(fontSize: 12, color: muted),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: context.isGallery
+                                ? context.kolektColors.textPrimary
+                                : context.kolektColors.textSecondary,
+                          ),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      const Icon(Icons.expand_more, size: 16, color: muted),
+                      Icon(
+                        Icons.expand_more,
+                        size: 16,
+                        color: context.isGallery
+                            ? context.kolektColors.textPrimary
+                            : context.kolektColors.textSecondary,
+                      ),
                     ],
                   ),
                 ),
               ),
             ),
             if (offline)
-              const Icon(Icons.cloud_off_outlined, size: 18, color: muted),
+              Icon(
+                Icons.cloud_off_outlined,
+                size: 18,
+                color: context.kolektColors.textSecondary,
+              ),
             profileButton(),
           ],
         ),
@@ -789,7 +845,10 @@ class _HomeState extends State<Home> {
           minTileHeight: 62,
           leading: brand == null
               ? null
-              : CircleAvatar(backgroundColor: ink, child: brandMark(brand)),
+              : CircleAvatar(
+                  backgroundColor: context.logoBackground,
+                  child: brandMark(context, brand),
+                ),
           title: Text(
             name,
             style: TextStyle(
@@ -801,9 +860,16 @@ class _HomeState extends State<Home> {
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('$total ürün', style: const TextStyle(color: muted)),
+              Text(
+                '$total ürün',
+                style: TextStyle(color: context.kolektColors.textSecondary),
+              ),
               const SizedBox(width: 10),
-              const Icon(Icons.chevron_right, size: 20, color: muted),
+              Icon(
+                Icons.chevron_right,
+                size: 20,
+                color: context.kolektColors.textSecondary,
+              ),
             ],
           ),
           onTap: () => setState(() {
@@ -871,7 +937,7 @@ class _HomeState extends State<Home> {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 44, color: muted),
+        Icon(icon, size: 44, color: context.kolektColors.textSecondary),
         gap,
         title(message, 19),
         gap,
@@ -976,7 +1042,7 @@ class _HomeState extends State<Home> {
             final suggested = size(p);
             return Scaffold(
               key: ValueKey("detail-${p['id']}"),
-              backgroundColor: canvas,
+              backgroundColor: context.kolektColors.background,
               bottomNavigationBar: SafeArea(
                 top: false,
                 child: Padding(
@@ -1009,7 +1075,7 @@ class _HomeState extends State<Home> {
                       children: [
                         portrait(p, large: true),
                         gap,
-                        brandLabel(brandName(p)),
+                        brandLabel(context, brandName(p)),
                         const SizedBox(height: 5),
                         title(p['title'], 21),
                         gap,
@@ -1021,15 +1087,17 @@ class _HomeState extends State<Home> {
                         gap,
                         flow([
                           capsule(
+                            context,
                             p['color'],
                             dot: Color(colors[p['color']] ?? 0xff999999),
                           ),
-                          if (fitOf(p).isNotEmpty) capsule(fitOf(p)),
+                          if (fitOf(p).isNotEmpty) capsule(context, fitOf(p)),
                           if ((p['neckline'] ?? '').isNotEmpty)
-                            capsule(p['neckline']),
+                            capsule(context, p['neckline']),
                           if (p['fabric'] != 'Belirtilmemiş' ||
                               p['gsm'] != null)
                             capsule(
+                              context,
                               [
                                 if (p['fabric'] != 'Belirtilmemiş') p['fabric'],
                                 if (p['gsm'] != null) "${p['gsm']} g/m²",
@@ -1078,7 +1146,10 @@ class _HomeState extends State<Home> {
                         gap,
                         OutlinedButton.icon(
                           onPressed: () => combine(p),
-                          icon: const Icon(Icons.layers_outlined, color: lime),
+                          icon: Icon(
+                            Icons.layers_outlined,
+                            color: context.kolektColors.accent,
+                          ),
                           label: const Text('Bu Parçayla Kombinle'),
                         ),
                         if (related.isNotEmpty) ...[
@@ -1108,14 +1179,17 @@ class _HomeState extends State<Home> {
                           IconButton(
                             tooltip: 'Geri',
                             style: IconButton.styleFrom(
-                              backgroundColor: glass,
-                              foregroundColor: ink,
+                              backgroundColor:
+                                  context.kolektColors.overlayBadgeBg,
+                              side: context.badgeEdge,
+                              foregroundColor:
+                                  context.kolektColors.overlayBadgeFg,
                             ),
                             icon: const Icon(Icons.arrow_back),
                             onPressed: () => Navigator.pop(ctx),
                           ),
                           const Spacer(),
-                          heart(favorites.contains(p['id']), () {
+                          heart(context, favorites.contains(p['id']), () {
                             toggle(p);
                             update(() {});
                           }),
@@ -1138,10 +1212,8 @@ class _HomeState extends State<Home> {
   List<String> get currentStudio => draft ?? studio;
   void selectStudio(int index) => setState(() => studioTab = index);
 
-  List<RowData> piecesFor(List<String> ids) => ids
-      .map(catalog.findItem)
-      .whereType<RowData>()
-      .toList();
+  List<RowData> piecesFor(List<String> ids) =>
+      ids.map(catalog.findItem).whereType<RowData>().toList();
 
   Widget savedCard(int index) {
     final ids = saved[index];
@@ -1167,7 +1239,10 @@ class _HomeState extends State<Home> {
                         17,
                       ),
                     ),
-                    const Icon(Icons.chevron_right, color: muted),
+                    Icon(
+                      Icons.chevron_right,
+                      color: context.kolektColors.textSecondary,
+                    ),
                   ],
                 ),
                 gap,
@@ -1259,15 +1334,18 @@ class _HomeState extends State<Home> {
           'Baz parça · ${base['title']}',
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(color: lime, fontWeight: FontWeight.w700),
+          style: TextStyle(
+            color: context.kolektColors.accent,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         gap,
         title('Tamamlayıcı parçalar', 17),
         gap,
         if (suggestions.isEmpty)
-          const Text(
+          Text(
             'Bu parça için katalogda başka eşleşme yok. Parça ekleyerek kombinini tamamlayabilirsin.',
-            style: TextStyle(color: muted),
+            style: TextStyle(color: context.kolektColors.textSecondary),
           )
         else
           SizedBox(
@@ -1315,7 +1393,7 @@ class _HomeState extends State<Home> {
     crossAxisAlignment: CrossAxisAlignment.start,
     mainAxisSize: MainAxisSize.min,
     children: [
-      brandLabel(brandName(p)),
+      brandLabel(context, brandName(p)),
       const SizedBox(height: 3),
       Text(
         p['title'],
@@ -1325,7 +1403,11 @@ class _HomeState extends State<Home> {
       ),
       FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text(displayPrice(p), maxLines: 1, style: priceStyle),
+        child: Text(
+          displayPrice(p),
+          maxLines: 1,
+          style: context.kolektColors.priceStyle,
+        ),
       ),
     ],
   );
@@ -1384,12 +1466,12 @@ class _HomeState extends State<Home> {
             pieces.any((p) => p['price_usd'] != null)
                 ? 'Yaklaşık toplam'
                 : 'Kombin toplamı',
-            style: const TextStyle(color: muted),
+            style: TextStyle(color: context.kolektColors.textSecondary),
           ),
         ),
         Text(
           "${pieces.fold<num>(0, (sum, p) => sum + p['price']).toStringAsFixed(2).replaceAll('.', ',')} ₺",
-          style: priceStyle,
+          style: context.kolektColors.priceStyle,
         ),
       ],
     ),
@@ -1473,9 +1555,9 @@ class _HomeState extends State<Home> {
 
   List<Widget> outfits() => [
     if (studioTab == 0) ...[
-      const Text(
+      Text(
         'Alternatifleri görmek için parçaya dokun.',
-        style: TextStyle(color: muted),
+        style: TextStyle(color: context.kolektColors.textSecondary),
       ),
       gap,
       for (final entry in catalog.outfits.asMap().entries)
@@ -1543,7 +1625,9 @@ class _HomeState extends State<Home> {
               const SizedBox(width: 6),
               Icon(
                 selected ? Icons.expand_less : Icons.swap_horiz,
-                color: selected ? ink : muted,
+                color: selected
+                    ? context.kolektColors.textPrimary
+                    : context.kolektColors.textSecondary,
               ),
             ],
           ),
@@ -1557,10 +1641,10 @@ class _HomeState extends State<Home> {
         children: [
           Text(
             data['title'],
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w600,
-              color: ink,
+              color: context.kolektColors.textPrimary,
             ),
           ),
           gap,
@@ -1713,80 +1797,141 @@ class _HomeState extends State<Home> {
             child: Row(
               children: [
                 Expanded(child: Text(department)),
-                capsule(typicalSize(department), highlight: true),
+                capsule(context, typicalSize(department), highlight: true),
               ],
             ),
           ),
-        const Text(
+        Text(
           'Stoktaki ürünlerde en sık önerilen bedenler. Kesim ve markaya göre değişebilir.',
-          style: TextStyle(color: muted, fontSize: 12),
+          style: TextStyle(
+            color: context.kolektColors.textSecondary,
+            fontSize: 12,
+          ),
         ),
       ],
     ),
   );
-  List<Widget> profile(StateSetter refresh) => [
-    block(
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          title('Ölçülerim', 20),
-          gap,
-          title('Boy • ${height.round()} cm', 18),
-          Slider(
-            min: 140,
-            max: 215,
-            divisions: 75,
-            value: height,
-            onChanged: (v) => refresh(() => height = v),
-            onChangeEnd: (v) => prefs.setDouble('height', v),
-          ),
-          title('Kilo • ${weight.round()} kg', 18),
-          Slider(
-            min: 40,
-            max: 160,
-            divisions: 120,
-            value: weight,
-            onChanged: (v) => refresh(() => weight = v),
-            onChangeEnd: (v) => prefs.setDouble('weight', v),
-          ),
-        ],
-      ),
-    ),
-    block(
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          title('Giyim tercihi', 18),
-          gap,
-          flow(
-            List.generate(
-              3,
-              (i) => choice(fits[i], fit == i, () {
-                refresh(() => fit = i);
-                prefs.setInt('fit', i);
-              }),
+  List<Widget> profile(BuildContext profileContext, StateSetter refresh) {
+    // The profile is a separate route and must subscribe to theme changes itself.
+    final palette = profileContext.kolektColors;
+    return [
+      block(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            title('Ölçülerim', 20),
+            gap,
+            title('Boy • ${height.round()} cm', 18),
+            Slider(
+              min: 140,
+              max: 215,
+              divisions: 75,
+              value: height,
+              onChanged: (v) => refresh(() => height = v),
+              onChangeEnd: (v) => prefs.setDouble('height', v),
             ),
-          ),
-        ],
+            title('Kilo • ${weight.round()} kg', 18),
+            Slider(
+              min: 40,
+              max: 160,
+              divisions: 120,
+              value: weight,
+              onChanged: (v) => refresh(() => weight = v),
+              onChangeEnd: (v) => prefs.setDouble('weight', v),
+            ),
+          ],
+        ),
       ),
-    ),
-    sizeSummary(),
-    ListTile(
-      contentPadding: EdgeInsets.zero,
-      title: const Text('Varsayılan Cinsiyet'),
-      trailing: DropdownButton<String>(
-        value: gender,
-        items: [
-          for (final g in ['Kadın', 'Erkek'])
-            DropdownMenuItem(value: g, child: Text(g)),
-        ],
-        onChanged: (v) {
-          if (v != null) {
-            selectGender(v);
-            refresh(() {});
-          }
-        },
+      block(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            title('Giyim tercihi', 18),
+            gap,
+            flow(
+              List.generate(
+                3,
+                (i) => choice(fits[i], fit == i, () {
+                  refresh(() => fit = i);
+                  prefs.setInt('fit', i);
+                }),
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  ];
+      sizeSummary(),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        title: const Text('Varsayılan Cinsiyet'),
+        trailing: DropdownButton<String>(
+          value: gender,
+          items: [
+            for (final g in ['Kadın', 'Erkek'])
+              DropdownMenuItem(value: g, child: Text(g)),
+          ],
+          onChanged: (v) {
+            if (v != null) {
+              selectGender(v);
+              refresh(() {});
+            }
+          },
+        ),
+      ),
+      if (widget.themeController case final controller?)
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            gap,
+            title('Görünüm', 18),
+            const SizedBox(height: 8),
+            ValueListenableBuilder<ThemeMode>(
+              valueListenable: controller,
+              builder: (_, mode, _) => Row(
+                children: [
+                  for (final option in const [
+                    ThemeMode.system,
+                    ThemeMode.dark,
+                    ThemeMode.light,
+                  ])
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: ChoiceChip(
+                          showCheckmark: false,
+                          shape: const StadiumBorder(),
+                          backgroundColor: palette.surface,
+                          selectedColor: palette.accent,
+                          side: BorderSide(
+                            color: mode == option
+                                ? palette.accent
+                                : palette.border,
+                          ),
+                          label: Center(
+                            child: Text(
+                              switch (option) {
+                                ThemeMode.system => 'Sistem',
+                                ThemeMode.dark => 'Koyu',
+                                ThemeMode.light => 'Açık',
+                              },
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: mode == option
+                                    ? palette.onAccent
+                                    : palette.textPrimary,
+                              ),
+                            ),
+                          ),
+                          selected: mode == option,
+                          onSelected: (_) => controller.select(option),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+    ];
+  }
 }

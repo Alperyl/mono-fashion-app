@@ -119,7 +119,7 @@ class _ScrollControlsState extends State<ScrollControls> {
           left: 0,
           right: 0,
           child: ColoredBox(
-            color: canvas,
+            color: context.kolektColors.background,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -134,7 +134,11 @@ class _ScrollControlsState extends State<ScrollControls> {
                     ),
                   ),
                 sliding(widget.controls, widget.controlsHeight),
-                const Divider(height: 1, thickness: 1, color: line),
+                Divider(
+                  height: 1,
+                  thickness: 1,
+                  color: context.kolektColors.border,
+                ),
               ],
             ),
           ),

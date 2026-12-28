@@ -34,18 +34,18 @@ class DisplayControls extends StatelessWidget {
     return Row(
       children: [
         Expanded(child: filters),
-        const SizedBox(
+        SizedBox(
           height: 24,
-          child: VerticalDivider(width: 1, color: line),
+          child: VerticalDivider(width: 1, color: context.kolektColors.border),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 6),
           child: IconButton(
             key: const ValueKey('display-mode'),
             style: IconButton.styleFrom(
-              backgroundColor: mist,
-              foregroundColor: ink,
-              shape: tileShape,
+              backgroundColor: context.kolektColors.surface,
+              foregroundColor: context.kolektColors.textPrimary,
+              shape: context.kolektColors.tileShape,
             ),
             tooltip: '$next×$next görünüme geç',
             onPressed: () => onChange(next),

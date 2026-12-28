@@ -131,10 +131,10 @@ class _DiscoveryState extends State<Discovery> {
       body: (topInset) =>
           widget.filteredGrid?.call(topInset) ??
           (brands.isEmpty
-              ? const Center(
+              ? Center(
                   child: Text(
                     'Eşleşen vitrin ürünü bulunamadı.',
-                    style: TextStyle(color: muted),
+                    style: TextStyle(color: context.kolektColors.textSecondary),
                   ),
                 )
               : NotificationListener<ScrollStartNotification>(
@@ -191,9 +191,10 @@ class _DiscoveryState extends State<Discovery> {
                                   Flexible(
                                     child: Text(
                                       labels,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 12,
-                                        color: muted,
+                                        color:
+                                            context.kolektColors.textSecondary,
                                       ),
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
@@ -204,10 +205,10 @@ class _DiscoveryState extends State<Discovery> {
                                     key: ValueKey('open-brand-$id'),
                                     tooltip: "${brand['name']} öne çıkanları",
                                     onPressed: () => widget.onBrand(brand),
-                                    icon: const Icon(
+                                    icon: Icon(
                                       Icons.east,
                                       size: 19,
-                                      color: muted,
+                                      color: context.kolektColors.textSecondary,
                                     ),
                                   ),
                                 ],

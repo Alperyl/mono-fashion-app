@@ -97,10 +97,10 @@ class _ResultsState extends State<Results> {
         for (final v in e.value)
           Center(
             child: InputChip(
-              backgroundColor: mist,
-              side: const BorderSide(color: lime),
-              labelStyle: const TextStyle(color: lime),
-              deleteIconColor: lime,
+              backgroundColor: context.kolektColors.surface,
+              side: BorderSide(color: context.kolektColors.accent),
+              labelStyle: TextStyle(color: context.kolektColors.accent),
+              deleteIconColor: context.kolektColors.accent,
               shape: const StadiumBorder(),
               label: Text(label(catalog, e.key, v)),
               deleteIcon: const Icon(Icons.close, size: 16),
@@ -141,7 +141,7 @@ class _ResultsState extends State<Results> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
               child: Text(
                 '${result.length} ürün',
-                style: const TextStyle(color: muted),
+                style: TextStyle(color: context.kolektColors.textSecondary),
               ),
             ),
           ],
@@ -197,12 +197,13 @@ class _ResultsState extends State<Results> {
                                   Padding(
                                     padding: const EdgeInsets.only(left: 6),
                                     child: CircleAvatar(
-                                      backgroundColor: lime,
+                                      backgroundColor:
+                                          context.kolektColors.accent,
                                       radius: 10,
                                       child: Text(
                                         '${chips.length}',
-                                        style: const TextStyle(
-                                          color: canvas,
+                                        style: TextStyle(
+                                          color: context.kolektColors.onAccent,
                                           fontSize: 11,
                                           fontWeight: FontWeight.w800,
                                         ),
@@ -214,7 +215,11 @@ class _ResultsState extends State<Results> {
                           ),
                         ),
                       ),
-                      Container(width: 1, height: 22, color: line),
+                      Container(
+                        width: 1,
+                        height: 22,
+                        color: context.kolektColors.border,
+                      ),
                       Expanded(
                         child: TextButton.icon(
                           onPressed: sortMenu,
@@ -249,10 +254,12 @@ class _ResultsState extends State<Results> {
               ],
             ),
             body: (topInset) => result.isEmpty
-                ? const Center(
+                ? Center(
                     child: Text(
                       'Eşleşen ürün bulunamadı.',
-                      style: TextStyle(color: muted),
+                      style: TextStyle(
+                        color: context.kolektColors.textSecondary,
+                      ),
                     ),
                   )
                 : GridSlide(
@@ -379,13 +386,15 @@ class _CatalogSearchState extends State<CatalogSearch> {
                       style: const TextStyle(fontSize: 14),
                       decoration: InputDecoration(
                         hintText: searchHint,
-                        hintStyle: const TextStyle(color: muted),
+                        hintStyle: TextStyle(
+                          color: context.kolektColors.textSecondary,
+                        ),
                         isDense: true,
                         filled: true,
-                        fillColor: mist,
-                        border: searchBorder,
-                        enabledBorder: searchBorder,
-                        focusedBorder: searchBorder,
+                        fillColor: context.kolektColors.surface,
+                        border: context.kolektColors.searchBorder,
+                        enabledBorder: context.kolektColors.searchBorder,
+                        focusedBorder: context.kolektColors.searchBorder,
                         suffixIcon: query.isEmpty
                             ? null
                             : IconButton(
@@ -441,8 +450,8 @@ class _CatalogSearchState extends State<CatalogSearch> {
                             ])
                               ActionChip(
                                 shape: const StadiumBorder(),
-                                backgroundColor: mist,
-                                side: outline,
+                                backgroundColor: context.kolektColors.surface,
+                                side: context.kolektColors.outline,
                                 label: Text(term),
                                 onPressed: () => pick(term),
                               ),
@@ -462,7 +471,10 @@ class _CatalogSearchState extends State<CatalogSearch> {
                           for (final term in history)
                             ListTile(
                               contentPadding: EdgeInsets.zero,
-                              leading: const Icon(Icons.history, color: muted),
+                              leading: Icon(
+                                Icons.history,
+                                color: context.kolektColors.textSecondary,
+                              ),
                               title: Text(
                                 term,
                                 maxLines: 1,

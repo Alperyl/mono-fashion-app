@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'kolekt_theme.dart';
 import 'catalog.dart';
 
 // Normalized silhouettes keep the bundled catalogue usable without a network.
@@ -81,15 +82,15 @@ class Garment extends CustomPainter {
     }
     shape.close();
     final color = Color(colors[item['color']] ?? 0xff777777);
-    canvas.drawShadow(shape, Colors.black54, 4, false);
+    canvas.drawShadow(shape, GarmentPaint.shadow, 4, false);
     canvas.drawPath(
       shape,
       Paint()
         ..shader = LinearGradient(
           colors: [
-            Color.lerp(color, Colors.white, .18)!,
+            Color.lerp(color, GarmentPaint.highlight, .18)!,
             color,
-            Color.lerp(color, Colors.black, .2)!,
+            Color.lerp(color, GarmentPaint.shade, .2)!,
           ],
         ).createShader(const Rect.fromLTWH(0, 0, 100, 100)),
     );
@@ -99,8 +100,8 @@ class Garment extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = .8
         ..color = (color.computeLuminance() > .5
-            ? Colors.black26
-            : Colors.white38),
+            ? GarmentPaint.darkSeam
+            : GarmentPaint.lightSeam),
     );
   }
 

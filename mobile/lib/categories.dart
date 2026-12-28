@@ -128,7 +128,10 @@ Future<Selection?> showFilters(
                     IconButton(
                       tooltip: 'Kapat',
                       onPressed: () => Navigator.pop(ctx),
-                      icon: const Icon(Icons.close, color: muted),
+                      icon: Icon(
+                        Icons.close,
+                        color: ctx.kolektColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
@@ -158,13 +161,19 @@ Future<Selection?> showFilters(
                               FilterChip(
                                 shape: const StadiumBorder(),
                                 showCheckmark: false,
-                                selectedColor: mist,
-                                backgroundColor: mist,
+                                selectedColor: ctx.isGallery
+                                    ? ctx.kolektColors.accent
+                                    : ctx.kolektColors.surface,
+                                backgroundColor: ctx.kolektColors.surface,
                                 side: draft[e.key]!.contains(v)
-                                    ? const BorderSide(color: lime)
-                                    : outline,
+                                    ? BorderSide(color: ctx.kolektColors.accent)
+                                    : ctx.kolektColors.outline,
                                 labelStyle: TextStyle(
-                                  color: draft[e.key]!.contains(v) ? lime : ink,
+                                  color: draft[e.key]!.contains(v)
+                                      ? (ctx.isGallery
+                                            ? ctx.kolektColors.onAccent
+                                            : ctx.kolektColors.accent)
+                                      : ctx.kolektColors.textPrimary,
                                 ),
                                 selected: draft[e.key]!.contains(v),
                                 avatar: e.key == 'color'

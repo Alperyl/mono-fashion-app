@@ -44,7 +44,7 @@ class _EntryPanelsState extends State<EntryPanels>
           end: Offset(0, top ? -1 : 1),
         ).chain(CurveTween(curve: Curves.easeInOutCubic)).animate(motion),
         child: Material(
-          color: canvas,
+          color: KolektColors.dark.background,
           child: Semantics(
             button: true,
             child: InkWell(
@@ -96,7 +96,7 @@ class _EntryPanelsState extends State<EntryPanels>
                         alignment: Alignment.topLeft,
                         child: Padding(
                           padding: EdgeInsets.all(20),
-                          child: Text('KOLEKT', style: wordmark),
+                          child: Text('KOLEKT', style: photoWordmark),
                         ),
                       ),
                     ),
@@ -108,7 +108,7 @@ class _EntryPanelsState extends State<EntryPanels>
                         letterSpacing: -.8,
                         height: 1.1,
                         fontWeight: FontWeight.w800,
-                        color: ink,
+                        color: Colors.white,
                       ),
                     ),
                   ),

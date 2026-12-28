@@ -15,19 +15,28 @@ String priceText(RowData p) {
 }
 
 String fitOf(RowData p) => p['fit'] ?? p['cut_type'] ?? '';
-Widget brandLabel(String name) => Text(
+Widget brandLabel(BuildContext context, String name) => Text(
   caps(name),
   maxLines: 1,
   overflow: TextOverflow.ellipsis,
-  style: brandStyle,
+  style: context.kolektColors.brandStyle,
 );
 
-Widget capsule(String label, {Color? dot, bool highlight = false}) => Container(
+Widget capsule(
+  BuildContext context,
+  String label, {
+  Color? dot,
+  bool highlight = false,
+}) => Container(
   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
   decoration: BoxDecoration(
-    color: mist,
+    color: context.kolektColors.surface,
     borderRadius: BorderRadius.circular(99),
-    border: Border.all(color: highlight ? lime : line),
+    border: Border.all(
+      color: highlight
+          ? context.kolektColors.accent
+          : context.kolektColors.border,
+    ),
   ),
   child: Row(
     mainAxisSize: MainAxisSize.min,
@@ -41,7 +50,9 @@ Widget capsule(String label, {Color? dot, bool highlight = false}) => Container(
           label,
           style: TextStyle(
             fontSize: 12,
-            color: highlight ? lime : ink,
+            color: highlight
+                ? context.kolektColors.accent
+                : context.kolektColors.textPrimary,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -58,70 +69,89 @@ int decodeWidth(double logicalWidth, double pixelRatio, {required bool large}) {
 }
 
 Widget portrait(RowData p, {bool large = false, int? columns}) {
-  final url = p['image_url'];
-  const fallback = Center(
-    child: Icon(Icons.image_not_supported_outlined, size: 28, color: muted),
-  );
-  final detailed = large && columns == null;
-  final sharp = large || columns == 1 || columns == 2;
-  final optimized = url == null
-      ? null
-      : optimizedImageUrl(url, columns: columns, detail: detailed);
+  return Builder(
+    builder: (context) {
+      final url = p['image_url'];
+      final fallback = Center(
+        child: Icon(
+          Icons.image_not_supported_outlined,
+          size: 28,
+          color: context.kolektColors.textSecondary,
+        ),
+      );
+      final detailed = large && columns == null;
+      final sharp = large || columns == 1 || columns == 2;
+      final optimized = url == null
+          ? null
+          : optimizedImageUrl(url, columns: columns, detail: detailed);
 
-  return AspectRatio(
-    aspectRatio: 3 / 4,
-    child: ClipRRect(
-      borderRadius: round,
-      child: ColoredBox(
-        color: mist,
-        child: optimized == null
-            ? fallback
-            : LayoutBuilder(
-                builder: (context, bounds) {
-                  final width = decodeWidth(
-                    bounds.maxWidth,
-                    MediaQuery.devicePixelRatioOf(context),
-                    large: sharp,
-                  );
-                  Widget request(String source) => Image.network(
-                    source,
-                    fit: BoxFit.cover,
-                    cacheWidth: width,
-                    filterQuality: sharp ? FilterQuality.medium : FilterQuality.low,
-                    headers: const {
-                      'Accept-Encoding': 'gzip',
-                      'User-Agent':
-                          'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36',
+      return AspectRatio(
+        aspectRatio: 3 / 4,
+        child: ClipRRect(
+          borderRadius: round,
+          child: ColoredBox(
+            color: context.kolektColors.shimmerBase,
+            child: optimized == null
+                ? fallback
+                : LayoutBuilder(
+                    builder: (context, bounds) {
+                      final width = decodeWidth(
+                        bounds.maxWidth,
+                        MediaQuery.devicePixelRatioOf(context),
+                        large: sharp,
+                      );
+                      Widget request(String source) => Image.network(
+                        source,
+                        fit: BoxFit.cover,
+                        cacheWidth: width,
+                        filterQuality: sharp
+                            ? FilterQuality.medium
+                            : FilterQuality.low,
+                        headers: const {
+                          'Accept-Encoding': 'gzip',
+                          'User-Agent':
+                              'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36',
+                        },
+                        frameBuilder: (_, child, frame, sync) => sync
+                            ? child
+                            : AnimatedOpacity(
+                                opacity: frame == null ? 0 : 1,
+                                duration: const Duration(milliseconds: 135),
+                                child: child,
+                              ),
+                        errorBuilder: (_, error, stack) =>
+                            source == url ? fallback : request(url),
+                      );
+                      return request(optimized);
                     },
-                    frameBuilder: (_, child, frame, sync) => sync
-                        ? child
-                        : AnimatedOpacity(
-                            opacity: frame == null ? 0 : 1,
-                            duration: const Duration(milliseconds: 135),
-                            child: child,
-                          ),
-                    errorBuilder: (_, error, stack) =>
-                        source == url ? fallback : request(url),
-                  );
-                  return request(optimized);
-                },
-              ),
-      ),
-    ),
+                  ),
+          ),
+        ),
+      );
+    },
   );
 }
 
-Widget heart(bool liked, VoidCallback toggle) => IconButton(
-  tooltip: liked ? 'Favorilerden çıkar' : 'Favorilere ekle',
-  style: IconButton.styleFrom(
-    backgroundColor: glass,
-    foregroundColor: liked ? lime : ink,
-  ),
-  icon: Icon(liked ? Icons.favorite : Icons.favorite_border, size: 20),
-  onPressed: toggle,
-);
+Widget heart(BuildContext context, bool liked, VoidCallback toggle) =>
+    IconButton(
+      tooltip: liked ? 'Favorilerden çıkar' : 'Favorilere ekle',
+      style: IconButton.styleFrom(
+        backgroundColor: context.kolektColors.overlayBadgeBg,
+        side: context.badgeEdge,
+        foregroundColor: liked
+            ? context.kolektColors.favoriteActive
+            : context.kolektColors.overlayBadgeFg,
+      ),
+      icon: Icon(liked ? Icons.favorite : Icons.favorite_border, size: 20),
+      onPressed: toggle,
+    );
 
-Widget compactHeart(bool liked, VoidCallback toggle, bool dense) => Tooltip(
+Widget compactHeart(
+  BuildContext context,
+  bool liked,
+  VoidCallback toggle,
+  bool dense,
+) => Tooltip(
   message: liked ? 'Favorilerden çıkar' : 'Favorilere ekle',
   child: Semantics(
     button: true,
@@ -134,13 +164,24 @@ Widget compactHeart(bool liked, VoidCallback toggle, bool dense) => Tooltip(
           alignment: Alignment.topRight,
           child: Padding(
             padding: EdgeInsets.all(dense ? 2 : 4),
-            child: CircleAvatar(
-              backgroundColor: glass,
-              radius: dense ? 8 : 12,
-              child: Icon(
-                liked ? Icons.favorite : Icons.favorite_border,
-                color: liked ? lime : ink,
-                size: dense ? 11 : 15,
+            child: DecoratedBox(
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: context.isGallery
+                    ? Border.fromBorderSide(context.kolektColors.outline)
+                    : null,
+              ),
+              child: CircleAvatar(
+                backgroundColor: context.kolektColors.overlayBadgeBg,
+                radius: dense ? 8 : 12,
+                child: Icon(
+                  liked ? Icons.favorite : Icons.favorite_border,
+                  color: liked
+                      ? context.kolektColors.favoriteActive
+                      : context.kolektColors.overlayBadgeFg,
+                  size: dense ? 11 : 15,
+                ),
               ),
             ),
           ),
@@ -248,11 +289,13 @@ class ProductGrid extends StatelessWidget {
                       right: compact ? 0 : 5,
                       child: compact
                           ? compactHeart(
+                              context,
                               favorites.contains(p['id']),
                               () => onFavorite(p),
                               dense,
                             )
                           : heart(
+                              context,
                               favorites.contains(p['id']),
                               () => onFavorite(p),
                             ),
@@ -268,17 +311,22 @@ class ProductGrid extends StatelessWidget {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: glass,
+                            color: context.kolektColors.overlayBadgeBg,
+                            border: context.isGallery
+                                ? Border.fromBorderSide(
+                                    context.kolektColors.outline,
+                                  )
+                                : null,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             stock ?? (discounted ? '↓ İndirim' : fit),
                             style: TextStyle(
                               color: stock != null
-                                  ? muted
+                                  ? context.kolektColors.textSecondary
                                   : discounted
-                                  ? lime
-                                  : ink,
+                                  ? context.kolektColors.accent
+                                  : context.kolektColors.overlayBadgeFg,
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                             ),
@@ -290,7 +338,7 @@ class ProductGrid extends StatelessWidget {
                 if (!dense) ...[
                   const SizedBox(height: 9),
                   if (!compact)
-                    brandLabel(catalog.brand(p['brand'])['name']),
+                    brandLabel(context, catalog.brand(p['brand'])['name']),
                   const SizedBox(height: 3),
                   Text(
                     p['title'],
@@ -305,7 +353,9 @@ class ProductGrid extends StatelessWidget {
                       priceText(p),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: priceStyle.copyWith(fontSize: compact ? 12 : 15),
+                      style: context.kolektColors.priceStyle.copyWith(
+                        fontSize: compact ? 12 : 15,
+                      ),
                     ),
                   ),
                 ],

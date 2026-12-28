@@ -12,14 +12,19 @@ const brandMarks = {
   9: '9.webp',
 };
 
-Widget brandMark(RowData brand) {
+Widget brandMark(BuildContext context, RowData brand) {
   final id = brand['id'];
   final file = brandMarks[id];
   return file == null
       ? Center(
           child: Text(
             brand['name'].toString().substring(0, 1).toUpperCase(),
-            style: const TextStyle(fontWeight: FontWeight.w800, color: canvas),
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              color: context.isGallery
+                  ? context.kolektColors.textPrimary
+                  : context.kolektColors.background,
+            ),
           ),
         )
       : Padding(
@@ -98,23 +103,27 @@ class _BrandRailState extends State<BrandRail> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: selected ? lime : line,
+                      color: selected
+                          ? context.kolektColors.accent
+                          : context.kolektColors.border,
                       width: selected ? 1.5 : 1,
                     ),
                   ),
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: id == null ? mist : ink,
+                      color: id == null
+                          ? context.kolektColors.surface
+                          : context.logoBackground,
                     ),
                     child: id == null
                         ? Icon(
                             widget.jumpMode
                                 ? Icons.vertical_align_top
                                 : Icons.shuffle_rounded,
-                            color: ink,
+                            color: context.kolektColors.textPrimary,
                           )
-                        : brandMark(brand!),
+                        : brandMark(context, brand!),
                   ),
                 ),
               ),
