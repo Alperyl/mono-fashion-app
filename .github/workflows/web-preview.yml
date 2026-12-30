@@ -37,6 +37,7 @@ jobs:
           commit=$(git commit-tree "$tree" "${parent[@]}" -m "KOLEKT web $GITHUB_SHA")
           git push origin "$commit:refs/heads/gh-pages"
           echo "::notice::Published $commit"
+          echo "WEB_COMMIT=$commit" >> "$GITHUB_ENV"
       - name: Verify public preview
         run: |
           npm install --prefix /tmp/web-test playwright-core
