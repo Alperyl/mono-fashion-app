@@ -11,15 +11,13 @@ const {chromium} = require('playwright-core');
    let errors=0;
    const log=x=>console.log('::notice::'+new URL(url).host+' '+x.replace(/\s+/g,' ').slice(0,600));
    page.on('pageerror',e=>log(e.message));
-   page.on('console',m=>{if(m.type()==='error'&&errors++<3)log(m.text())});
+   page.on('console',m=>{if(m.type()==='error'&&errors++<2)log(m.text())});
    try {
     const res = await page.goto(url);
     log(res.status()+' '+await page.title());
     if(!res.ok())return;
     if((await page.title()).includes('Notice')){
-      log(await page.locator('body').innerText());
-      log(await page.locator('button,a,input').evaluateAll(els=>els.map(e=>e.innerText+' '+e.tagName).join(' | ')));
-      const next=page.getByText(/continue|proceed|view content|open page/i).last();
+      const next=page.getByRole("button",{name:"Open the page"});
       await next.click({timeout:9000});
     }
     await page.waitForSelector('flutter-view',{timeout:45000});
@@ -29,7 +27,7 @@ const {chromium} = require('playwright-core');
     await page.waitForTimeout(5500);
     const gender=await page.evaluate(()=>localStorage.getItem('flutter.defaultGender'));
     log('Gender '+gender+' '+await page.title());
-    if(gender)ok++;
+    if(gender){ok++;log("Loaded photos "+await page.locator("img").evaluateAll(els=>els.filter(e=>e.naturalWidth>0).length))}
    } catch(e){log(e.message)}
   }));
   if(!ok)throw new Error('No verified public URL');
