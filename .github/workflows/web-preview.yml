@@ -1,0 +1,44 @@
+name: KOLEKT web preview
+on:
+  push:
+    branches: [web-preview]
+permissions:
+  contents: write
+concurrency: web-preview
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - name: Build browser preview
+        working-directory: mobile
+        run: |
+          flutter pub get
+          if ! flutter build web --release --no-web-resources-cdn > /tmp/web.log 2>&1; then
+            head -40 /tmp/web.log | while read -r line; do echo "::error::${line:0:360}"; done
+            exit 1
+          fi
+      - name: Publish static files
+        run: |
+          touch mobile/build/web/.nojekyll
+          git fetch origin gh-pages:refs/remotes/origin/gh-pages || true
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git --work-tree="$PWD/mobile/build/web" add --force --all -- .
+          tree=$(git write-tree)
+          parent=()
+          if git rev-parse --verify origin/gh-pages; then parent=(-p origin/gh-pages); fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "KOLEKT web $GITHUB_SHA")
+          git push origin "$commit:refs/heads/gh-pages"
+          echo "::notice::Published $commit"
+      - name: Verify public preview
+        run: |
+          npm install --prefix /tmp/web-test playwright-core
+          cp mobile/web_smoke.cjs /tmp/web-test/
+          node /tmp/web-test/web_smoke.cjs

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'catalog.dart';
 import 'image_url_optimizer.dart';
@@ -107,11 +108,14 @@ Widget portrait(RowData p, {bool large = false, int? columns}) {
                         filterQuality: sharp
                             ? FilterQuality.medium
                             : FilterQuality.low,
-                        headers: const {
-                          'Accept-Encoding': 'gzip',
-                          'User-Agent':
-                              'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36',
-                        },
+                        webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+                        headers: kIsWeb
+                            ? null
+                            : const {
+                                'Accept-Encoding': 'gzip',
+                                'User-Agent':
+                                    'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36',
+                              },
                         frameBuilder: (_, child, frame, sync) => sync
                             ? child
                             : AnimatedOpacity(

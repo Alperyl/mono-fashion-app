@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'widgets/editorial_splash_overlay.dart';
 import 'services/app_icon_service.dart';
 import 'display_mode.dart';
@@ -19,7 +20,7 @@ import 'catalog.dart';
 import 'catalog_repository.dart';
 
 import 'theme_controller.dart';
-import 'package:flutter/services.dart' show SystemUiOverlayStyle;
+import 'package:flutter/services.dart' show SystemUiOverlayStyle, rootBundle;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -101,9 +102,21 @@ class _HomeState extends State<Home> {
     init();
   }
 
+  // The demo uses a versioned, bundled snapshot without Android file I/O.
+  Future<Catalog> _browserCatalog() async {
+    final files = await Future.wait(
+      ['brands', 'products', 'outfits'].map((key) async {
+        final data = await rootBundle.load('assets/$key.json');
+        return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+      }),
+    );
+    return Catalog.fromBytes(files, null, false);
+  }
+
   Future<void> init() async {
     prefs = await SharedPreferences.getInstance();
-    final initial = widget.initialCatalog;
+    final initial =
+        widget.initialCatalog ?? (kIsWeb ? await _browserCatalog() : null);
     late final CatalogRepository repository;
     if (initial == null) {
       repository = await CatalogRepository.open();
