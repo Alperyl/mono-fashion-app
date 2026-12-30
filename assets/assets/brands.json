@@ -1,0 +1,51 @@
+[
+  {
+    "id": 3,
+    "name": "Flaw Wear",
+    "url": "https://www.flawwears.com/",
+    "theme": "zine",
+    "size_offset": -2
+  },
+  {
+    "id": 4,
+    "name": "Manch Collection",
+    "url": "https://manchcollection.com/",
+    "theme": "stone",
+    "size_offset": 0
+  },
+  {
+    "id": 5,
+    "name": "Atestudios",
+    "url": "https://atestudiostr.com/",
+    "theme": "zine",
+    "size_offset": -1
+  },
+  {
+    "id": 6,
+    "name": "Giesto",
+    "url": "https://giesto.com/",
+    "theme": "stone",
+    "size_offset": 1
+  },
+  {
+    "id": 7,
+    "name": "Fakemood",
+    "url": "https://www.fakemood.com/",
+    "theme": "zine",
+    "size_offset": -2
+  },
+  {
+    "id": 8,
+    "name": "Aksesuarix",
+    "url": "https://www.aksesuarix.com/",
+    "theme": "lab",
+    "size_offset": 0
+  },
+  {
+    "id": 9,
+    "name": "VOIDTR",
+    "url": "https://voidtr.com/",
+    "theme": "zine",
+    "size_offset": 0
+  }
+]
