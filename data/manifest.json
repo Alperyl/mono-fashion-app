@@ -1,9 +1,9 @@
 {
-  "sha256": "ab3815c2661dfec32356dd1534d007e8d102d4c2a689f7ac10a394222528574a",
-  "product_count": 5375,
-  "json_size_bytes": 2956381,
-  "gzip_size_bytes": 336501,
+  "sha256": "d2a60fdbd8c8899b191ad41fbd76095bdb0fe6d03b3cf40a9ed66a63cf7f34f5",
+  "product_count": 5340,
+  "json_size_bytes": 2939756,
+  "gzip_size_bytes": 334711,
   "gzip_file": "products.json.gz",
   "json_file": "products.json",
-  "updated_at": "2026-12-31T06:02:41+00:00"
+  "updated_at": "2027-01-01T06:06:02+00:00"
 }
